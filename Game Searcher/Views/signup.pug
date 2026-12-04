@@ -1,0 +1,14 @@
+extends base
+
+block contents
+    main.login-main-body 
+        form.login-form
+            h3.form-title-field Email
+            input.auth-field(type="text", id="email-field",  placeholder="email, e.g:lsbonorino@gmail.com")
+            h3.form-title-field Name
+            input.auth-field(type="text",id="name-field", placeholder="name, e.g: lucas")
+            h3.form-title-field Password
+            input.auth-field(type="password", id="password-field", placeholder="•••••••••")
+            h3.form-title-field Confirm Password 
+            input.auth-field(type="password",id="password-confirm-field", placeholder="•••••••••")
+            input(type="button", id="signup-submission", value="Signup") 

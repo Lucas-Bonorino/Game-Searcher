@@ -1,18 +1,26 @@
 const catchAsyncWrapper = require("../utils/catchAsyncWrapper");
 const factory = require('./../Controllers/handlerFactory');
 const gameModel=require('./../Models/gameModel');
+const User = require('./../Controllers/UserController');
+const UserModel= require('./../Models/userModel');
+const AuthModel = require('./../Models/authModel');
 const {promisify} = require('util');
+const jwt = require('jsonwebtoken');
 
 const getResults=catchAsyncWrapper(async (req, res, next) =>{
-    const games=await factory.getResource(gameModel)(req, res, next);
+    const games = await factory.getResource(gameModel)(req, res, next);
+    const user = res.locals.user;
 
     res.status(200).render('searchResults', {
-        games
+        games, user
     })
 })
 
 const getMainPage=(req, res, next)=>{
-    res.status(200).render('search');
+    const user = res.locals.user;
+    res.status(200).render('search', {
+        user
+    });
 }
 
 const getLoginPage=(req, res, next)=>{
@@ -20,18 +28,18 @@ const getLoginPage=(req, res, next)=>{
 }
 
 const getSignupPage=(req, res, next)=>{
-    res.status(200).render('login');
+    res.status(200).render('signup');
 }
 
 const isLogged=catchAsyncWrapper(async(req, res, next)=>{
     if(req.cookies.jwt){
-        const decoded=promisify(jwt.verify)(req.cookies.jwt, process.env.SECRET);
+        const decoded=promisify(jwt.verify)(req.cookies.jwt, process.env.JWT_SECRET);
         //Prepares for query 
         req.query.email=decoded.id;
         req.validCols=["name", "email", "role", "password_changed_at"];
         req.body.sendBack=true;
 
-        const loggedUser= (await User.GetUser(req, res, next))[0];
+        const loggedUser= (await factory.getResource(UserModel)(req, res, next))[0];
 
         req.validCols=undefined;
         req.body.sendBack=undefined;
@@ -40,7 +48,7 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
             return(next());
 
         //verify if password was recently changed
-        const passwordChanged=Model.changedPassword(decoded.iat, loggedUser.password_changed_at);
+        const passwordChanged=AuthModel.changedPassword(decoded.iat, loggedUser.password_changed_at);
 
         if(passwordChanged)
             return(next());
