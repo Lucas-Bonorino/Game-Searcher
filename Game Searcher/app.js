@@ -23,6 +23,7 @@ app.use(hpp());
 
 app.use(cors({origin: '*'}));
 app.use(express.json({limit: '10kb'}));
+app.use(express.urlencoded({ extended: true, limit:'30kb'}));
 app.use(cookieParser());
 
 const limiter=rateLimit({

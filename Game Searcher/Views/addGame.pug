@@ -1,0 +1,16 @@
+extends base
+
+block contents
+    main.add-game-body
+        form.add-game-form
+            h3.form-title-field Game Name
+            input(type="text", id="name-field", placeholder="Game name")
+            h3.form-title-field Game Description 
+            input(type="text", id="description-field", placeholder="Lorem ipsum dolor sit amet")
+            h3.form-title-field Release date 
+            input(type="date", id="release-date-field")
+            h3.form-title-field Tags
+            input(type="text", id="tags-field", placeholder="Tags, separated by commas")
+            h3.form-title-field Game Cover
+            input(type="file", id="game-cover-field", accept="image/*", placeholder="Game Cover")
+            input(type="button", id="add-game-submission", value="Add Game")  

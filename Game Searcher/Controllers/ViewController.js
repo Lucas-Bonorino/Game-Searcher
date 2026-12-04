@@ -30,6 +30,14 @@ const getSignupPage=(req, res, next)=>{
     res.status(200).render('signup');
 }
 
+const getAddGamePage=(req, res, next)=>{
+    res.status(200).render('addGame');
+}
+
+const getUpdateGamePage=(req, res, next)=>{
+    res.status(200).render('updateGame');
+}
+
 const isLogged=catchAsyncWrapper(async(req, res, next)=>{
     if(req.cookies.jwt){
         const decoded=promisify(jwt.verify)(req.cookies.jwt, process.env.JWT_SECRET);
@@ -61,6 +69,8 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
 module.exports={
     getMainPage,
     getResults,
+    getAddGamePage,
+    getUpdateGamePage,
     isLogged,
     getLoginPage,
     getSignupPage

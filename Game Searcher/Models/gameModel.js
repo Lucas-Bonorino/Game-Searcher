@@ -144,7 +144,7 @@ function generateValues(gameData)
         cols.push('game_images');
     }
 
-    if(gameDate.pageBackground){
+    if(gameData.pageBackground){
         values.push(gameData.pageBackground);
         values.push('game_page_background');
     }

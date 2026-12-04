@@ -4,6 +4,8 @@ const Controller= require('../Controllers/ViewController');
 
 Router.route('/').get(Controller.isLogged, Controller.getMainPage);
 Router.route('/results').get(Controller.isLogged, Controller.getResults);
+Router.route('/addGame').get(Controller.isLogged, Controller.getAddGamePage);
+Router.route('/updateGame/:game').get(Controller.isLogged, Controller.getUpdateGamePage);
 
 Router.route('/login').get(Controller.getLoginPage);
 Router.route('/signup').get(Controller.getSignupPage);

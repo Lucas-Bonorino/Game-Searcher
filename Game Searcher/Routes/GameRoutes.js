@@ -5,7 +5,7 @@ const Router=express.Router();
 
 //É possível usar múltiplos handlers para uma mesma rota
 Router.route("/")
-    .post(AuthController.protect, Controller.checkBody, Controller.uploadImages, Controller.resizeImages, Controller.AddGame)
+    .post(AuthController.protect, Controller.uploadImages, Controller.checkBody, Controller.resizeImages, Controller.AddGame)
     .get(Controller.GetGames);
 
 Router.use(AuthController.protect);
