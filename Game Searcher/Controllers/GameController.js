@@ -3,7 +3,12 @@ const factory= require('./handlerFactory');
 const middlewareFactory=require('./../utils/middlwareFactory');
 const imageProcessing=require('./../utils/imageProcessing');
 
-const GetGames= factory.queryAndSendResponse(Model);
+const GetGamesWeb = factory.getResource(Model);
+const AddGameWeb = factory.createResource(Model);
+const UpdateGameWeb = factory.updateResource(Model);
+const DeleteGameWeb = factory.deleteResource(Model);
+
+const GetGames = factory.queryAndSendResponse(Model);
 const AddGame = factory.queryAndSendResponse(Model);  
 const DeleteGame = factory.queryAndSendResponse(Model);
 const UpdateGame = factory.queryAndSendResponse(Model);
@@ -16,9 +21,13 @@ const resizeImages=imageProcessing.resizeImages('games', ['gameCover', 'gameImag
 
 module.exports={
     GetGames,
+    GetGamesWeb,
     AddGame,
+    AddGameWeb,
     DeleteGame,
+    DeleteGameWeb,
     UpdateGame,
+    UpdateGameWeb,
     checkUpdates,
     checkBody,
     uploadImages,

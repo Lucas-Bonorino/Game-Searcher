@@ -1,14 +1,13 @@
 const catchAsyncWrapper = require("../utils/catchAsyncWrapper");
 const factory = require('./../Controllers/handlerFactory');
-const gameModel=require('./../Models/gameModel');
-const User = require('./../Controllers/UserController');
-const UserModel= require('./../Models/userModel');
+const gameController = require('./GameController')
+const userController = require('./../Controllers/UserController');
 const AuthModel = require('./../Models/authModel');
 const {promisify} = require('util');
 const jwt = require('jsonwebtoken');
 
 const getResults=catchAsyncWrapper(async (req, res, next) =>{
-    const games = await factory.getResource(gameModel)(req, res, next);
+    const games = await gameController.GetGamesWeb(req, res, next);
     const user = res.locals.user;
 
     res.status(200).render('searchResults', {
@@ -39,7 +38,7 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
         req.validCols=["name", "email", "role", "password_changed_at"];
         req.body.sendBack=true;
 
-        const loggedUser= (await factory.getResource(UserModel)(req, res, next))[0];
+        const loggedUser= (await userController.GetUserWeb(req, res, next))[0];
 
         req.validCols=undefined;
         req.body.sendBack=undefined;
