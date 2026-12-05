@@ -289,3 +289,11 @@ div.result-data{
     align-items: left;
     padding: 1%;
 }
+
+.game-data-card{
+    display: contents;
+}
+
+.game-data-card:link, .game-data-card:visited, .game-data-card:active{
+    color: #424242;
+}

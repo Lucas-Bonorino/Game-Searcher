@@ -1,0 +1,9 @@
+extends base
+
+block contents
+    div.result-data 
+        h2.result-name=gameData.game_name
+        p.result-description=gameData.description
+        div.result-tags
+            each tag in gameData.tags 
+                div.game-tag=tag

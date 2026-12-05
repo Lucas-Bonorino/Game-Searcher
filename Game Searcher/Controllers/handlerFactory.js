@@ -75,11 +75,29 @@ const queryAndSendResponse=(Model) =>catchAsyncWrapper(async (req,res, next)=>{
     const statusCode=statusByMethod[req.method.toLowerCase()];
     const answerObject=generatAnswerObj(queryResponse);
 
+    console.log(queryResponse);
     sendResponse(res, statusCode, answerObject);
 })
 
+const executeStoredProcedure=(Model, storedProcedureName) =>catchAsyncWrapper(async (req,res, next)=>{
+    const storedProcedureData = Model.getStoredProcedureDataByName(storedProcedureName, req);
+
+    const queryOBJ=new queryWrapper(Model.getResourceName());
+    const storedProcedureString = Model.getStoredProcedureStringByName(storedProcedureName);
+    queryOBJ.structureStoredProcedure(storedProcedureString, storedProcedureData);
+
+    const storedProcedureResponse = await queryOBJ.Query();
+
+    if(!storedProcedureResponse || !storedProcedureResponse.length){
+        const errorObj=errorByMethod[req.method.toLowerCase()];
+        return(next(new appError(errorObj.msg, errorObj.code, 'fail')));
+    }
+
+    return(storedProcedureResponse[0]);
+})
 
 module.exports={
+    executeStoredProcedure,
     getResource,
     updateResource,
     deleteResource, 

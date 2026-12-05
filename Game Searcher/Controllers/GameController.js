@@ -13,6 +13,8 @@ const AddGame = factory.queryAndSendResponse(Model);
 const DeleteGame = factory.queryAndSendResponse(Model);
 const UpdateGame = factory.queryAndSendResponse(Model);
 
+const GetGame = factory.executeStoredProcedure(Model, 'getSingleGame');
+
 const checkUpdates=middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'descriptionSubstitute');
 const checkBody=middlewareFactory.checkRequiredBodyFields('name', 'description', 'release');
 
@@ -20,6 +22,7 @@ const uploadImages=imageProcessing.upload.fields([{name: 'gameCover', maxCount: 
 const resizeImages=imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'pageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','name');
 
 module.exports={
+    GetGame,
     GetGames,
     GetGamesWeb,
     AddGame,

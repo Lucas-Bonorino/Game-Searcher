@@ -166,7 +166,27 @@ function generateIdentifierFilter(req)
     return([{column: "game_name", operation: "=", value: APIF.Process_Sentence(req.params.game)}]);
 }
 
+const storedProcedureDataOrganizer = {'getSingleGame': getGameStoredProcedure};
+const storedProcedureString = {'getSingleGame': 'SELECT * FROM get_game([id])'}
+
+//Returns data from stored procedure structured as a dictionary
+function getStoredProcedureDataByName(storedProcedureName, req) {
+    const storedProcedureData = storedProcedureDataOrganizer[storedProcedureName](req);
+    
+    return(storedProcedureData);
+} 
+
+function getStoredProcedureStringByName(storedProcedureName) {  
+    return(storedProcedureString[storedProcedureName]);
+} 
+
+function getGameStoredProcedure(req){
+    return({'id':req.params.game});
+}
+
 module.exports={
+    getStoredProcedureDataByName,
+    getStoredProcedureStringByName,
     getResourceName,
     generateValues,
     generateFilters,

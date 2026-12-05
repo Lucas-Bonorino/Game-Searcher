@@ -1,5 +1,4 @@
 const catchAsyncWrapper = require("../utils/catchAsyncWrapper");
-const factory = require('./../Controllers/handlerFactory');
 const gameController = require('./GameController')
 const userController = require('./../Controllers/UserController');
 const AuthModel = require('./../Models/authModel');
@@ -9,17 +8,20 @@ const jwt = require('jsonwebtoken');
 const getResults=catchAsyncWrapper(async (req, res, next) =>{
     const games = await gameController.GetGamesWeb(req, res, next);
     const user = res.locals.user;
+    
+    res.status(200).render('searchResults', {games, user});
+})
 
-    res.status(200).render('searchResults', {
-        games, user
-    })
+const getGamePage = catchAsyncWrapper(async (req, res, next) =>{
+    const gameData = await gameController.GetGame(req, res, next);
+    const user = res.locals.user;
+
+    res.status(200).render('gamePage', {gameData, user});
 })
 
 const getMainPage=(req, res, next)=>{
     const user = res.locals.user;
-    res.status(200).render('search', {
-        user
-    });
+    res.status(200).render('search', {user});
 }
 
 const getLoginPage=(req, res, next)=>{
@@ -31,7 +33,8 @@ const getSignupPage=(req, res, next)=>{
 }
 
 const getAddGamePage=(req, res, next)=>{
-    res.status(200).render('addGame');
+    const user = res.locals.user;
+    res.status(200).render('addGame', {user});
 }
 
 const getUpdateGamePage=(req, res, next)=>{
@@ -68,6 +71,7 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
 
 module.exports={
     getMainPage,
+    getGamePage,
     getResults,
     getAddGamePage,
     getUpdateGamePage,

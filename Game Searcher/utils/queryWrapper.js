@@ -252,6 +252,17 @@ class queryWrapper {
         return(this);
     }
 
+    structureStoredProcedure(storedProcedureBaseString, storedProcedureArgs)
+    {
+        this.queryString = storedProcedureBaseString;
+
+        for (const [argName, argValue] of Object.entries(storedProcedureArgs)){
+            this.queryString = this.queryString.replace(`[${argName}]`, argValue)
+        }
+
+        return(this);
+    }
+
     addUpdates(updateList)
     {
         updateList.forEach(update=>{
@@ -263,6 +274,8 @@ class queryWrapper {
 
         return(this);
     }
+
+
 
     endQuery()
     {
