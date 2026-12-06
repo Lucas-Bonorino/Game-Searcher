@@ -20,6 +20,9 @@ function Process_Sentence(sentence) {
     //Simplifies the spacing in the title
     new_sentence = new_sentence.replaceAll(/[ \t\r\n\v\f]+/g, " ");
 
+    //gives support to games with commercial & in the title
+    new_sentence = new_sentence.replaceAll('%26', '&');
+
     //The trim removes any whitespaces from the beggining or end of the sentence
     new_sentence = new_sentence.trim();
 

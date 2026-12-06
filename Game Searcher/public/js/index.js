@@ -1,12 +1,35 @@
-import { Consult, AddGame } from "./game";
+import { Consult, AddGame, AdvancedGameSearch } from "./game";
 import { login, signup} from "./auth";
 
 const searchButton = document.getElementById('search-button');
 
 if(searchButton){
     searchButton.addEventListener('click', ()=> {
-        let search_field = document.getElementById("search-field").value.trim();
-        Consult(search_field);
+        let searchField = document.getElementById("search-field").value.trim();
+        Consult(searchField);
+    });
+}
+
+const advancedSearchButton = document.getElementById('advanced-search-button');
+
+if(advancedSearchButton){
+    advancedSearchButton.addEventListener('click', ()=> {
+        location.assign('/advancedSearch');
+    });
+}
+
+const advancedSearchSubmissionButton = document.getElementById('advanced-search-submission');
+
+if(advancedSearchSubmissionButton){ 
+    advancedSearchSubmissionButton.addEventListener('click', ()=> {
+        let nameField = document.getElementById("name-field").value.trim();
+        let keywordsField = document.getElementById("keywords-field").value.trim();
+        let tagsField = document.getElementById("Tags-field").value.trim();
+        let exactReleaseDate = document.getElementById("exact-release-date-field").value;
+        let minimumReleaseField = document.getElementById("minimum-release-date-field").value;
+        let maximumReleaseField = document.getElementById("maximum-release-date-field").value;
+        let includeAllField = document.getElementById("should-use-exclusive-search-field").checked;
+        AdvancedGameSearch(nameField, keywordsField,tagsField,exactReleaseDate, minimumReleaseField, maximumReleaseField, includeAllField);
     });
 }
 
@@ -14,9 +37,9 @@ const loginButton = document.getElementById('login-submission');
 
 if(loginButton){
     loginButton.addEventListener('click', ()=> {
-        let email_field = document.getElementById("email-field").value.trim();
-        let password_field = document.getElementById("password-field").value.trim();
-        login(email_field, password_field);
+        let emailField = document.getElementById("email-field").value.trim();
+        let passwordField = document.getElementById("password-field").value.trim();
+        login(emailField, passwordField);
     });
 }
 
@@ -24,11 +47,11 @@ const signupButton = document.getElementById("signup-submission");
 
 if(signupButton){
     signupButton.addEventListener('click', ()=> {
-        let email_field = document.getElementById("email-field").value.trim();
-        let password_field = document.getElementById("password-field").value.trim();
-        let password_confirm_field = document.getElementById("password-confirm-field").value.trim();
-        let name_field = document.getElementById("name-field").value.trim();
-        signup(email_field, name_field, password_field, password_confirm_field);
+        let emailField = document.getElementById("email-field").value.trim();
+        let passwordField = document.getElementById("password-field").value.trim();
+        let passwordConfirmField = document.getElementById("password-confirm-field").value.trim();
+        let nameField = document.getElementById("name-field").value.trim();
+        signup(emailField, nameField, passwordField, passwordConfirmField);
     });
 }
 
@@ -36,11 +59,11 @@ const addGameButton = document.getElementById("add-game-submission");
 
 if(addGameButton){
     addGameButton.addEventListener('click', ()=> {
-        let game_name_field = document.getElementById("name-field").value.trim();
-        let description_field = document.getElementById("description-field").value.trim();
-        let release_date_field = document.getElementById("release-date-field").value;
-        let tags_field = document.getElementById("tags-field").value.trim();
-        let cover_field = document.getElementById("game-cover-field").files[0];
-        AddGame(game_name_field, description_field, tags_field, release_date_field, cover_field);
+        let gameNameField = document.getElementById("name-field").value.trim();
+        let descriptionField = document.getElementById("description-field").value.trim();
+        let releaseDateField = document.getElementById("release-date-field").value;
+        let tagsField = document.getElementById("tags-field").value.trim();
+        let coverField = document.getElementById("game-cover-field").files[0];
+        AddGame(gameNameField, descriptionField, tagsField, releaseDateField, coverField);
     });
 }

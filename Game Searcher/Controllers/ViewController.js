@@ -38,7 +38,14 @@ const getAddGamePage=(req, res, next)=>{
 }
 
 const getUpdateGamePage=(req, res, next)=>{
-    res.status(200).render('updateGame');
+    const user = res.locals.user;
+    res.status(200).render('updateGame', {user});
+}
+
+const getAdvancedSearchPage=(req, res, next)=>{
+    const user = res.locals.user;
+    console.log("getAdvancedSearchPage path reached");
+    res.status(200).render('advancedSearch', {user});
 }
 
 const isLogged=catchAsyncWrapper(async(req, res, next)=>{
@@ -70,6 +77,7 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
 })
 
 module.exports={
+    getAdvancedSearchPage,
     getMainPage,
     getGamePage,
     getResults,

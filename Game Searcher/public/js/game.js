@@ -1,12 +1,15 @@
 export const Consult=(search_field)=>{
-    let tags=search_field.replaceAll(/[ \t\r\n\v\f]+/g, "+");
-
-    let plusLen=tags.replaceAll(/[^+]/g, "").length;
+    let tagsBuffer = search_field.split(',');
+    let ProcessedTags = [];
+    tagsBuffer.forEach(tag => {
+        ProcessedTags.push(encodeURIComponent(tag.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+")));
+    });
 
     let queryString='';
-  
-    if(plusLen!==tags.length)
-        queryString=`?tags=${tags}`;
+
+    if(ProcessedTags.length > 0){
+        queryString = `?tags=${ProcessedTags.join(',')}`;
+    }
 
     location.assign('/results'+queryString);
 }
@@ -32,3 +35,46 @@ export const AddGame=(name, description, tags, release, gameCover) =>{
                 location.assign("/");
             }});
 } 
+
+export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minimumRelease, maximumRelease, includeAll,)=>{
+    let queryString="";
+    let queries = [];
+    if(name.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){
+        queries.push(`name=${encodeURIComponent(name.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+"))}`);
+    }
+
+    if(keywords.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){  
+        queries.push(`keywords=${keywords.replaceAll(/[ \t\r\n\v\f,]+/g, "+")}`);
+    }
+
+    if(tags.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){  
+        let tagsBuffer = tags.split(',');
+        let ProcessedTags = [];
+        tagsBuffer.forEach(tag => {
+            ProcessedTags.push(encodeURIComponent(tag.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+")));
+        });
+        queries.push(`tags=${ProcessedTags.join(',')}`);
+    }
+
+    if(exactReleaseDate && exactReleaseDate.length > 0){  
+        queries.push(`release[eq]=${exactReleaseDate}`);
+    }
+
+    if(minimumRelease && minimumRelease.length > 0){
+        queries.push(`release[gte]=${minimumRelease}`);
+    }
+
+    if(maximumRelease && maximumRelease.length > 0){
+        queries.push(`release[lte]=${maximumRelease}`);
+    }
+
+    if(queries.length > 0){
+        queryString += queries.join("&") + `&option=${includeAll? "ALL" : "ANY"}`;
+    }
+
+    if(queryString.length > 0){
+        queryString = "?" + queryString;
+    }
+
+    location.assign('/results'+queryString);
+}

@@ -8,7 +8,7 @@ function generateFilters(query)
     let filters=[];
 
     if(query.tags){
-        const tagFilters = query.tags.toLowerCase().split(' ').map(el=> el.replaceAll("_", " "));
+        const tagFilters = decodeURIComponent(query.tags).toLowerCase().split(',').map(el=> el.replaceAll("+", " "));
 
         const tagFilterOBJ={column: 'tags', operation: '&&', value:tagFilters};
 
@@ -16,7 +16,7 @@ function generateFilters(query)
     }
 
     if(query.name){
-        const nameFilter= '%'+query.name.toLowerCase().replaceAll('_', ' ')+'%';
+        const nameFilter= '%'+decodeURIComponent(query.name).toLowerCase().replaceAll('+', ' ')+'%';
         
         const nameFilterOBJ={column: 'game_name', operation: 'ilike', value:nameFilter};
 
@@ -32,9 +32,7 @@ function generateFilters(query)
     }
 
     if(query.release){
-        const date=Date.parse(Object.values(query.release)[0])/1000;
-
-        Object.keys(query.release).forEach(comparisonOperator => {
+        Object.entries(query.release).forEach(([comparisonOperator, dateData]) => {
             let operation;
 
             switch (comparisonOperator) {
@@ -46,8 +44,8 @@ function generateFilters(query)
                 case 'neq': operation='<>'; break;
             }
             
+            const date=Date.parse(dateData)/1000;
             const dateFilterOBJ={column: 'release_date', operation: operation, value: date, modifier:"to_timestamp"};
-
             filters.push(dateFilterOBJ);
         });
     }

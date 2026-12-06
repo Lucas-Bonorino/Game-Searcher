@@ -12,3 +12,6 @@ block contents
                         div.result-tags
                             each tag in game.tags 
                                 div.game-tag=tag
+                        div.result-release-date
+                            p.result-release-date Release Date: 
+                            p.result-release-date=new Date(game.release_date).toLocaleDateString('pt-BR')
