@@ -7,7 +7,7 @@ block contents
             div.game-page
                 div.game-images
                     canvas.game-display(id='game-page-media')
-                    div.screenshot-list
+                    div.screenshot-list(id='game-screenshots')
                         if(gameData.game_images)
                             each screenshot in gameData.game_images
                                 img.game-screenshot(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)

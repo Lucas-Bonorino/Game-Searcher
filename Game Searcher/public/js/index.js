@@ -72,7 +72,7 @@ if(addGameButton){
 const gamePageCanvas = document.getElementById("game-page-media");
 
 if(gamePageCanvas){
-    const GameScreenshots = document.querySelectorAll("game-screenshot");
+    const GameScreenshots = document.getElementById("game-screenshots");
 
     gamePageMediaCanvasSetup(gamePageCanvas, GameScreenshots);
 }
@@ -101,6 +101,7 @@ if(gameEditSubmitButton){
         }
 
         let coverField = editGameCoverFilePicker.files[0];
-        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField);
+        let screenshotsField = editGameScreenshotFilePicker.files;
+        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField);
     })
 }

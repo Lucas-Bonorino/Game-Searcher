@@ -21,8 +21,24 @@ const upload=multer({
     fileFilter: multerFilter
 })
 
-const resizeImage=async (imageFile, filename, dims)=>{
-    await sharp(imageFile).resize(dims).toFormat('jpeg').jpeg({quality: 90}).toFile(filename);
+const resizeImage=async (imageFile,filePath, filename, dims)=>{
+    let imageNum=0;
+
+    let FileExists = true;
+    //verifies if file exists
+    while(FileExists){
+        try{
+            await fs.stat(`${filePath}-${imageNum}` + ".jpeg");
+            imageNum+=1
+        }
+        catch(err){
+            FileExists = false;
+        }
+    }
+    let DefinitiveFileName = `${filename}-${imageNum}`;
+    let DefinitiveFilePath = `${filePath}-${imageNum}.jpeg`;
+    await sharp(imageFile).resize(dims).toFormat('jpeg').jpeg({quality: 90}).toFile(DefinitiveFilePath);
+    return(DefinitiveFileName);
 }
 
 //Deletes files, should new files exist
@@ -35,7 +51,7 @@ const deleteOutdatedFiles = (resourceName, fieldNamePairs, idFieldLocation, id) 
             if(req.body[fieldNamePair.newImageField]){
                 let imageName = req.body[fieldNamePair.oldImageField];
                 //only tries to delete file if it exists
-                if(imageName.length > 0){
+                if(imageName && imageName.length > 0){
                     try{
                         await fs.rm(path.join(filePath, imageName+'.jpeg'));
                     }
@@ -68,8 +84,6 @@ const getFileNumDir=async(dirPath)=>{
 const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
     return(catchAsyncWrapper(async (req, res, next)=>{
         const dirPath=`public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`;
-   
-        let imageNum=await getFileNumDir('../'+dirPath)+1;
         //For each field that has an image
         await Promise.all(fieldNames.map(async (fieldName, index)=>{
             //If there are files in the file field 
@@ -78,15 +92,14 @@ const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
                 req.body[fieldName]=[];
                 //for each file
                 const dims=dimList[index];
-                await Promise.all (req.files[fieldName].map(async image=>{
-                    const imageName=`${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}-img-${imageNum}`
-                    const fileName=path.join(dirPath,imageName + '.jpeg');
-                    //Resize it 
-                    await resizeImage(image.buffer, fileName, dims);
+                for (image of req.files[fieldName]){
+                    let imageName=`${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}-img-${fieldName}`
+                    let filePath=path.join(dirPath,imageName);
+                    //Resize it and also make name verification
+                    imageName = await resizeImage(image.buffer, filePath, imageName, dims);
                     //Put the name of the image on the list of names in the req body
                     req.body[fieldName].push(imageName);
-                    imageNum+=1;
-                }));
+                };
                 if(req.files[fieldName].length===1){
                     req.body[fieldName]=req.body[fieldName][0];
                 }

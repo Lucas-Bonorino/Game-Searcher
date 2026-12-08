@@ -36,7 +36,7 @@ export const AddGame=(name, description, tags, release, gameCover) =>{
             }});
 } 
 
-export const UpdateGame=(id, gameCover, gameDescription)=>{
+export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots)=>{
     let gameData = new FormData();
     
     if(gameCover){
@@ -45,6 +45,12 @@ export const UpdateGame=(id, gameCover, gameDescription)=>{
 
     if(gameDescription.length > 0){
         gameData.append("descriptionSubstitute", gameDescription);
+    }
+
+    if(gameScreenshots.length > 0){
+        for(gameScreenshot of gameScreenshots){
+            gameData.append('gameImages', gameScreenshot);
+        }
     }
 
     fetch(`/api/v1/games/${id}`, {

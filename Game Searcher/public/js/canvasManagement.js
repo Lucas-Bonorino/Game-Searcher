@@ -2,11 +2,14 @@ export const gamePageMediaCanvasSetup = (gamePageMediaCanvas, GameScreenshots) =
     const CanvasContext = gamePageMediaCanvas.getContext("2d");
 
     if(GameScreenshots){
-        CanvasContext.drawImage(GameScreenshots.firstChild);
-        for(GameScreenshot of GameScreenshots){
+        CanvasContext.drawImage(GameScreenshots.firstChild, 0, 0, gamePageMediaCanvas.width, gamePageMediaCanvas.height);
+
+        console.log(GameScreenshots.children);
+
+        for(const GameScreenshot of GameScreenshots.children){
             GameScreenshot.addEventListener('click', () =>{
-                gamePageMediaCanvas.reset();
-                gamePageMediaCanvas.drawImage(GameScreenshot, 0, 0, GameScreenshot.width, GameScreenshot.height);
+                CanvasContext.reset();
+                CanvasContext.drawImage(GameScreenshot, 0, 0, gamePageMediaCanvas.width, gamePageMediaCanvas.height);
             });
         }
     }
@@ -26,7 +29,7 @@ export const editGameScreenshotCanvasSetup = (editGameScreenshotCanvas, editGame
     const CanvasContext = editGameScreenshotCanvas.getContext("2d");
     
     if(screenshotListDiv.firstChild){
-        CanvasContext.drawImage(screenshotListDiv.firstChild);
+        CanvasContext.drawImage(screenshotListDiv.firstChild, 0, 0,editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
     }
     
     editGameScreenshotFilePicker.addEventListener('change', ()=>{
