@@ -1,5 +1,6 @@
-import { Consult, AddGame, AdvancedGameSearch } from "./game";
+import { Consult, AddGame, UpdateGame, AdvancedGameSearch } from "./game";
 import { login, signup} from "./auth";
+import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup} from "./canvasManagement"
 
 const searchButton = document.getElementById('search-button');
 
@@ -66,4 +67,40 @@ if(addGameButton){
         let coverField = document.getElementById("game-cover-field").files[0];
         AddGame(gameNameField, descriptionField, tagsField, releaseDateField, coverField);
     });
+}
+
+const gamePageCanvas = document.getElementById("game-page-media");
+
+if(gamePageCanvas){
+    const GameScreenshots = document.querySelectorAll("game-screenshot");
+
+    gamePageMediaCanvasSetup(gamePageCanvas, GameScreenshots);
+}
+
+const gameEditSubmitButton = document.getElementById("submit-game-update");
+
+if(gameEditSubmitButton){
+    const editGameCoverCanvas = document.getElementById("edit-page-game-cover");
+    const editGameCoverFilePicker = document.getElementById("edit-game-page-cover-picker");
+    
+    editGamePageCoverSetup(editGameCoverCanvas, editGameCoverFilePicker);
+
+    const editGameScreenshotCanvas = document.getElementById("edit-page-game-screenshots");
+    const editGameScreenshotFilePicker = document.getElementById("edit-game-page-screenshot-picker");
+    const screenshotListDiv = document.getElementById("edit-page-game-screenshot-list");
+
+    editGameScreenshotCanvasSetup(editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv);
+
+    const originalDescriptionText = document.getElementById("edit-game-page-description").value.trim();
+
+    gameEditSubmitButton.addEventListener('click', () =>{
+        let descriptionField = document.getElementById("edit-game-page-description").value.trim();
+
+        if(originalDescriptionText === descriptionField){
+            descriptionField = '';
+        }
+
+        let coverField = editGameCoverFilePicker.files[0];
+        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField);
+    })
 }

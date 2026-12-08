@@ -183,14 +183,12 @@ div.result-data{
     width: 92%;
     padding: .6em;
     border-radius: 10px;
-    /* margin-left: .6em; */
     border-style: inset;
     margin-bottom: 0%;
 }
 
 .result-name {
     margin-bottom: 0px;
-    /* padding-left: .7em; */
 }
 
 .result-tags{
@@ -342,3 +340,188 @@ p.result-release-date{
     color: #424242;
 }
 
+div.game-page{
+    display: flex;
+    flex-direction: row;
+    width: 95%;
+}
+
+div.game-cover-and-description{
+    display:flex;
+    flex-direction: column;
+    height: 90%;
+    width: 30%;
+    margin-left: 20px;
+}
+
+main.game-page-body{
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    display: flex;
+    justify-content: center;
+    align-items: top;
+}
+
+div.game-images{
+    height: 500px;
+    width: 70%;
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column; 
+}
+
+canvas.game-display{
+    height: 70%;
+    width: 90%;
+    object-fit: fill; 
+}
+
+div.screenshot-list{
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    margin-top: 10px;
+    height: 15%;
+    align-items: left;
+}
+
+@supports selector(::-webkit-scrollbar) {
+    .screenshot-list::-webkit-scrollbar {
+        width: 15px;
+    }
+
+    .screenshot-list::-webkit-scrollbar-track {
+        display: block;
+        background-color: #F5F5F5;
+        border-radius: 10px;
+    }
+
+    .screenshot-list::-webkit-scrollbar-thumb {
+        background-color: #424242;
+        border-radius: 10px;
+    }
+
+    .screenshot-list::-webkit-scrollbar-thumb:active{
+        background-color: #a8a8a8;
+    }
+}
+
+div.game-page-cover{
+    height: 150px;
+}
+
+img.game-page-cover{
+    height: 100%;
+    width: 100%;
+    object-fit: fill;
+}
+
+textarea.game-page-description{
+    height: 200px;
+    resize: none;
+}
+
+p.game-page-description{
+    height: 35%;
+    overflow-y: auto;
+}
+
+@supports selector(::-webkit-scrollbar) {
+    .game-page-description::-webkit-scrollbar {
+        width: 15px;
+    }
+
+    .game-page-description::-webkit-scrollbar-track {
+        display: block;
+        background-color: #F5F5F5;
+        border-radius: 10px;
+    }
+
+    .game-page-description::-webkit-scrollbar-thumb {
+        background-color: #424242;
+        border-radius: 10px;
+    }
+
+    .game-page-description::-webkit-scrollbar-thumb:active{
+        background-color: #a8a8a8;
+    }
+}
+
+img.game-screenshot{
+    margin-left: 15px;
+    width: 100px;
+    height: 100%;
+    object-fit: fill;
+}
+
+.game-page-tags{
+    display: flex;
+    flex-direction: row;
+    overflow-x: scroll;
+    margin-bottom: 1em;
+    margin-top: 1em;
+    height: 10%;
+}
+
+@supports selector(::-webkit-scrollbar) {
+    .game-page-tagst::-webkit-scrollbar {
+        width: 15px;
+    }
+
+    .game-page-tags::-webkit-scrollbar-track {
+        display: block;
+        background-color: #F5F5F5;
+        border-radius: 10px;
+    }
+
+    .game-page-tags::-webkit-scrollbar-thumb {
+        background-color: #424242;
+        border-radius: 10px;
+    }
+
+    .game-page-tags::-webkit-scrollbar-thumb:active{
+        background-color: #a8a8a8;
+    }
+}
+
+section.game-page{
+    display: flex;
+    flex-direction: column;
+    justify-content: top;
+    width: 80%;
+    background-color: #F5F5F5;
+    height: 70%;
+    border-radius: 20px;
+    margin-top: 1%;
+    opacity: 100%;
+}
+
+h2.game-page-name{
+    margin-left: 1%;
+}
+
+button.edit-game{
+    border-radius: 10px;
+    height: 100%;
+    width: 100%;
+    margin-left: 1%;
+}
+
+a.game-edit-page-link{
+    height: 10%;
+    width: 10%;
+}
+
+input.file-picker{
+    margin-top: 4%;
+    margin-bottom: 4%;
+}
+
+button.edit-game-submission{
+    border-radius: 10px;
+    height: 10%;
+    width: 10%;
+    margin-left: 20px;
+}

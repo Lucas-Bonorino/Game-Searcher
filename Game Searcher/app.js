@@ -17,7 +17,7 @@ const cors = require('cors');
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname,'Views'));
 
-app.use(helmet());
+app.use(helmet({contentSecurityPolicy: {directives: {imgSrc: ["'self'", "blob:", "data:"]}}}));
 app.use(xss());
 app.use(hpp());
 

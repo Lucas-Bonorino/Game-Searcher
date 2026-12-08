@@ -73,7 +73,7 @@ const checkUpdates=(...cols)=>{
         let atLeastOneUpdate=false;
 
         cols.forEach(col=>{ 
-            atLeastOneUpdate=atLeastOneUpdate|| req.body[col];
+            atLeastOneUpdate=atLeastOneUpdate|| (req.body[col] || req.files[col]);
         });
 
         if(!atLeastOneUpdate){

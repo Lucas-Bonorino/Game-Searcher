@@ -35,7 +35,7 @@ const createResource= Model => catchAsyncWrapper(async (req, res, next)=>{
 const updateResource= Model=>catchAsyncWrapper(async (req, res, next)=>{
     const queryOBJ=new queryWrapper(Model.getResourceName());
 
-    const updates = Model.generateUpdates(req.body);
+    const updates = Model.generateUpdates(req);
     queryOBJ.Update().addUpdates(updates).addFilters(Model.generateIdentifierFilter(req)).Returning(req.validCols).endQuery();
 
     const updatedResource = await queryOBJ.Query();
@@ -75,7 +75,6 @@ const queryAndSendResponse=(Model) =>catchAsyncWrapper(async (req,res, next)=>{
     const statusCode=statusByMethod[req.method.toLowerCase()];
     const answerObject=generatAnswerObj(queryResponse);
 
-    console.log(queryResponse);
     sendResponse(res, statusCode, answerObject);
 })
 

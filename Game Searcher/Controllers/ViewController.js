@@ -37,14 +37,16 @@ const getAddGamePage=(req, res, next)=>{
     res.status(200).render('addGame', {user});
 }
 
-const getUpdateGamePage=(req, res, next)=>{
+const getUpdateGamePage= catchAsyncWrapper(async(req, res, next)=>{
     const user = res.locals.user;
-    res.status(200).render('updateGame', {user});
-}
+    const gameData = await gameController.GetGame(req, res, next);
+
+    res.status(200).render('updateGame', {gameData, user});
+})
 
 const getAdvancedSearchPage=(req, res, next)=>{
     const user = res.locals.user;
-    console.log("getAdvancedSearchPage path reached");
+
     res.status(200).render('advancedSearch', {user});
 }
 

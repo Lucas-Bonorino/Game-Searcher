@@ -26,11 +26,11 @@ function generateFilters(query)
     return(filters);
 }
 
-function generateUpdates(body)
+function generateUpdates(req)
 {
     let updates=[];
 
-    if(body.password){
+    if(req.body.password){
         const date=new Date();
         const passwordUpdate={column:"password", value: body.password};
         const passwordChangedUpdate={column: "password_changed_at", value:date  };
@@ -38,19 +38,19 @@ function generateUpdates(body)
         updates.push(passwordUpdate, passwordChangedUpdate);
     }
 
-    if(body.email){
+    if(req.body.email){
         const emailUpdate={column:"email", value:body.email};
 
         updates.push(emailUpdate);
     }
 
-    if(body.name){
+    if(req.body.name){
         const nameUpdate={column:"name", value:body.name};
 
         updates.push(nameUpdate);
     }
 
-    if(body.role){
+    if(req.body.role){
         const roleUpdate={column:"role", value:body.role};
 
         updates.push(roleUpdate);

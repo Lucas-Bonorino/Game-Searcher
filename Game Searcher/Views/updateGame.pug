@@ -1,0 +1,23 @@
+extends base
+
+block contents
+    main.game-page-body(style={backgroundImage: `url('/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_page_background}.jpeg')`} alt=`${gameData.game_name} background`)
+        section.game-page
+            h2.game-page-name=gameData.game_name
+            div.game-page
+                div.game-images
+                    canvas.game-display(id="edit-page-game-screenshots")
+                    div.screenshot-list(id="edit-page-game-screenshot-list")
+                        if(gameData.game_images)
+                            each screenshot in gameData.game_images
+                                img.game-screenshot(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
+                    input.file-picker(type="file", id="edit-game-page-screenshot-picker", accept="image/png, image/jpeg, image.jpg", multiple)
+                div.game-cover-and-description
+                    div.game-page-cover
+                        img.game-page-cover(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover` id='edit-page-game-cover') 
+                    input.file-picker(type="file", id="edit-game-page-cover-picker", accept="image/png, image/jpeg, image.jpg")
+                    textarea.game-page-description(id="edit-game-page-description", row=6)=gameData.description
+                    div.result-tags
+                        each tag in gameData.tags 
+                            div.game-tag=tag
+            button.edit-game-submission(id="submit-game-update", data-game-id=gameData.game_id) Submit update

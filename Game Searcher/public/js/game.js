@@ -36,6 +36,30 @@ export const AddGame=(name, description, tags, release, gameCover) =>{
             }});
 } 
 
+export const UpdateGame=(id, gameCover, gameDescription)=>{
+    let gameData = new FormData();
+    
+    if(gameCover){
+        gameData.append("gameCover", gameCover);
+    }
+
+    if(gameDescription.length > 0){
+        gameData.append("descriptionSubstitute", gameDescription);
+    }
+
+    fetch(`/api/v1/games/${id}`, {
+        method: "PATCH",
+        body: gameData})
+        .then(response=>response.json())
+        .then(response=>{
+            if(response.status==="fail"){
+                console.log(response.message);
+            }
+            else {
+                location.assign(`/gamePage/${id}`);
+            }});
+}
+
 export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minimumRelease, maximumRelease, includeAll,)=>{
     let queryString="";
     let queries = [];

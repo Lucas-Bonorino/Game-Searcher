@@ -2,6 +2,7 @@ const Model = require("../Models/gameModel");
 const factory= require('./handlerFactory');
 const middlewareFactory=require('./../utils/middlwareFactory');
 const imageProcessing=require('./../utils/imageProcessing');
+const catchAsyncWrapper=require('./../utils/catchAsyncWrapper');
 
 const GetGamesWeb = factory.getResource(Model);
 const AddGameWeb = factory.createResource(Model);
@@ -15,11 +16,23 @@ const UpdateGame = factory.queryAndSendResponse(Model);
 
 const GetGame = factory.executeStoredProcedure(Model, 'getSingleGame');
 
-const checkUpdates=middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'descriptionSubstitute');
-const checkBody=middlewareFactory.checkRequiredBodyFields('name', 'description', 'release');
+const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'descriptionSubstitute', 'gameCover', 'gamePageBackground', 'gameImages');
+const checkBody = middlewareFactory.checkRequiredBodyFields('name', 'description', 'release');
 
-const uploadImages=imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'pageBackground', maxCount: 1}]);
-const resizeImages=imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'pageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','name');
+const uploadImages = imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'gamePageBackground', maxCount: 1}]);
+const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','name');
+const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'body','name');
+
+//Gets game data to edit
+const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
+    const gameData = await GetGame(req, res, next);
+
+    req.body.name=gameData.game_name;
+    req.body.currentCover=gameData.game_cover;
+    req.body.currentBackground=gameData.game_page_background;
+
+    next();
+})
 
 module.exports={
     GetGame,
@@ -29,10 +42,12 @@ module.exports={
     AddGameWeb,
     DeleteGame,
     DeleteGameWeb,
+    deleteOldImages,
     UpdateGame,
     UpdateGameWeb,
     checkUpdates,
     checkBody,
     uploadImages,
+    IncludeCurrentGameData,
     resizeImages
 }

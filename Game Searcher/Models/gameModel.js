@@ -1,4 +1,4 @@
-const connection = require('./../utils/connection');
+const Controller = require('./../Controllers/GameController');
 const APIF =require('./../utils/APIFeatures');
 
 ///This function is responsable for structuring the sql query string by
@@ -55,49 +55,49 @@ function generateFilters(query)
 
 //This function is for processing the body and 
 //And generating the updates we want for the table
-function generateUpdates(body)
+function generateUpdates(req)
 {
     let updates=[];
 
-    if(body.tags){
-        const tagsUpdate={column:"tags", function:{operation:"array_cat", args:[{type: "col", value:"tags"}, {type:"arg", value:body.tags.map(el => el.toLowerCase())}]}};
+    if(req.body.tags){
+        const tagsUpdate={column:"tags", function:{operation:"array_cat", args:[{type: "col", value:"tags"}, {type:"arg", value:req.body.tags.map(el => el.toLowerCase())}]}};
 
         updates.push(tagsUpdate);
     }
 
-    if(body.description)
+    if(req.body.description)
     {
-        const descriptionUpdate={column: "description", operator: "||", operands:[{type: "col", value:"description"}, {type:"arg", value:body.description.trim()}]};
+        const descriptionUpdate={column: "description", operator: "||", operands:[{type: "col", value:"description"}, {type:"arg", value:req.body.description.trim()}]};
 
         updates.push(descriptionUpdate);
     }
 
-    if(body.tagsRemove && !body.tags){
-        const tagsRemovalUpdate={column:"tags", function:{operation:"array_remove", args:[{type: "col", value:"tags"}, {type:"arg", value:body.tagsRemove.toLowerCase()}]}};
+    if(req.body.tagsRemove && !req.body.tags){
+        const tagsRemovalUpdate={column:"tags", function:{operation:"array_remove", args:[{type: "col", value:"tags"}, {type:"arg", value:req.body.tagsRemove.toLowerCase()}]}};
 
         updates.push(tagsRemovalUpdate);
     }
 
-    if(body.descriptionSubstitute && !body.description){
-        const descriptionSubstituteUpdate={column: "description", value: body.descriptionSubstitute.trim()};
+    if(req.body.descriptionSubstitute && !req.body.description){
+        const descriptionSubstituteUpdate={column: "description", value: req.body.descriptionSubstitute.trim()};
 
         updates.push(descriptionSubstituteUpdate);
     }
 
-    if(gameData.gameCover){
-        const gameCoverUpdate={column:"game_cover", value: gameData.gameCover};
+    if(req.body.gameCover){
+        const gameCoverUpdate={column:"game_cover", value: req.body.gameCover};
 
         updates.push(gameCoverUpdate);
     }
 
-    if(gameData.gameImages){
-        const gameImagesUpdate={column:"game_images", function:{operation:"array_cat", args:[{type: "col", value:"game_images"}, {type:"arg", value:gameData.gameImages}]}};
+    if(req.body.gameImages){
+        const gameImagesUpdate={column:"game_images", function:{operation:"array_cat", args:[{type: "col", value:"game_images"}, {type:"arg", value: req.body.gameImages}]}};
         
         updates.push(gameImagesUpdate);
     }
 
-    if(gameDate.pageBackground){
-        const gamePageBackgroundUpdate={column: "game_page_background", value:gameDate.pageBackground };
+    if(req.body.gamePageBackground){
+        const gamePageBackgroundUpdate={column: "game_page_background", value: req.body.gamePageBackground };
         
         updates.push(gamePageBackgroundUpdate);
     }
@@ -142,8 +142,8 @@ function generateValues(gameData)
         cols.push('game_images');
     }
 
-    if(gameData.pageBackground){
-        values.push(gameData.pageBackground);
+    if(gameData.gamePageBackground){
+        values.push(gameData.gamePageBackground);
         values.push('game_page_background');
     }
 
@@ -161,7 +161,7 @@ function getResourceName()
 //we'll use to query a single object we intend on updating or deleting
 function generateIdentifierFilter(req)
 {
-    return([{column: "game_name", operation: "=", value: APIF.Process_Sentence(req.params.game)}]);
+    return([{column: "game_id", operation: "=", value: req.params.game}]);
 }
 
 const storedProcedureDataOrganizer = {'getSingleGame': getGameStoredProcedure};
