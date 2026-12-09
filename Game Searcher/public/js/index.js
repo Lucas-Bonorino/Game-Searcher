@@ -1,6 +1,6 @@
 import { Consult, AddGame, UpdateGame, AdvancedGameSearch } from "./game";
 import { login, signup} from "./auth";
-import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup} from "./canvasManagement"
+import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup} from "./elementManagement"
 
 const searchButton = document.getElementById('search-button');
 
@@ -91,6 +91,49 @@ if(gameEditSubmitButton){
 
     editGameScreenshotCanvasSetup(editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv);
 
+    const tagsEditEl = document.getElementById("edit-tags-field");
+    const tagsDiv = document.getElementById("update-tags");
+
+    //handler for when user enters a new tag
+    tagsEditEl.addEventListener('keydown', (event)=>{
+        if((event.key === "Enter") && (tagsEditEl.value.trim().length > 0)){
+            const newTag = tagsEditEl.value.trim();
+            tagsEditEl.value="";
+
+            tagsEditEl.dataset.tagsIncludeList+=`,${newTag}`;  
+
+            //Creates new div for the tag to be held
+            const newTagDiv = document.createElement("div");
+            newTagDiv.className = "game-tag";
+
+            const newTagText = document.createTextNode(newTag);
+            
+            //Adds a delete button if user decides to remove tag
+            const deleteTagButton = document.createElement("button");
+            deleteTagButton.className = "delete-tag-button";
+
+            deleteTagButton.addEventListener('click', () => {
+                tagsEditEl.dataset.tagsIncludeList.replace(`,${newTag}`, "");  
+                tagsDiv.removeChild(newTagDiv);
+            });
+
+            newTagDiv.appendChild(newTagText);
+            newTagDiv.appendChild(deleteTagButton);
+            tagsDiv.appendChild(newTagDiv);
+        }
+    });
+
+    for(const tagDiv of tagsDiv.children){
+        //Gets button belonging to tag, for some reason, getting the child didn't work, investigate and change to use the children
+        //for better performance
+        const deleteOldTagButton = document.getElementById(`${tagDiv.textContent}-exclude-button`);
+
+        deleteOldTagButton.addEventListener('click', () =>{
+            tagsDiv.dataset.tagsExcludeList+=`,${tagDiv.textContent}`;
+            tagsDiv.removeChild(tagDiv);
+        });
+    }
+
     const originalDescriptionText = document.getElementById("edit-game-page-description").value.trim();
 
     gameEditSubmitButton.addEventListener('click', () =>{
@@ -103,6 +146,8 @@ if(gameEditSubmitButton){
         let coverField = editGameCoverFilePicker.files[0];
         let screenshotsField = editGameScreenshotFilePicker.files;
         let imagesToExcludeField = editGameScreenshotFilePicker.dataset.excludeList.trim().split(' ');
-        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField, imagesToExcludeField);
-    })
+        let tagsToAdd = tagsEditEl.dataset.tagsIncludeList.replace(",", "").split(',');
+        let tagsToRemove = tagsDiv.dataset.tagsExcludeList.replace(",", "").split(',');
+        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField, imagesToExcludeField, tagsToAdd, tagsToRemove);
+    }); 
 }

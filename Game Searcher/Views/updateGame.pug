@@ -19,7 +19,9 @@ block contents
                         img.game-page-cover(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover` id='edit-page-game-cover') 
                     input.file-picker(type="file", id="edit-game-page-cover-picker", accept="image/png, image/jpeg, image.jpg")
                     textarea.game-page-description(id="edit-game-page-description", row=6)=gameData.description
-                    div.result-tags
+                    input(input="text", id="edit-tags-field", data-tags-include-list="")
+                    div.result-tags(id="update-tags" data-tags-exclude-list="")
                         each tag in gameData.tags 
                             div.game-tag=tag
+                                button.delete-tag-button(id=`${tag}-exclude-button`)
             button.edit-game-submission(id="submit-game-update", data-game-id=gameData.game_id) Submit update

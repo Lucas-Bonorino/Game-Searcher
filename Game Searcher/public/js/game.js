@@ -36,7 +36,7 @@ export const AddGame=(name, description, tags, release, gameCover) =>{
             }});
 } 
 
-export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screenshotsToExclude)=>{
+export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screenshotsToExclude, tagsToAdd, tagsToRemove)=>{
     let gameData = new FormData();
     
     if(gameCover){
@@ -55,6 +55,14 @@ export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screen
 
     if(screenshotsToExclude.length > 0){
         gameData.append("imagesToExclude", screenshotsToExclude);
+    }
+
+    if(tagsToAdd.length > 0){
+        gameData.append("tags", tagsToAdd);
+    }
+
+    if(tagsToRemove.length > 0){
+        gameData.append("tagsRemove", tagsToRemove);
     }
 
     fetch(`/api/v1/games/${id}`, {
