@@ -56,28 +56,43 @@ const deleteOutdatedFiles = (resourceName, fieldNamePairs, idFieldLocation, id) 
                         await fs.rm(path.join(filePath, imageName+'.jpeg'));
                     }
                     catch(err){
-                        
+                        console.log(`ImageProcssing:deleteOutdatedFiles no file with name ${path.join(filePath, imageName+'.jpeg')} found`);
                     }
                 }
             }
-        }))
+        }));
 
         next(); 
     }));
 }
 
-const getFileNumDir=async(dirPath)=>{
-    let numFiles;
-    try{
-        const files= await fs.readdir(path.join(__dirname, dirPath));
-        numFiles=files.length;
-    }
-    catch(err){
-        await fs.mkdir(path.join(__dirname, dirPath));
-        numFiles=0;
-    }
+const deleteNamedFiles = (resourceName, fieldNames, idFieldLocation, id) =>{
+    return(catchAsyncWrapper(async (req, res, next)=>{
+        //base path for files pertaining to the game
+        let filePath = `public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`
+        await Promise.all(fieldNames.map(async (fieldName) =>{
+            let imageNames = req.body[fieldName];
+            
+            if(imageNames){
+                //Correction for cases where the field was sent as a string
+                if(typeof(imageNames) === "string"){
+                    imageNames=imageNames.split(',');
+                }
 
-    return(numFiles);
+                await Promise.all(imageNames.map(async (imageName) => {
+                    if(imageName && imageName.length > 0){
+                        try{
+                            await fs.rm(path.join(filePath, imageName+'.jpeg'));
+                        }
+                        catch(err){
+                            console.log(`ImageProcssing:deleteNamedFiles no file with name ${path.join(filePath, imageName+'.jpeg')} found`);
+                        }
+                }}));
+            }
+        }));
+
+        next(); 
+    }));
 }
 
 //function to resize any images that might be uploaded on forms to the api
@@ -87,7 +102,7 @@ const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
         //For each field that has an image
         await Promise.all(fieldNames.map(async (fieldName, index)=>{
             //If there are files in the file field 
-            if(req.files[fieldName]){
+            if(req.files && req.files[fieldName]){
                 //create a field in the body to hold the file names
                 req.body[fieldName]=[];
                 //for each file
@@ -104,14 +119,13 @@ const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
                     req.body[fieldName]=req.body[fieldName][0];
                 }
             }
-            
-            
         }));
         next(); 
     }));
 }
 
 module.exports={
+    deleteNamedFiles,
     deleteOutdatedFiles,
     upload,
     resizeImages

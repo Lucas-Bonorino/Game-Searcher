@@ -12,6 +12,6 @@ Router.use(AuthController.protect);
 
 Router.route("/:game")
     .delete(AuthController.restrictTo('ADMIN'), Controller.DeleteGame)
-    .patch(Controller.uploadImages, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.resizeImages, Controller.deleteOldImages, Controller.UpdateGame);
+    .patch(Controller.uploadImages, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.resizeImages,Controller.deleteGameScreenshots, Controller.deleteOldImages, Controller.UpdateGame);
 
 module.exports=Router;

@@ -59,26 +59,33 @@ function generateUpdates(req)
 {
     let updates=[];
 
-    if(req.body.tags){
-        const tagsUpdate={column:"tags", function:{operation:"array_cat", args:[{type: "col", value:"tags"}, {type:"arg", value:req.body.tags.map(el => el.toLowerCase())}]}};
+    if(req.body.tagsRemove || req.body.tags){
+        let newTagList = req.body.currentTags;
+
+        if(req.body.tagsRemove){
+            //corrects tags to remove sent as a string instead of an array
+            if(typeof(req.body.tagsRemove) === "string"){
+                req.body.tagsRemove = req.body.tagsRemove.split(",");
+            }
+
+            newTagList = newTagList.filter((value) => !req.body.tagsRemove.includes(value));
+        }
+
+        if(req.body.tags){
+            //corrects tags sent as a string instead of an array
+            if(typeof(req.body.tags) === "string"){
+                req.body.tags = req.body.tags.split(",");
+            }
+
+            newTagList = newTagList.concat(req.body.tags.map(el => el.toLowerCase().trim()));
+        }
+        
+        tagsUpdate={column:"tags", value:newTagList};
 
         updates.push(tagsUpdate);
     }
 
-    if(req.body.description)
-    {
-        const descriptionUpdate={column: "description", operator: "||", operands:[{type: "col", value:"description"}, {type:"arg", value:req.body.description.trim()}]};
-
-        updates.push(descriptionUpdate);
-    }
-
-    if(req.body.tagsRemove && !req.body.tags){
-        const tagsRemovalUpdate={column:"tags", function:{operation:"array_remove", args:[{type: "col", value:"tags"}, {type:"arg", value:req.body.tagsRemove.toLowerCase()}]}};
-
-        updates.push(tagsRemovalUpdate);
-    }
-
-    if(req.body.descriptionSubstitute && !req.body.description){
+    if(req.body.description){
         const descriptionSubstituteUpdate={column: "description", value: req.body.descriptionSubstitute.trim()};
 
         updates.push(descriptionSubstituteUpdate);
@@ -90,8 +97,26 @@ function generateUpdates(req)
         updates.push(gameCoverUpdate);
     }
 
-    if(req.body.gameImages){
-        const gameImagesUpdate={column:"game_images", function:{operation:"array_cat", args:[{type: "col", value:"game_images"}, {type:"arg", value: req.body.gameImages}]}};
+    if(req.body.gameImages || req.body.imagesToExclude){
+        let newImages = req.body.currentImages;
+
+        if(req.body.gameImages){
+            if(typeof(req.body.gameImages) === "string"){
+                req.body.gameImages = req.body.gameImages.split(",");
+            }
+
+            newImages = newImages.concat(req.body.gameImages);
+        }
+
+        if(req.body.imagesToExclude){
+            if(typeof(req.body.imagesToExclude) === "string"){
+                req.body.imagesToExclude = req.body.imagesToExclude.split(",");
+            }
+
+            newImages = newImages.filter((value) => !req.body.imagesToExclude.includes(value));
+        }
+
+        const gameImagesUpdate={column:"game_images", value: newImages};
         
         updates.push(gameImagesUpdate);
     }

@@ -16,12 +16,13 @@ const UpdateGame = factory.queryAndSendResponse(Model);
 
 const GetGame = factory.executeStoredProcedure(Model, 'getSingleGame');
 
-const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'descriptionSubstitute', 'gameCover', 'gamePageBackground', 'gameImages');
+const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'gameCover', 'gamePageBackground', 'gameImages', 'imagesToExclude');
 const checkBody = middlewareFactory.checkRequiredBodyFields('name', 'description', 'release');
 
 const uploadImages = imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'gamePageBackground', maxCount: 1}]);
 const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','name');
 const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'body','name');
+const deleteGameScreenshots = imageProcessing.deleteNamedFiles('games', ['imagesToExclude'], 'body', 'name');
 
 //Gets game data to edit
 const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
@@ -30,6 +31,9 @@ const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
     req.body.name=gameData.game_name;
     req.body.currentCover=gameData.game_cover;
     req.body.currentBackground=gameData.game_page_background;
+
+    req.body.currentImages=gameData.game_images;
+    req.body.currentTags=gameData.tags;
 
     next();
 })
@@ -43,6 +47,7 @@ module.exports={
     DeleteGame,
     DeleteGameWeb,
     deleteOldImages,
+    deleteGameScreenshots,
     UpdateGame,
     UpdateGameWeb,
     checkUpdates,

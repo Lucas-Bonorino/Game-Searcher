@@ -102,6 +102,7 @@ if(gameEditSubmitButton){
 
         let coverField = editGameCoverFilePicker.files[0];
         let screenshotsField = editGameScreenshotFilePicker.files;
-        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField);
+        let imagesToExcludeField = editGameScreenshotFilePicker.dataset.excludeList.trim().split(' ');
+        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField, imagesToExcludeField);
     })
 }

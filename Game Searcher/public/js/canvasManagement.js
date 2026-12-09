@@ -4,8 +4,6 @@ export const gamePageMediaCanvasSetup = (gamePageMediaCanvas, GameScreenshots) =
     if(GameScreenshots){
         CanvasContext.drawImage(GameScreenshots.firstChild, 0, 0, gamePageMediaCanvas.width, gamePageMediaCanvas.height);
 
-        console.log(GameScreenshots.children);
-
         for(const GameScreenshot of GameScreenshots.children){
             GameScreenshot.addEventListener('click', () =>{
                 CanvasContext.reset();
@@ -23,30 +21,113 @@ export const editGamePageCoverSetup = (editGamePageCoverCanvas, newCoverFilePick
     });
 }
 
+function clampFileList(FileList){
+    let ClampedFileList = new DataTransfer();
 
+    Array.from(FileList).slice(0,5).forEach((file) => {
+        ClampedFileList.items.add(file);
+    })
 
-export const editGameScreenshotCanvasSetup = (editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv) =>{
-    const CanvasContext = editGameScreenshotCanvas.getContext("2d");
-    
+    return(ClampedFileList.files);
+}
+
+function RemoveUploadedFile(fileToRemove, FileList){
+    let ClampedFileList = new DataTransfer();
+
+    Array.from(FileList).filter((value) => value.name !== fileToRemove).forEach((file) => {
+        ClampedFileList.items.add(file);
+    })
+
+    return(ClampedFileList.files);
+}
+
+function exisistingScreenshotsCanvasSetup(editGameScreenshotCanvas,editGameScreenshotFilePicker, screenshotListDiv, CanvasContext){
+    // If there is at least one screenshot
     if(screenshotListDiv.firstChild){
-        CanvasContext.drawImage(screenshotListDiv.firstChild, 0, 0,editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
+        //Draw it
+        CanvasContext.drawImage(screenshotListDiv.firstChild.firstChild, 0, 0,editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
+
+        //For each screenshot
+        for(const GameScreenshotDiv of screenshotListDiv.children){
+            const GameScreenshotImg = GameScreenshotDiv.children[0];
+            const RemoveScreenshotButton = GameScreenshotDiv.children[1];
+
+            //Add a listener to paint it to the canvas when it is clicked in the preview
+            GameScreenshotImg.addEventListener('click', () =>{
+                CanvasContext.reset();
+                CanvasContext.drawImage(GameScreenshotImg, 0, 0, editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
+            });
+
+            //Add a listener to support removing it from the list of screenshots
+            RemoveScreenshotButton.addEventListener('click', () => {
+                screenshotListDiv.removeChild(GameScreenshotDiv);
+                editGameScreenshotFilePicker.dataset.excludeList+=`${GameScreenshotImg.id} `;
+                
+                //if there are any screenshot left, paint the first one, otherwise, clear the canvas
+                if(screenshotListDiv.firstChild){
+                    CanvasContext.drawImage(screenshotListDiv.firstChild.firstChild, 0, 0,editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
+                }
+                else{
+                    CanvasContext.reset();
+                }
+            });
+        }
     }
-    
+}
+
+function newScreenshotsCanvasSetup(editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv, CanvasContext){
+    //Whenenever a new screenshot file is uploaded
     editGameScreenshotFilePicker.addEventListener('change', ()=>{
         if(editGameScreenshotFilePicker.files){
-            let initialScreenshotLen = editGameScreenshotFilePicker.files.length;
-            editGameScreenshotFilePicker.files.length = Math.min(5, initialScreenshotLen);
-            for(file of editGameScreenshotFilePicker.files){
+            //Clamp the file list so no more than 5 files being sent at a time
+            editGameScreenshotFilePicker.files = clampFileList(editGameScreenshotFilePicker.files);
+
+            //for each file
+            for(const file of editGameScreenshotFilePicker.files){
+                //Creates the elements needed for the preview 
+                const screenshotImageContainer = document.createElement("div");
+                screenshotImageContainer.className="screenshot-container";
+                const removeImageButton = document.createElement("button");
+                removeImageButton.className="delete-game-screenshot";
+
+                //Adds the thumbnail preview
                 const screenshotImageElement = new Image();
                 screenshotImageElement.className = "game-screenshot";
                 screenshotImageElement.src = URL.createObjectURL(file);
                 
+                //Add a listener to paint it to the canvas when it is clicked in the preview
                 screenshotImageElement.addEventListener('click', ()=>{
                     CanvasContext.reset();
                     CanvasContext.drawImage(screenshotImageElement, 0, 0,editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
                 });
-    
-                screenshotListDiv.appendChild(screenshotImageElement);
-        }}
+                
+                //Add a listener to support removing it from the list of screenshot uploads
+                removeImageButton.addEventListener('click', ()=>{
+                    screenshotListDiv.removeChild(screenshotImageContainer);
+                    //remove it from the list of files to be sent
+                    editGameScreenshotFilePicker.files = RemoveUploadedFile(file.name, editGameScreenshotFilePicker.files);
+
+                    //if there are any screenshot left, paint the first one, otherwise, clear the canvas
+                    if(screenshotListDiv.firstChild){
+                        CanvasContext.drawImage(screenshotListDiv.firstChild.firstChild, 0, 0,editGameScreenshotCanvas.width, editGameScreenshotCanvas.height);
+                    }
+                    else{
+                        CanvasContext.reset();
+                    }
+                });
+
+                screenshotImageContainer.appendChild(screenshotImageElement);
+                screenshotImageContainer.appendChild(removeImageButton);
+                screenshotListDiv.appendChild(screenshotImageContainer);
+            }
+        }
     })
+}
+
+export const editGameScreenshotCanvasSetup = (editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv) =>{
+    const CanvasContext = editGameScreenshotCanvas.getContext("2d");
+    
+    exisistingScreenshotsCanvasSetup(editGameScreenshotCanvas,editGameScreenshotFilePicker, screenshotListDiv, CanvasContext);
+    
+    newScreenshotsCanvasSetup(editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv, CanvasContext);
 }

@@ -10,8 +10,10 @@ block contents
                     div.screenshot-list(id="edit-page-game-screenshot-list")
                         if(gameData.game_images)
                             each screenshot in gameData.game_images
-                                img.game-screenshot(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
-                    input.file-picker(type="file", id="edit-game-page-screenshot-picker", accept="image/png, image/jpeg, image.jpg", multiple)
+                                div.screenshot-container
+                                    img.edit-game-screenshot(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
+                                    button.delete-game-screenshot
+                    input.file-picker(type="file", id="edit-game-page-screenshot-picker", accept="image/png, image/jpeg, image.jpg", data-exclude-list="", multiple)
                 div.game-cover-and-description
                     div.game-page-cover
                         img.game-page-cover(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover` id='edit-page-game-cover') 
