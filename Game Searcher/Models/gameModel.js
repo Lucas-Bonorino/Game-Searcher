@@ -79,6 +79,10 @@ function generateUpdates(req)
 
             newTagList = newTagList.concat(req.body.tags.map(el => el.toLowerCase().trim()));
         }
+
+        newTagList = new Set(newTagList);
+
+        newTagList = [...newTagList];
         
         tagsUpdate={column:"tags", value:newTagList};
 
