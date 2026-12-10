@@ -17,7 +17,7 @@ export const Consult=(search_field)=>{
 export const AddGame=(name, description, tags, release, gameCover, pageBackgroundField, screenshotsField) =>{  
     let gameData = new FormData();
     
-    gameData.append("name", name);
+    gameData.append("gameName", name);
     gameData.append("tags", tags.replaceAll(/[^a-zA-Z0-9\s,&-]/g, ""));
     gameData.append("release", release);
     gameData.append("description", description);
@@ -91,7 +91,7 @@ export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minim
     let queryString="";
     let queries = [];
     if(name.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){
-        queries.push(`name=${encodeURIComponent(name.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+"))}`);
+        queries.push(`gameName=${encodeURIComponent(name.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+"))}`);
     }
 
     if(keywords.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){  
@@ -128,4 +128,21 @@ export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minim
     }
 
     location.assign('/results'+queryString);
+}
+
+export const DeleteGame=(id, gameName) =>{
+    let queryString=`${id}`;
+
+    queryString+=`?gameName=${encodeURIComponent(gameName.trim().replaceAll(/[ \t\r\n\v\f]+/g, "-").toLowerCase())}`;
+
+    fetch(`/api/v1/games/${queryString}`, {
+        method: "DELETE"})
+        .then(response=>response.json())
+        .then(response=>{
+            if(response.status==="fail"){
+                console.log(response.message);
+            }
+            else {
+                location.assign("/");
+            }});
 }

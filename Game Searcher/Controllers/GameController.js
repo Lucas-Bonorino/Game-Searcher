@@ -17,18 +17,19 @@ const UpdateGame = factory.queryAndSendResponse(Model);
 const GetGame = factory.executeStoredProcedure(Model, 'getSingleGame');
 
 const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'gameCover', 'gamePageBackground', 'gameImages', 'imagesToExclude');
-const checkBody = middlewareFactory.checkRequiredBodyFields('name', 'description', 'release', 'gameCover');
+const checkBody = middlewareFactory.checkRequiredBodyFields('gameName', 'description', 'release', 'gameCover');
 
 const uploadImages = imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'gamePageBackground', maxCount: 1}]);
-const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','name');
-const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'body','name');
-const deleteGameScreenshots = imageProcessing.deleteNamedFiles('games', ['imagesToExclude'], 'body', 'name');
+const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','gameName');
+const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'body','gameName');
+const deleteGameScreenshots = imageProcessing.deleteNamedFiles('games', ['imagesToExclude'], 'body', 'gameName');
+const deleteAllGameImages = imageProcessing.deleteResourceFiles('games', 'query', 'gameName');
 
 //Gets game data to edit
 const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
     const gameData = await GetGame(req, res, next);
 
-    req.body.name=gameData.game_name;
+    req.body.gameName=gameData.game_name;
     req.body.currentCover=gameData.game_cover;
     req.body.currentBackground=gameData.game_page_background;
 
@@ -48,6 +49,7 @@ module.exports={
     DeleteGameWeb,
     deleteOldImages,
     deleteGameScreenshots,
+    deleteAllGameImages,
     UpdateGame,
     UpdateGameWeb,
     checkUpdates,

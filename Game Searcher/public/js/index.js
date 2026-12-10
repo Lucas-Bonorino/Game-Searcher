@@ -1,4 +1,4 @@
-import { Consult, AddGame, UpdateGame, AdvancedGameSearch } from "./game";
+import { Consult, AddGame, UpdateGame, AdvancedGameSearch, DeleteGame } from "./game";
 import { login, signup} from "./auth";
 import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup, clampFileList} from "./elementManagement"
 
@@ -166,4 +166,15 @@ if(gameEditSubmitButton){
         let backgroundFileField = gamePageBackgroundFilePicker.files[0];
         UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField, imagesToExcludeField, tagsToAdd, tagsToRemove, backgroundFileField);
     }); 
+}
+
+const gameDeleteButton = document.getElementById("delete-game-button");
+
+if(gameDeleteButton){
+    const gameID = gameDeleteButton.dataset.gameId;
+    const gameName = gameDeleteButton.dataset.gameName;
+
+    gameDeleteButton.addEventListener('click', ()=>{
+        DeleteGame(gameID, gameName);
+    })
 }

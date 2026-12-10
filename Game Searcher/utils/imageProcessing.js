@@ -50,11 +50,7 @@ const resizeImage=async (imageFile,filePath, filename, dims)=>{
         await sharp(imageFile).resize(dims).toFormat('jpeg').jpeg({quality: 90}).toFile(DefinitiveFilePath);
     }
     catch(err){
-        console.log('-------------');
-        console.log(filePath);
-        console.log(filename);
         console.log(err);
-        console.log('-------------');
     }
     return(DefinitiveFileName);
 }
@@ -148,7 +144,23 @@ const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
     }));
 }
 
+const deleteResourceFiles = (resourceName, idFieldLocation, id)=>{
+    return(catchAsyncWrapper(async (req, res, next)=>{
+        const dirPath=`../public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`;
+
+        try{
+            await fs.rm(path.join(__dirname, dirPath), {recursive: true});
+        }
+        catch(err){
+            console.log(`ImageProcssing:deleteResourceFiles path ${path.join(__dirname, dirPath)} not found`);
+        }
+
+        next(); 
+    }));
+}
+
 module.exports={
+    deleteResourceFiles,
     deleteNamedFiles,
     deleteOutdatedFiles,
     upload,

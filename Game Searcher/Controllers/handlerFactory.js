@@ -45,7 +45,7 @@ const updateResource= Model=>catchAsyncWrapper(async (req, res, next)=>{
 
 const deleteResource= Model=>catchAsyncWrapper(async (req, res, next)=>{
     const queryOBJ=new queryWrapper(Model.getResourceName());
-  
+
     queryOBJ.Delete().addFilters(Model.generateIdentifierFilter(req)).Returning(req.validCols).endQuery();
 
     const deletedResource = await queryOBJ.Query();
@@ -65,8 +65,7 @@ const errorByMethod={
 const queryAndSendResponse=(Model) =>catchAsyncWrapper(async (req,res, next)=>{
     const queryFunction=functionByMethod[req.method.toLowerCase()](Model);
     const queryResponse=await queryFunction(req, res, next);
-    
-   
+       
     if(!queryResponse || !queryResponse.length){
         const errorObj=errorByMethod[req.method.toLowerCase()];
         return(next(new appError(errorObj.msg, errorObj.code, 'fail')));

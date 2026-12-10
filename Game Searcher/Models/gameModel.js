@@ -15,8 +15,8 @@ function generateFilters(query)
         filters.push(tagFilterOBJ);
     }
 
-    if(query.name){
-        const nameFilter= '%'+decodeURIComponent(query.name).toLowerCase().replaceAll('+', ' ')+'%';
+    if(query.gameName){
+        const nameFilter= '%'+decodeURIComponent(query.gameName).toLowerCase().replaceAll('+', ' ')+'%';
         
         const nameFilterOBJ={column: 'game_name', operation: 'ilike', value:nameFilter};
 
@@ -141,8 +141,8 @@ function generateValues(gameData)
     let values=[];
     let cols=[];
 
-    if(gameData.name){
-        values.push(APIF.Process_Sentence(gameData.name));
+    if(gameData.gameName){
+        values.push(APIF.Process_Sentence(gameData.gameName));
         cols.push('game_name');
     }
     
