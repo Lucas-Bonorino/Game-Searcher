@@ -57,7 +57,8 @@ const checkRequiredBodyFields=(...cols)=>{
         let missingBodyPart=false;
 
         cols.forEach(col=>{
-            missingBodyPart=missingBodyPart|| !req.body[col]; 
+            let FieldExists = req.files ? (!req.body[col] && !req.files[col]) : !req.body[col];
+            missingBodyPart=missingBodyPart|| FieldExists; 
         })  
 
         if(missingBodyPart){

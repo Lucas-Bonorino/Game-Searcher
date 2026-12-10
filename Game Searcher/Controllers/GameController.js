@@ -17,7 +17,7 @@ const UpdateGame = factory.queryAndSendResponse(Model);
 const GetGame = factory.executeStoredProcedure(Model, 'getSingleGame');
 
 const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'gameCover', 'gamePageBackground', 'gameImages', 'imagesToExclude');
-const checkBody = middlewareFactory.checkRequiredBodyFields('name', 'description', 'release');
+const checkBody = middlewareFactory.checkRequiredBodyFields('name', 'description', 'release', 'gameCover');
 
 const uploadImages = imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'gamePageBackground', maxCount: 1}]);
 const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'body','name');

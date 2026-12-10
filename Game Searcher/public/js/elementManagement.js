@@ -21,7 +21,7 @@ export const editGamePageCoverSetup = (editGamePageCoverCanvas, newCoverFilePick
     });
 }
 
-function clampFileList(FileList){
+export const clampFileList = (FileList)=>{
     let ClampedFileList = new DataTransfer();
 
     Array.from(FileList).slice(0,5).forEach((file) => {
@@ -31,7 +31,7 @@ function clampFileList(FileList){
     return(ClampedFileList.files);
 }
 
-function RemoveUploadedFile(fileToRemove, FileList){
+export const RemoveUploadedFile = (fileToRemove, FileList)=>{
     let ClampedFileList = new DataTransfer();
 
     Array.from(FileList).filter((value) => value.name !== fileToRemove).forEach((file) => {

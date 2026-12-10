@@ -21,6 +21,15 @@ const upload=multer({
     fileFilter: multerFilter
 })
 
+const verifyDirectory=async(dirPath)=>{
+    try{
+        await fs.stat(path.join(__dirname, dirPath));
+    }
+    catch(err){
+        await fs.mkdir(path.join(__dirname, dirPath));
+    }
+}
+
 const resizeImage=async (imageFile,filePath, filename, dims)=>{
     let imageNum=0;
 
@@ -37,7 +46,16 @@ const resizeImage=async (imageFile,filePath, filename, dims)=>{
     }
     let DefinitiveFileName = `${filename}-${imageNum}`;
     let DefinitiveFilePath = `${filePath}-${imageNum}.jpeg`;
-    await sharp(imageFile).resize(dims).toFormat('jpeg').jpeg({quality: 90}).toFile(DefinitiveFilePath);
+    try{
+        await sharp(imageFile).resize(dims).toFormat('jpeg').jpeg({quality: 90}).toFile(DefinitiveFilePath);
+    }
+    catch(err){
+        console.log('-------------');
+        console.log(filePath);
+        console.log(filename);
+        console.log(err);
+        console.log('-------------');
+    }
     return(DefinitiveFileName);
 }
 
@@ -46,6 +64,8 @@ const deleteOutdatedFiles = (resourceName, fieldNamePairs, idFieldLocation, id) 
     return(catchAsyncWrapper(async (req, res, next)=>{
         //base path for files pertaining to the game
         let filePath = `public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`
+
+        await verifyDirectory('../' + filePath);
         await Promise.all(fieldNamePairs.map(async (fieldNamePair) =>{
             //if there are new images and should delete old ones
             if(req.body[fieldNamePair.newImageField]){
@@ -70,6 +90,8 @@ const deleteNamedFiles = (resourceName, fieldNames, idFieldLocation, id) =>{
     return(catchAsyncWrapper(async (req, res, next)=>{
         //base path for files pertaining to the game
         let filePath = `public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`
+
+        await verifyDirectory('../' + filePath);
         await Promise.all(fieldNames.map(async (fieldName) =>{
             let imageNames = req.body[fieldName];
             
@@ -99,6 +121,8 @@ const deleteNamedFiles = (resourceName, fieldNames, idFieldLocation, id) =>{
 const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
     return(catchAsyncWrapper(async (req, res, next)=>{
         const dirPath=`public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`;
+
+        await verifyDirectory('../' + dirPath);
         //For each field that has an image
         await Promise.all(fieldNames.map(async (fieldName, index)=>{
             //If there are files in the file field 

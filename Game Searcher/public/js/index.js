@@ -1,6 +1,6 @@
 import { Consult, AddGame, UpdateGame, AdvancedGameSearch } from "./game";
 import { login, signup} from "./auth";
-import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup} from "./elementManagement"
+import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup, clampFileList} from "./elementManagement"
 
 const searchButton = document.getElementById('search-button');
 
@@ -59,13 +59,20 @@ if(signupButton){
 const addGameButton = document.getElementById("add-game-submission");
 
 if(addGameButton){
+    let screenshotsFilePicker= document.getElementById("game-screenshots-field");
+    screenshotsFilePicker.addEventListener('change', () => {
+        clampFileList(screenshotsFilePicker.files);
+    });
+
     addGameButton.addEventListener('click', ()=> {
         let gameNameField = document.getElementById("name-field").value.trim();
         let descriptionField = document.getElementById("description-field").value.trim();
         let releaseDateField = document.getElementById("release-date-field").value;
         let tagsField = document.getElementById("tags-field").value.trim();
         let coverField = document.getElementById("game-cover-field").files[0];
-        AddGame(gameNameField, descriptionField, tagsField, releaseDateField, coverField);
+        let pageBackgroundField = document.getElementById("game-page-background-field").files[0];
+        let screenshotsField = document.getElementById("game-screenshots-field").files;
+        AddGame(gameNameField, descriptionField, tagsField, releaseDateField, coverField, pageBackgroundField, screenshotsField);
     });
 }
 

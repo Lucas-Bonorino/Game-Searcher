@@ -173,7 +173,7 @@ function generateValues(gameData)
 
     if(gameData.gamePageBackground){
         values.push(gameData.gamePageBackground);
-        values.push('game_page_background');
+        cols.push('game_page_background');
     }
 
     return([values, cols]);

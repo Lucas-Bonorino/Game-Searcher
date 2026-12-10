@@ -14,7 +14,7 @@ export const Consult=(search_field)=>{
     location.assign('/results'+queryString);
 }
 
-export const AddGame=(name, description, tags, release, gameCover) =>{  
+export const AddGame=(name, description, tags, release, gameCover, pageBackgroundField, screenshotsField) =>{  
     let gameData = new FormData();
     
     gameData.append("name", name);
@@ -22,6 +22,11 @@ export const AddGame=(name, description, tags, release, gameCover) =>{
     gameData.append("release", release);
     gameData.append("description", description);
     gameData.append("gameCover", gameCover);
+    gameData.append("gamePageBackground", pageBackgroundField);
+
+    for(gameScreenshot of screenshotsField){
+        gameData.append("gameImages", gameScreenshot);
+    }
 
     fetch('api/v1/games', {
         method: "POST",
