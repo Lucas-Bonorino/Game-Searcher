@@ -141,6 +141,14 @@ if(gameEditSubmitButton){
         });
     }
 
+    const gamePageBackgroundFilePicker = document.getElementById("edit-game-background-picker");
+
+    gamePageBackgroundFilePicker.addEventListener('change', ()=>{
+        const backgroundFile = gamePageBackgroundFilePicker.files[0];
+        const backgroundBody = document.getElementById("page-background");
+        backgroundBody.setAttribute('style', `background-image: url('${URL.createObjectURL(backgroundFile)}')`);
+    });
+
     const originalDescriptionText = document.getElementById("edit-game-page-description").value.trim();
 
     gameEditSubmitButton.addEventListener('click', () =>{
@@ -155,6 +163,7 @@ if(gameEditSubmitButton){
         let imagesToExcludeField = editGameScreenshotFilePicker.dataset.excludeList.trim().split(' ');
         let tagsToAdd = tagsEditEl.dataset.tagsIncludeList.replace(",", "").split(',');
         let tagsToRemove = tagsDiv.dataset.tagsExcludeList.replace(",", "").split(',');
-        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField, imagesToExcludeField, tagsToAdd, tagsToRemove);
+        let backgroundFileField = gamePageBackgroundFilePicker.files[0];
+        UpdateGame(gameEditSubmitButton.dataset.gameId, coverField, descriptionField, screenshotsField, imagesToExcludeField, tagsToAdd, tagsToRemove, backgroundFileField);
     }); 
 }

@@ -1,7 +1,7 @@
 extends base
 
 block contents
-    main.game-page-body(style= `background-image: ${gameData.game_page_background ? `url('/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
+    main.game-page-body(id="page-background" style= `background-image: ${gameData.game_page_background ? `url('/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
         section.game-page
             h2.game-page-name=gameData.game_name
             div.game-page
@@ -24,4 +24,5 @@ block contents
                         each tag in gameData.tags 
                             div.game-tag=tag
                                 button.delete-tag-button(id=`${tag}-exclude-button`)
+            input.file-picker(type="file", id="edit-game-background-picker", accept="image/png, image/jpeg, image.jpg")
             button.edit-game-submission(id="submit-game-update", data-game-id=gameData.game_id) Submit update

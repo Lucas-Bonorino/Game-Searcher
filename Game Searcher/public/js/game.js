@@ -41,7 +41,7 @@ export const AddGame=(name, description, tags, release, gameCover, pageBackgroun
             }});
 } 
 
-export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screenshotsToExclude, tagsToAdd, tagsToRemove)=>{
+export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screenshotsToExclude, tagsToAdd, tagsToRemove, backgroundFileField)=>{
     let gameData = new FormData();
     
     if(gameCover){
@@ -68,6 +68,10 @@ export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screen
 
     if(tagsToRemove.length > 0){
         gameData.append("tagsRemove", tagsToRemove);
+    }
+
+    if(backgroundFileField){
+        gameData.append("gamePageBackground", backgroundFileField)
     }
 
     fetch(`/api/v1/games/${id}`, {
