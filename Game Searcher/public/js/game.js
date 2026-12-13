@@ -146,3 +146,4 @@ export const DeleteGame=(id, gameName) =>{
                 location.assign("/");
             }});
 }
+

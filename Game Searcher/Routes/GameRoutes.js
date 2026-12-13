@@ -14,4 +14,7 @@ Router.route("/:game")
     .delete(AuthController.restrictTo('ADMIN'), Controller.deleteAllGameImages, Controller.DeleteGame)
     .patch(Controller.uploadImages, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.resizeImages,Controller.deleteGameScreenshots, Controller.deleteOldImages, Controller.UpdateGame);
 
+Router.route("/:game/Images")
+    .get(Controller.GetGameImages);
+
 module.exports=Router;

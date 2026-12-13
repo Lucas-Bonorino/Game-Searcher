@@ -159,10 +159,26 @@ const deleteResourceFiles = (resourceName, idFieldLocation, id)=>{
     }));
 }
 
+const loadImageFile = async(resourceName, id, fileName) =>{
+    const dirPath=`../public/img/${resourceName}/${id}/${fileName}.jpeg`;
+    let data = undefined;
+
+    try{
+        data = await fs.readFile(path.join(__dirname, dirPath), 'utf8');
+        
+    }
+    catch(err){
+        console.log(`ImageProcssing:loadImageFile path ${path.join(__dirname, dirPath)} not found`);
+    }
+
+    return(data);
+}
+
 module.exports={
     deleteResourceFiles,
     deleteNamedFiles,
     deleteOutdatedFiles,
     upload,
+    loadImageFile,
     resizeImages
 }
