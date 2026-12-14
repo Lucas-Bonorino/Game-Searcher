@@ -1,7 +1,7 @@
 extends base
 
 block contents
-    main.game-page-body(id="page-background" style= `background-image: ${gameData.game_page_background ? `url('/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
+    main.game-page-body(id="page-background" style= `background-image: ${gameData.game_page_background ? `url('/img/games/${gameData.game_id}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
         section.game-page
             h2.game-page-name=gameData.game_name
             div.game-page
@@ -11,12 +11,12 @@ block contents
                         if(gameData.game_images)
                             each screenshot in gameData.game_images
                                 div.screenshot-container
-                                    img.edit-game-screenshot(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
+                                    img.edit-game-screenshot(src=`/img/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
                                     button.delete-game-screenshot
                     input.file-picker(type="file", id="edit-game-page-screenshot-picker", accept="image/png, image/jpeg, image.jpg", data-exclude-list="", multiple)
                 div.game-cover-and-description
                     div.game-page-cover
-                        img.game-page-cover(src=`/img/games/${gameData.game_name.replaceAll(' ', '-').toLowerCase()}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover` id='edit-page-game-cover') 
+                        img.game-page-cover(src=`/img/games/${gameData.game_id}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover` id='edit-page-game-cover') 
                     input.file-picker(type="file", id="edit-game-page-cover-picker", accept="image/png, image/jpeg, image.jpg")
                     textarea.game-page-description(id="edit-game-page-description", row=6)=gameData.description
                     input(input="text", id="edit-tags-field", data-tags-include-list="")
