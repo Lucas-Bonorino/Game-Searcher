@@ -27,7 +27,6 @@ const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageF
 const deleteGameScreenshots = imageProcessing.deleteNamedFiles('games', ['imagesToExclude'], 'params', 'game');
 const deleteAllGameImages = imageProcessing.deleteResourceFiles('games', 'params', 'game');
 
-
 //Gets game data to edit
 const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
     const gameData = await GetGame(req, res, next);
@@ -40,33 +39,6 @@ const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
     req.body.currentTags=gameData.tags;
 
     next();
-})
-
-const GetGameImages = catchAsyncWrapper(async(req, res, next)=>{
-    const gameData = await GetGame(req, res, next);
-
-    let GameFormData = new FormData();
-
-    const CoverFile = await imageProcessing.loadImageFile('games', req.params.game, gameData.game_cover);
-    if(CoverFile){
-        GameFormData.append('GameCover', CoverFile);
-    }
-
-    const BackgroundFile = await imageProcessing.loadImageFile('games', req.params.game, gameData.game_page_background);
-    if(BackgroundFile){
-        GameFormData.append('GameBackground', BackgroundFile)
-    }
-
-    await Promise.all(gameData.game_images.map(async gameImage => {
-        const gameScreenshot = await imageProcessing.loadImageFile('games', req.params.game, gameImage);
-        if(gameScreenshot){
-            GameFormData.append('gameScreenhots', gameScreenshot);
-        }
-    }));
-
-    const answerObject = {status: 'sucess', formData : Object.fromEntries(GameFormData)};
-
-    factory.sendJSONResponse(res, 200, answerObject);
 })
 
 module.exports={
@@ -88,6 +60,5 @@ module.exports={
     checkBody,
     uploadImages,
     IncludeCurrentGameData,
-    GetGameImages,
     resizeImages
 }
