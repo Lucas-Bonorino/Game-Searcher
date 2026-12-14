@@ -109,7 +109,7 @@ function generateUpdates(req)
                 req.body.gameImages = req.body.gameImages.split(",");
             }
 
-            newImages = newImages.concat(req.body.gameImages);
+            newImages = (newImages) ? newImages.concat(req.body.gameImages) : req.body.gameImages;
         }
 
         if(req.body.imagesToExclude){

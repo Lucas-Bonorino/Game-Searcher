@@ -13,7 +13,7 @@ Router.use(AuthController.protect);
 
 Router.route("/:game")
     .delete(AuthController.restrictTo('ADMIN'), Controller.DeleteGame,  Controller.deleteAllGameImages, Factory.sendResponse)
-    .patch(Controller.uploadImages, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.UpdateGame, Controller.deleteGameScreenshots, Controller.deleteOldImages,Controller.resizeImages, Factory.sendResponse);
+    .patch(Controller.uploadImages, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.nameGameUpdateImages, Controller.UpdateGame, Controller.deleteGameScreenshots, Controller.deleteOldImages,Controller.resizeImages, Factory.sendResponse);
 
 Router.route("/:game/Images")
     .get(Controller.GetGameImages);

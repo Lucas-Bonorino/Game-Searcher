@@ -97,7 +97,7 @@ const deleteNamedFiles = (resourceName, fieldNames, idFieldLocation, id) =>{
     }));
 }
 
-const CreateNamesForNewResource = (fieldNames, nameFieldLocation, name) => {
+const CreateNamesForNewResource = (fieldNames, nameFieldLocation, name, fieldsToUploadSingleFile) => {
     return(catchAsyncWrapper(async (req, res, next)=>{
         fieldNames.forEach(fieldName => {
             if(req.files && req.files[fieldName]){
@@ -108,13 +108,61 @@ const CreateNamesForNewResource = (fieldNames, nameFieldLocation, name) => {
                     FileList.push(imageName);
                 });
 
-                if(FileList.length===1){
+                if(fieldsToUploadSingleFile.includes(fieldName)){
                     FileList= FileList[0];
                 }
 
                 req.body[fieldName] = FileList;
             }        
         });
+        
+        next();
+    }));
+}
+
+//Creates names for resources during update
+const CreateNamesForUpdatedResource = (resourceName, fieldNames, idFieldLocation, id, nameFieldLocation, name, fieldsToUploadSingleFile) => {
+    return(catchAsyncWrapper(async (req, res, next)=>{
+        let dirPath = `../public/img/${resourceName}/${req[idFieldLocation][id]}`;
+        await verifyDirectory(dirPath);
+
+        //For each field name to verify
+        await Promise.all(fieldNames.map(async fieldName => {
+            if(req.files && req.files[fieldName]){
+                let FileList = [];
+
+                let imageBaseName=`${req[nameFieldLocation][name].toLowerCase().replaceAll(' ', '-')}-img-${fieldName}`;
+                let imageName = imageBaseName;
+                let shouldVerifyFiles = true;
+                let FileIndexStartNum = 0;
+
+                //Finds the first image index available
+                while(shouldVerifyFiles){
+                    imageName = `${imageBaseName}-${FileIndexStartNum}`
+                    try{
+                        await fs.stat(path.join(__dirname, dirPath, imageName+'.jpeg'));
+                        FileIndexStartNum += 1;
+                    }
+                    catch(err){
+                        shouldVerifyFiles = false;
+                    }
+                }
+
+                //Creates the name by appending the base name to the current index available
+                req.files[fieldName].forEach((file, fileIndex) =>{ 
+                    FileList.push(`${imageBaseName}-${FileIndexStartNum + fileIndex}`);
+                });
+               
+
+                if(fieldsToUploadSingleFile.includes(fieldName)){
+                    FileList= FileList[0];
+                }
+
+                req.body[fieldName] = FileList;
+            }        
+        }));
+
+        console.log(req.body);
         
         next();
     }));
@@ -187,5 +235,6 @@ module.exports={
     upload,
     loadImageFile,
     resizeImages,
-    CreateNamesForNewResource
+    CreateNamesForNewResource, 
+    CreateNamesForUpdatedResource
 }

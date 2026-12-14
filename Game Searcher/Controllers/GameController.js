@@ -20,11 +20,13 @@ const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tags
 const checkBody = middlewareFactory.checkRequiredBodyFields('gameName', 'description', 'release', 'gameCover');
 
 const uploadImages = imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'gamePageBackground', maxCount: 1}]);
-const nameGameImages = imageProcessing.CreateNamesForNewResource(['gameCover', 'gameImages', 'gamePageBackground'], 'body', 'gameName');
+const nameGameImages = imageProcessing.CreateNamesForNewResource(['gameCover', 'gameImages', 'gamePageBackground'], 'body', 'gameName', ['gameCover','gamePageBackground']);
+const nameGameUpdateImages = imageProcessing.CreateNamesForUpdatedResource('games',['gameCover', 'gameImages', 'gamePageBackground'], 'params', 'game', 'body', 'gameName', ['gameCover','gamePageBackground']);
 const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{x:320, y:240}, {x:510, y:290}, {x:910, y:160}], 'ResAnswerData','game_id');
-const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'ResAnswerData','game_id');
+const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'params','game');
 const deleteGameScreenshots = imageProcessing.deleteNamedFiles('games', ['imagesToExclude'], 'params', 'game');
 const deleteAllGameImages = imageProcessing.deleteResourceFiles('games', 'params', 'game');
+
 
 //Gets game data to edit
 const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
@@ -45,24 +47,24 @@ const GetGameImages = catchAsyncWrapper(async(req, res, next)=>{
 
     let GameFormData = new FormData();
 
-    const CoverFile = imageProcessing.loadImageFile('games', req.params.game, gameData.game_cover);
+    const CoverFile = await imageProcessing.loadImageFile('games', req.params.game, gameData.game_cover);
     if(CoverFile){
         GameFormData.append('GameCover', CoverFile);
     }
 
-    const BackgroundFile = imageProcessing.loadImageFile('games', req.params.game, gameData.game_page_background);
+    const BackgroundFile = await imageProcessing.loadImageFile('games', req.params.game, gameData.game_page_background);
     if(BackgroundFile){
         GameFormData.append('GameBackground', BackgroundFile)
     }
 
-    gameData.game_images.forEach(gameImage => {
-        const gameScreenshot = imageProcessing.loadImageFile('games', req.params.game, gameImage);
+    await Promise.all(gameData.game_images.map(async gameImage => {
+        const gameScreenshot = await imageProcessing.loadImageFile('games', req.params.game, gameImage);
         if(gameScreenshot){
             GameFormData.append('gameScreenhots', gameScreenshot);
         }
-    });
+    }));
 
-    const answerObject = {status: 'sucess', formData : GameFormData};
+    const answerObject = {status: 'sucess', formData : Object.fromEntries(GameFormData)};
 
     factory.sendJSONResponse(res, 200, answerObject);
 })
@@ -74,6 +76,7 @@ module.exports={
     AddGame,
     AddGameWeb,
     nameGameImages,
+    nameGameUpdateImages,
     DeleteGame,
     DeleteGameWeb,
     deleteOldImages,
