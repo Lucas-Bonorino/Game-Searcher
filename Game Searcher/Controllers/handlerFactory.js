@@ -64,8 +64,8 @@ const errorByMethod={
 
 const sendResponse = catchAsyncWrapper(async (req,res, next)=>{
     const statusCode = req.ResStatus;
-    const answerObject = req.ResAnswerData;
-
+    const answerObject = generatAnswerObj(req.ResAnswerData);
+    
     sendJSONResponse(res, statusCode, answerObject);
 })
 
