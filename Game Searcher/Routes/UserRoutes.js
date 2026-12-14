@@ -1,6 +1,7 @@
 const express= require('express');
 const Controller=require('./../Controllers/UserController');
 const AuthController = require('./../Controllers/AuthController');
+const Factory = require('../Controllers/handlerFactory');
 const Router=express.Router();
 
 //Para cada funcionalidade, precisamos de uma URL
@@ -21,20 +22,20 @@ Router.patch("/resetPassword/:token",Controller.checkPasswordChangeBody, AuthCon
 Router.use(AuthController.protect);
 
 Router.get("/me", Controller.GetLoggedUser);
-Router.patch("/updateMe", Controller.checkUpdate,Controller.restrictUpdateBody, Controller.addEmailParam,Controller.restrictReturns, Controller.UpdateUser);
-Router.delete("/deleteMe", Controller.addEmailParam,Controller.restrictReturns, Controller.DeleteUser);
-Router.patch("/updatePassword", Controller.checkPasswordChangeBody,Controller.restrictPasswordUpdateBody,Controller.restrictReturns, AuthController.confirmPassword, AuthController.hashPassword, Controller.addEmailParam, Controller.UpdateUser);
+Router.patch("/updateMe", Controller.checkUpdate,Controller.restrictUpdateBody, Controller.addEmailParam,Controller.restrictReturns, Controller.UpdateUser, Factory.sendResponse);
+Router.delete("/deleteMe", Controller.addEmailParam,Controller.restrictReturns, Controller.DeleteUser, Factory.sendResponse);
+Router.patch("/updatePassword", Controller.checkPasswordChangeBody,Controller.restrictPasswordUpdateBody,Controller.restrictReturns, AuthController.confirmPassword, AuthController.hashPassword, Controller.addEmailParam, Controller.UpdateUser, Factory.sendResponse);
 
 Router.use(AuthController.restrictTo('ADMIN'));
 
 Router.route("/")
-    .get(Controller.restrictQuery, Controller.restrictReturns, Controller.GetUser)
-    .post(Controller.checkSignupBody ,AuthController.validateEmail, AuthController.confirmPassword, AuthController.hashPassword,Controller.restrictReturns, Controller.AddUser);
+    .get(Controller.restrictQuery, Controller.restrictReturns, Controller.GetUser, Factory.sendResponse)
+    .post(Controller.checkSignupBody ,AuthController.validateEmail, AuthController.confirmPassword, AuthController.hashPassword,Controller.restrictReturns, Controller.AddUser, Factory.sendResponse);
 
 Router.route("/:email")
-    .get(Controller.restrictQuery, Controller.restrictReturns, Controller.addQueryFromParam, Controller.GetUser)
-    .delete(Controller.restrictReturns, Controller.DeleteUser)
-    .patch(Controller.addQueryFromParam, Controller.checkAdminUpdate, Controller.restrictAdminUpdate,Controller.restrictReturns, Controller.UpdateUser);
+    .get(Controller.restrictQuery, Controller.restrictReturns, Controller.addQueryFromParam, Controller.GetUser, Factory.sendResponse)
+    .delete(Controller.restrictReturns, Controller.DeleteUser, Factory.sendResponse)
+    .patch(Controller.addQueryFromParam, Controller.checkAdminUpdate, Controller.restrictAdminUpdate,Controller.restrictReturns, Controller.UpdateUser, Factory.sendResponse);
 
 //Exportamos o roteador para ser usado pela alicação principal
 module.exports=Router;

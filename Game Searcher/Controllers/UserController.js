@@ -7,12 +7,12 @@ const AddUserWeb=factory.createResource(Model);
 const UpdateUserWeb=factory.updateResource(Model);
 const DeleteUserWeb=factory.deleteResource(Model);
 
-const GetUser=factory.queryAndSendResponse(Model);
-const AddUser=factory.queryAndSendResponse(Model);
-const UpdateUser=factory.queryAndSendResponse(Model);
-const DeleteUser=factory.queryAndSendResponse(Model);
+const GetUser=factory.queryAndStructureResponse(Model);
+const AddUser=factory.queryAndStructureResponse(Model);
+const UpdateUser=factory.queryAndStructureResponse(Model);
+const DeleteUser=factory.queryAndStructureResponse(Model);
 
-const GetLoggedUser=(req, res, next) => factory.sendResponse(res, 200, factory.generatAnswerObj(req.user));
+const GetLoggedUser=(req, res, next) => factory.sendJSONResponse(res, 200, factory.generatAnswerObj(req.user));
 
 const checkSignupBody=middlewareFactory.checkRequiredBodyFields('email', 'name', 'password','passwordConfirmation');
 const checkLoginBody=middlewareFactory.checkRequiredBodyFields('email', 'password');

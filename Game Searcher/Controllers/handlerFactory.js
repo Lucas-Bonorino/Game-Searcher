@@ -2,7 +2,7 @@ const catchAsyncWrapper = require("../utils/catchAsyncWrapper");
 const queryWrapper = require("./../utils/queryWrapper");
 const appError= require('./../utils/appError');
 
-const sendResponse=(res, statusCode, answerObject)=>{
+const sendJSONResponse=(res, statusCode, answerObject)=>{
     res.status(statusCode).json(answerObject);
 }
 
@@ -62,7 +62,14 @@ const errorByMethod={
     delete: {msg: `No resource with especified identifiers found`, code: 422}
 }
 
-const queryAndSendResponse=(Model) =>catchAsyncWrapper(async (req,res, next)=>{
+const sendResponse = catchAsyncWrapper(async (req,res, next)=>{
+    const statusCode = req.ResStatus;
+    const answerObject = req.ResAnswerData;
+
+    sendJSONResponse(res, statusCode, answerObject);
+})
+
+const queryAndStructureResponse=(Model) =>catchAsyncWrapper(async (req,res, next)=>{
     const queryFunction=functionByMethod[req.method.toLowerCase()](Model);
     const queryResponse=await queryFunction(req, res, next);
        
@@ -71,10 +78,10 @@ const queryAndSendResponse=(Model) =>catchAsyncWrapper(async (req,res, next)=>{
         return(next(new appError(errorObj.msg, errorObj.code, 'fail')));
     }
 
-    const statusCode=statusByMethod[req.method.toLowerCase()];
-    const answerObject=generatAnswerObj(queryResponse);
+    req.ResStatus=statusByMethod[req.method.toLowerCase()];
+    req.ResAnswerData=queryResponse;
 
-    sendResponse(res, statusCode, answerObject);
+    next();
 })
 
 const executeStoredProcedure=(Model, storedProcedureName) =>catchAsyncWrapper(async (req,res, next)=>{
@@ -100,7 +107,8 @@ module.exports={
     updateResource,
     deleteResource, 
     createResource,
+    sendJSONResponse,
+    queryAndStructureResponse,
     sendResponse,
-    queryAndSendResponse,
     generatAnswerObj
 }

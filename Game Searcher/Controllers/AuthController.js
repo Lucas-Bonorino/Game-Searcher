@@ -33,7 +33,7 @@ const createSendToken = async (id, res, statusCode, resourceData, date) =>{
 
     const answerObject={status:"sucess", token, data:{ resourceData } };
 
-    factory.sendResponse(res, statusCode, answerObject);
+    factory.sendJSONResponse(res, statusCode, answerObject);
 }
 
 const signup=catchAsyncWrapper(async (req, res, next) =>{
