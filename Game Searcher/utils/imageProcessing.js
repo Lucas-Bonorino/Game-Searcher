@@ -161,8 +161,6 @@ const CreateNamesForUpdatedResource = (resourceName, fieldNames, idFieldLocation
                 req.body[fieldName] = FileList;
             }        
         }));
-
-        console.log(req.body);
         
         next();
     }));
