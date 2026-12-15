@@ -1,11 +1,12 @@
 const multer=require('multer');
-const sharp=require('sharp');
 const appError=require('./appError');
 const catchAsyncWrapper = require('./catchAsyncWrapper');
-const fs=require('node:fs/promises');
 const path=require('path');
+const ImageKit = require('@imagekit/nodejs');
+const { toFile } = require('@imagekit/nodejs');
 
 const multerStorage=multer.memoryStorage();
+const ImageKitClient = new ImageKit({privateKey: process.env.IMAGE_KIT_PRIVATE_API_KEY});
 
 const multerFilter=(req, file, cb)=>{
     if(file.mimetype.startsWith('image')){
@@ -21,43 +22,34 @@ const upload=multer({
     fileFilter: multerFilter
 })
 
-const verifyDirectory=async(dirPath)=>{
-    try{
-        await fs.stat(path.join(__dirname, dirPath));
-    }
-    catch(err){
-        await fs.mkdir(path.join(__dirname, dirPath), {recursive : true});
-    }
-}
 
-const resizeImage=async (imageFile,filePath,dims)=>{
-    try{
-        await sharp(imageFile).resize(dims).toFormat('jpeg').jpeg({quality: 90}).toFile(filePath + '.jpeg');
-    }
-    catch(err){
-        console.log(err);
-    }
+const resizeImage=async (imageFile,fileName, FolderName, dims)=>{
+    await ImageKitClient.files.upload({
+        file: await toFile(imageFile.buffer, imageFile.originalname), //required
+        fileName: fileName+'.jpeg', //required
+        folder: FolderName,
+        useUniqueFileName: false,
+        transformation:{
+            pre: `w-${dims.width},h-${dims.height},c-force`
+        } 
+    });
+  
 }
 
 //Deletes files, should new files exist
 const deleteOutdatedFiles = (resourceName, fieldNamePairs, idFieldLocation, id) =>{
     return(catchAsyncWrapper(async (req, res, next)=>{
         //base path for files pertaining to the game
-        let filePath = `public/img/${resourceName}/${req[idFieldLocation][id]}`
+        const dirPath=`/GameSearcher/${resourceName}/${req[idFieldLocation][id]}`;
 
-        await verifyDirectory('../' + filePath);
         await Promise.all(fieldNamePairs.map(async (fieldNamePair) =>{
-            //if there are new images and should delete old ones
-            if(req.body[fieldNamePair.newImageField]){
-                let imageName = req.body[fieldNamePair.oldImageField];
-                //only tries to delete file if it exists
-                if(imageName && imageName.length > 0){
-                    try{
-                        await fs.rm(path.join(filePath, imageName+'.jpeg'));
-                    }
-                    catch(err){
-                        console.log(`ImageProcssing:deleteOutdatedFiles no file with name ${path.join(filePath, imageName+'.jpeg')} found`);
-                    }
+            if(req.body[fieldNamePair.newImageField] && req.body[fieldNamePair.oldImageField]){
+                const FileToDeleteName = req.body[fieldNamePair.oldImageField];
+
+                let FileAsset = await ImageKitClient.assets.list({searchQuery: `name='${FileToDeleteName}.jpeg'`, path: dirPath});
+
+                if(FileAsset){
+                    await ImageKitClient.files.delete(FileAsset[0].fileId);
                 }
             }
         }));
@@ -68,28 +60,18 @@ const deleteOutdatedFiles = (resourceName, fieldNamePairs, idFieldLocation, id) 
 
 const deleteNamedFiles = (resourceName, fieldNames, idFieldLocation, id) =>{
     return(catchAsyncWrapper(async (req, res, next)=>{
+        const dirPath=`/GameSearcher/${resourceName}/${req[idFieldLocation][id]}`;
         //base path for files pertaining to the game
-        let filePath = `public/img/${resourceName}/${req[idFieldLocation][id]}`
-
-        await verifyDirectory('../' + filePath);
         await Promise.all(fieldNames.map(async (fieldName) =>{
-            let imageNames = req.body[fieldName];
-            
-            if(imageNames){
-                //Correction for cases where the field was sent as a string
-                if(typeof(imageNames) === "string"){
-                    imageNames=imageNames.split(',');
-                }
+            const FileNames = (typeof(req.body[fieldName]) === 'string') ? req.body[fieldName].split(',') : req.body[fieldName];
+            if(FileNames){
+                await Promise.all(FileNames.map(async (fileName) =>{
+                    let FileAsset = await ImageKitClient.assets.list({searchQuery: `name='${fileName}.jpeg'`, path: dirPath});
 
-                await Promise.all(imageNames.map(async (imageName) => {
-                    if(imageName && imageName.length > 0){
-                        try{
-                            await fs.rm(path.join(filePath, imageName+'.jpeg'));
-                        }
-                        catch(err){
-                            console.log(`ImageProcssing:deleteNamedFiles no file with name ${path.join(filePath, imageName+'.jpeg')} found`);
-                        }
-                }}));
+                    if(FileAsset){
+                        await ImageKitClient.files.delete(FileAsset[0].fileId);
+                    }
+                }));
             }
         }));
 
@@ -121,29 +103,27 @@ const CreateNamesForNewResource = (fieldNames, nameFieldLocation, name, fieldsTo
 }
 
 //Creates names for resources during update
-const CreateNamesForUpdatedResource = (resourceName, fieldNames, idFieldLocation, id, nameFieldLocation, name, fieldsToUploadSingleFile) => {
+const CreateNamesForUpdatedResource = ( fieldNames, nameFieldLocation, name, fieldsToUploadSingleFile, oldFieldNames) => {
     return(catchAsyncWrapper(async (req, res, next)=>{
-        let dirPath = `../public/img/${resourceName}/${req[idFieldLocation][id]}`;
-        await verifyDirectory(dirPath);
-
         //For each field name to verify
-        await Promise.all(fieldNames.map(async fieldName => {
+        fieldNames.forEach( (fieldName, fieldNameIndex) => {
             if(req.files && req.files[fieldName]){
                 let FileList = [];
-
                 let imageBaseName=`${req[nameFieldLocation][name].toLowerCase().replaceAll(' ', '-')}-img-${fieldName}`;
                 let imageName = imageBaseName;
-                let shouldVerifyFiles = true;
+                const oldFieldName = oldFieldNames[fieldNameIndex];
+                let shouldVerifyFiles = (req.body[oldFieldName]) ? true : false;
+
                 let FileIndexStartNum = 0;
 
                 //Finds the first image index available
                 while(shouldVerifyFiles){
                     imageName = `${imageBaseName}-${FileIndexStartNum}`
-                    try{
-                        await fs.stat(path.join(__dirname, dirPath, imageName+'.jpeg'));
+                    
+                    if(req.body[oldFieldName].includes(imageName)){    
                         FileIndexStartNum += 1;
                     }
-                    catch(err){
+                    else{
                         shouldVerifyFiles = false;
                     }
                 }
@@ -153,6 +133,7 @@ const CreateNamesForUpdatedResource = (resourceName, fieldNames, idFieldLocation
                     FileList.push(`${imageBaseName}-${FileIndexStartNum + fileIndex}`);
                 });
                
+                console.log(FileList);
 
                 if(fieldsToUploadSingleFile.includes(fieldName)){
                     FileList= FileList[0];
@@ -160,7 +141,7 @@ const CreateNamesForUpdatedResource = (resourceName, fieldNames, idFieldLocation
 
                 req.body[fieldName] = FileList;
             }        
-        }));
+        });
         
         next();
     }));
@@ -169,8 +150,8 @@ const CreateNamesForUpdatedResource = (resourceName, fieldNames, idFieldLocation
 //function to resize any images that might be uploaded on forms to the api
 const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
     return(catchAsyncWrapper(async (req, res, next)=>{
-        const dirPath=`public/img/${resourceName}/${req[idFieldLocation][0][id]}`;
-        await verifyDirectory('../' + dirPath);
+        const dirPath=`/GameSearcher/${resourceName}/${req[idFieldLocation][0][id]}`;
+    
         //For each field that has an image
         await Promise.all(fieldNames.map(async (fieldName, index)=>{
             //If there are files in the file field 
@@ -186,9 +167,8 @@ const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
                     else{
                         imageName = req.body[fieldName][ImageIndex];
                     }
-                    let filePath=path.join(dirPath,imageName);
                     //Resize it and also make name verification
-                    await resizeImage(Image.buffer, filePath, dims);
+                    await resizeImage(Image,imageName, dirPath, dims);
                 });
             }
         }));
@@ -198,10 +178,10 @@ const resizeImages=(resourceName, fieldNames, dimList, idFieldLocation, id) =>{
 
 const deleteResourceFiles = (resourceName, idFieldLocation, id)=>{
     return(catchAsyncWrapper(async (req, res, next)=>{
-        const dirPath=`../public/img/${resourceName}/${req[idFieldLocation][id].toLowerCase().replaceAll(' ', '-')}`;
+        const dirPath=`GameSearcher/${resourceName}/${req[idFieldLocation][id]}/`;
 
         try{
-            await fs.rm(path.join(__dirname, dirPath), {recursive: true});
+            await ImageKitClient.folder.delete({folderPath: dirPath});
         }
         catch(err){
             console.log(`ImageProcssing:deleteResourceFiles path ${path.join(__dirname, dirPath)} not found`);

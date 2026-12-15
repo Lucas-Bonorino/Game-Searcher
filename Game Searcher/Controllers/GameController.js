@@ -21,7 +21,7 @@ const checkBody = middlewareFactory.checkRequiredBodyFields('gameName', 'descrip
 
 const uploadImages = imageProcessing.upload.fields([{name: 'gameCover', maxCount: 1}, {name:'gameImages', maxCount:5}, {name: 'gamePageBackground', maxCount: 1}]);
 const nameGameImages = imageProcessing.CreateNamesForNewResource(['gameCover', 'gameImages', 'gamePageBackground'], 'body', 'gameName', ['gameCover','gamePageBackground']);
-const nameGameUpdateImages = imageProcessing.CreateNamesForUpdatedResource('games',['gameCover', 'gameImages', 'gamePageBackground'], 'params', 'game', 'body', 'gameName', ['gameCover','gamePageBackground']);
+const nameGameUpdateImages = imageProcessing.CreateNamesForUpdatedResource(['gameCover', 'gameImages', 'gamePageBackground'], 'body', 'gameName', ['gameCover','gamePageBackground'], ['currentCover', 'currentImages', 'currentBackground']);
 const resizeImages = imageProcessing.resizeImages('games', ['gameCover', 'gameImages', 'gamePageBackground'], [{width:320, height:240, fit:'fill'}, {width:510, height:290, fit:'fill'}, {width:160, height:910, fit:'fill'}], 'ResAnswerData','game_id');
 const deleteOldImages = imageProcessing.deleteOutdatedFiles('games', [{newImageField: 'gameCover' , oldImageField: 'currentCover'},{newImageField: 'gamePageBackground' , oldImageField: 'currentBackground'}], 'params','game');
 const deleteGameScreenshots = imageProcessing.deleteNamedFiles('games', ['imagesToExclude'], 'params', 'game');
