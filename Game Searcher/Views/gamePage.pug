@@ -1,7 +1,7 @@
 extends base
 
 block contents
-    main.game-page-body(style= `background-image: ${gameData.game_page_background ? `url('/img/games/${gameData.game_id}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
+    main.game-page-body(style= `background-image: ${gameData.game_page_background ? `url('https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
         section.game-page
             h2.game-page-name=gameData.game_name
             div.game-page
@@ -10,10 +10,10 @@ block contents
                     div.screenshot-list(id='game-screenshots')
                         if(gameData.game_images)
                             each screenshot in gameData.game_images
-                                img.game-screenshot(src=`/img/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
+                                img.game-screenshot(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
                 div.game-cover-and-description
                     div.game-page-cover
-                        img.game-page-cover(src=`/img/games/${gameData.game_id}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover`) 
+                        img.game-page-cover(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover`) 
                     p.game-page-description=gameData.description
                     div.result-tags
                         each tag in gameData.tags 

@@ -5,7 +5,7 @@ block contents
         each game in games
             a.game-data-card(href=`gamePage/${game.game_id}`)
                 section.result
-                    img.cover(src=`/img/games/${game.game_id}/${game.game_cover}.jpeg` alt=`${game.game_name} cover`) 
+                    img.cover(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${game.game_id}/${game.game_cover}.jpeg` alt=`${game.game_name} cover`) 
                     div.result-data 
                         h2.result-name=game.game_name
                         p.result-description=game.description

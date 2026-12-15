@@ -17,7 +17,7 @@ const cors = require('cors');
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname,'Views'));
 
-app.use(helmet({contentSecurityPolicy: {directives: {imgSrc: ["'self'", "blob:", "data:"]}}}));
+app.use(helmet({contentSecurityPolicy: {directives: {imgSrc: ["'self'", "blob:", "data:", "https://ik.imagekit.io"]}}}));
 app.use(xss());
 app.use(hpp());
 
