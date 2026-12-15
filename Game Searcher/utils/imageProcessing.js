@@ -48,7 +48,7 @@ const deleteOutdatedFiles = (resourceName, fieldNamePairs, idFieldLocation, id) 
 
                 let FileAsset = await ImageKitClient.assets.list({searchQuery: `name='${FileToDeleteName}.jpeg'`, path: dirPath});
 
-                if(FileAsset){
+                if(FileAsset && (FileAsset.length > 0)){
                     await ImageKitClient.files.delete(FileAsset[0].fileId);
                 }
             }
@@ -68,7 +68,7 @@ const deleteNamedFiles = (resourceName, fieldNames, idFieldLocation, id) =>{
                 await Promise.all(FileNames.map(async (fileName) =>{
                     let FileAsset = await ImageKitClient.assets.list({searchQuery: `name='${fileName}.jpeg'`, path: dirPath});
 
-                    if(FileAsset){
+                    if(FileAsset && (FileAsset.length > 0)){
                         await ImageKitClient.files.delete(FileAsset[0].fileId);
                     }
                 }));
