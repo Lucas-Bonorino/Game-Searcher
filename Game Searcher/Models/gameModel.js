@@ -90,7 +90,7 @@ function generateUpdates(req)
     }
 
     if(req.body.description){
-        const descriptionSubstituteUpdate={column: "description", value: req.body.descriptionSubstitute.trim()};
+        const descriptionSubstituteUpdate={column: "description", value: req.body.description.trim()};
 
         updates.push(descriptionSubstituteUpdate);
     }
