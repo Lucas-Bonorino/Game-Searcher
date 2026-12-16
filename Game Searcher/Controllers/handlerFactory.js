@@ -98,7 +98,10 @@ const executeStoredProcedure=(Model, storedProcedureName) =>catchAsyncWrapper(as
         return(next(new appError(errorObj.msg, errorObj.code, 'fail')));
     }
 
-    return(storedProcedureResponse[0]);
+    req.ResStatus=statusByMethod[req.method.toLowerCase()];
+    req.ResAnswerData=storedProcedureResponse;
+
+    next();
 })
 
 module.exports={

@@ -9,10 +9,10 @@ Router.route("/")
     .post(AuthController.protect, Controller.uploadImages, Controller.checkBody, Controller.nameGameImages, Controller.AddGame, Controller.resizeImages, Factory.sendResponse)
     .get(Controller.GetGames, Factory.sendResponse);
 
-Router.use(AuthController.protect);
 
 Router.route("/:game")
-    .delete(AuthController.restrictTo('ADMIN'), Controller.DeleteGame,  Controller.deleteAllGameImages, Factory.sendResponse)
-    .patch(Controller.uploadImages, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.nameGameUpdateImages, Controller.UpdateGame, Controller.deleteGameScreenshots, Controller.deleteOldImages,Controller.resizeImages, Factory.sendResponse);
+    .delete(AuthController.protect, AuthController.restrictTo('ADMIN'), Controller.DeleteGame,  Controller.deleteAllGameImages, Factory.sendResponse)
+    .patch(AuthController.protect, Controller.uploadImages, Controller.GetGame, Controller.IncludeCurrentGameData, Controller.checkUpdates, Controller.nameGameUpdateImages, Controller.UpdateGame, Controller.deleteGameScreenshots, Controller.deleteOldImages,Controller.resizeImages, Factory.sendResponse)
+    .get(Controller.GetGame, Factory.sendResponse);
 
 module.exports=Router;

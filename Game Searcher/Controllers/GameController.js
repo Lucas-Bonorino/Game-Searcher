@@ -29,7 +29,7 @@ const deleteAllGameImages = imageProcessing.deleteResourceFiles('games', 'params
 
 //Gets game data to edit
 const IncludeCurrentGameData = catchAsyncWrapper(async(req, res, next)=>{
-    const gameData = await GetGame(req, res, next);
+    const gameData = req.ResAnswerData[0];
 
     req.body.gameName=gameData.game_name;
     req.body.currentCover=gameData.game_cover;
