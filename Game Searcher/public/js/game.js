@@ -95,7 +95,7 @@ export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minim
     }
 
     if(keywords.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){  
-        queries.push(`keywords=${keywords.replaceAll(/[ \t\r\n\v\f,]+/g, "+")}`);
+        queries.push(`keywords=${encodeURIComponent(keywords.replaceAll(/[ \t\r\n\v\f,]+/g, "+"))}`);
     }
 
     if(tags.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){  

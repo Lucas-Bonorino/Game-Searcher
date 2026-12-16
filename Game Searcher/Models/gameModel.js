@@ -24,7 +24,7 @@ function generateFilters(query)
     }
 
     if(query.keywords){
-        const keywords=query.keywords.toLowerCase().split(' ').map(el => "%" + el + "%");
+        const keywords=decodeURIComponent(query.keywords).toLowerCase().split('+').map(el => "%" + el + "%");
         
         const keywordFilterOBJ={column: 'description', operation: 'ilike', value: keywords, modifier: 'ANY'};
 
