@@ -14,7 +14,7 @@ const getResource = Model => catchAsyncWrapper(async (req, res, next)=>{
     const queryOBJ=new queryWrapper(Model.getResourceName());
     const filters= Model.generateFilters(req.query);
  
-    queryOBJ.Read(req.validCols).addFilters(filters, req.query.option).Sort(req.query.sort).Order(req.query.order).Limit(req.query.limit).Paginate(req.query.page).endQuery();
+    queryOBJ.Read(req.validCols).addFilters(filters, req.query.option).Sort(req.query.sort).Order(req.query.order).Limit(req.query.limit).Paginate(req.query.page, req.query.limit).endQuery();
 
     const resource=await queryOBJ.Query();
 
