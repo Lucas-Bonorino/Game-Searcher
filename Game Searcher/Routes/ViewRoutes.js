@@ -1,12 +1,13 @@
 const express=require('express');
 const Router=express.Router();
 const Controller= require('../Controllers/ViewController');
+const GameController = require('../Controllers/GameController');
 
 Router.route('/').get(Controller.isLogged, Controller.getMainPage);
-Router.route('/results').get(Controller.isLogged, Controller.getResults);
+Router.route('/results').get(Controller.isLogged, GameController.GetNumPages, Controller.getResults);
 Router.route('/addGame').get(Controller.isLogged, Controller.getAddGamePage);
 Router.route('/advancedSearch').get(Controller.isLogged, Controller.getAdvancedSearchPage);
-Router.route('/gamePage/:game').get(Controller.isLogged, Controller.getGamePage);
+Router.route('/gamePage/:game').get(Controller.isLogged, GameController.GetGame, Controller.getGamePage);
 Router.route('/updateGame/:game').get(Controller.isLogged, Controller.getUpdateGamePage);
 
 Router.route('/login').get(Controller.getLoginPage);

@@ -15,3 +15,6 @@ block contents
                         div.result-release-date
                             p.result-release-date Release Date: 
                             p.result-release-date=new Date(game.release_date).toLocaleDateString('pt-BR')
+        div.pages-container
+            for pageNum in resultPages
+                a.resultPageLink(href=`${searchURL.replaceAll(/&page=\d+/g, `&page=${pageNum}`)}`)=pageNum 

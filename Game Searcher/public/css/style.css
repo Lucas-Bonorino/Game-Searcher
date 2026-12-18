@@ -551,3 +551,6 @@ img.edit-game-screenshot{
     object-fit: fill;
 }
 
+a.resultPageLink{
+    margin-right: 10px;
+}

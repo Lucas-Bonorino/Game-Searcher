@@ -15,6 +15,7 @@ const DeleteGame = factory.queryAndStructureResponse(Model);
 const UpdateGame = factory.queryAndStructureResponse(Model);
 
 const GetGame = factory.executeStoredProcedure(Model, 'getSingleGame');
+const GetNumPages = factory.executeStoredProcedure(Model, 'getGamePages');
 
 const checkUpdates = middlewareFactory.checkUpdates('description', 'tags', 'tagsRemove', 'gameCover', 'gamePageBackground', 'gameImages', 'imagesToExclude');
 const checkBody = middlewareFactory.checkRequiredBodyFields('gameName', 'description', 'release', 'gameCover');
@@ -60,5 +61,6 @@ module.exports={
     checkBody,
     uploadImages,
     IncludeCurrentGameData,
-    resizeImages
+    resizeImages,
+    GetNumPages
 }

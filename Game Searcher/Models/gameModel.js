@@ -193,8 +193,8 @@ function generateIdentifierFilter(req)
     return([{column: "game_id", operation: "=", value: req.params.game}]);
 }
 
-const storedProcedureDataOrganizer = {'getSingleGame': getGameStoredProcedure};
-const storedProcedureString = {'getSingleGame': 'SELECT * FROM get_game([id])'}
+const storedProcedureDataOrganizer = {'getSingleGame': getGameStoredProcedure, 'getGamePages' : getGamePagesNumStoredProcedure};
+const storedProcedureString = {'getSingleGame': 'SELECT * FROM get_game($1)' , 'getGamePages' : 'SELECT * FROM get_num_pages($1)'}
 
 //Returns data from stored procedure structured as a dictionary
 function getStoredProcedureDataByName(storedProcedureName, req) {
@@ -209,6 +209,16 @@ function getStoredProcedureStringByName(storedProcedureName) {
 
 function getGameStoredProcedure(req){
     return({'id':req.params.game});
+}
+
+const defaultLimit = 32;
+
+function getGamePagesNumStoredProcedure(req){
+    //Assigns default values to query limits, if there are none
+    req.query.limit ??= defaultLimit;
+    req.query.page ??= 1;
+   
+    return({'pageSize' : req.query.limit });
 }
 
 module.exports={

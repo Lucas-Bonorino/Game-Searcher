@@ -1,5 +1,5 @@
 export const Consult=(search_field)=>{
-    let tagsBuffer = search_field.split(',');
+    let tagsBuffer = (search_field ==='') ? [] : search_field.split(',');
     let ProcessedTags = [];
     tagsBuffer.forEach(tag => {
         ProcessedTags.push(encodeURIComponent(tag.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+")));
@@ -9,6 +9,9 @@ export const Consult=(search_field)=>{
 
     if(ProcessedTags.length > 0){
         queryString = `?tags=${ProcessedTags.join(',')}`;
+    }
+    else{
+        queryString = '';
     }
 
     location.assign('/results'+queryString);

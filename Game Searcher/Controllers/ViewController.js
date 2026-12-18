@@ -8,12 +8,30 @@ const jwt = require('jsonwebtoken');
 const getResults=catchAsyncWrapper(async (req, res, next) =>{
     const games = await gameController.GetGamesWeb(req, res, next);
     const user = res.locals.user;
+
+    const CurrentPage = req.query.page;
+    const minPage = Math.max(CurrentPage - 5, 1);
+    const maxPage = Math.min(CurrentPage + 10, req.ResAnswerData[0].get_num_pages);
+    const numPages = Math.max(maxPage - minPage + 1,1);
     
-    res.status(200).render('searchResults', {games, user});
+    let resultPages = Array.from({ length: numPages }, (a, i) => minPage + i).slice(0, 10);
+
+    let searchURL = req.originalUrl;
+
+    if(!searchURL.includes('?')){
+        searchURL += '?';
+    }
+
+    if(!searchURL.includes('&page=')){
+        searchURL += '&page=1';
+    }
+
+
+    res.status(200).render('searchResults', {games, user, resultPages, searchURL});
 })
 
 const getGamePage = catchAsyncWrapper(async (req, res, next) =>{
-    const gameData = await gameController.GetGame(req, res, next);
+    const gameData = req.ResAnswerData[0];
     const user = res.locals.user;
 
     res.status(200).render('gamePage', {gameData, user});

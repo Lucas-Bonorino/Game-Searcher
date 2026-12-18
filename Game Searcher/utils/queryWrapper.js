@@ -117,7 +117,7 @@ class queryWrapper {
         {
             this.queryString += `LIMIT $${this.num} `;
             this.num += 1;
-            this.args.push(limit * 1);
+            this.args.push(Math.max(limit * 1, 1));
         }
 
         return (this);
@@ -127,8 +127,8 @@ class queryWrapper {
     {
         if(page)
         {
-            const page_num = (page * 1) - 1;
-            const limit_num = (limit * 1) || 100;
+            const page_num = Math.max((page * 1) - 1, 0);
+            const limit_num = Math.max((limit * 1) || 100, 1);
 
             const num_skip_rows = page_num * limit_num;
 
@@ -257,7 +257,7 @@ class queryWrapper {
         this.queryString = storedProcedureBaseString;
 
         for (const [argName, argValue] of Object.entries(storedProcedureArgs)){
-            this.queryString = this.queryString.replace(`[${argName}]`, argValue)
+            this.args.push(argValue)
         }
 
         return(this);
