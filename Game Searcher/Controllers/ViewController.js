@@ -30,7 +30,7 @@ const getResults=catchAsyncWrapper(async (req, res, next) =>{
         searchURL += `&limit=${req.query.limit}`;
     }
 
-    let resultLimit = req.query.limit;
+    let resultLimit = parseInt(req.query.limit);
 
     res.status(200).render('searchResults', {games, user, resultPages, searchURL, resultLimit});
 })

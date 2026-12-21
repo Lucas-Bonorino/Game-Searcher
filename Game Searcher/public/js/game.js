@@ -5,14 +5,13 @@ export const Consult=(search_field)=>{
         ProcessedTags.push(encodeURIComponent(tag.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+")));
     });
 
-    let queryString='';
+    let queryString='?';
 
     if(ProcessedTags.length > 0){
-        queryString = `?tags=${ProcessedTags.join(',')}`;
+        queryString += `tags=${ProcessedTags.join(',')}`;
     }
-    else{
-        queryString = '';
-    }
+    
+    queryString += `&limit=32&page=1`;
 
     location.assign('/results'+queryString);
 }
@@ -91,7 +90,7 @@ export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screen
 }
 
 export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minimumRelease, maximumRelease, includeAll,)=>{
-    let queryString="";
+    let queryString='?';
     let queries = [];
     if(name.replaceAll(/[ \t\r\n\v\f]+/g, "").length > 0){
         queries.push(`gameName=${encodeURIComponent(name.trim().replaceAll(/[ \t\r\n\v\f]+/g, "+"))}`);
@@ -122,13 +121,12 @@ export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minim
         queries.push(`release[lte]=${maximumRelease}`);
     }
 
+    queries.push('limit=32');
+    queries.push('page=1');
+
     if(queries.length > 0){
         queryString += queries.join("&") + `&option=${includeAll? "ALL" : "ANY"}`;
-    }
-
-    if(queryString.length > 0){
-        queryString = "?" + queryString;
-    }
+    }    
 
     location.assign('/results'+queryString);
 }

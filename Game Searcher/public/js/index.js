@@ -182,12 +182,10 @@ if(gameDeleteButton){
 const pagesNumSelectbox = document.getElementById("result-num-selectbox");
 
 if(pagesNumSelectbox){
-    console.log("Has limit select box");
     pagesNumSelectbox.addEventListener('change', (changeEvent) =>{
-        let pagesNum = changeEvent.target.value;
-    
-        for (let link of document.getElementsByClassName("result-page-link")){
-            link.href = link.href.replaceAll(/&limit=\d*/g, `&limit=${pagesNum}`);
-        }
+        const pagesNum = changeEvent.target.value;
+        const currentURL = window.location.href;
+
+        location.assign(currentURL.replaceAll(/&limit=\d*/g, `&limit=${pagesNum}`));
     });
 }
