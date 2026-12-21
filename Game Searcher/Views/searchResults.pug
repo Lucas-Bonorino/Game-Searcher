@@ -1,7 +1,20 @@
 extends base
 
+mixin pageSizeOption(OptionLimit, CurrentLimit) 
+    if(OptionLimit === CurrentLimit)  
+        option(value=`${OptionLimit}` selected)=OptionLimit
+    else  
+        option(value=`${OptionLimit}`)=OptionLimit
+
 block contents
     main.result-main-body
+        div.view-configs
+            select(name="Number of Results" id="result-num-selectbox")
+                +pageSizeOption(16, resultLimit)
+                +pageSizeOption(32, resultLimit)
+                +pageSizeOption(64, resultLimit)
+                +pageSizeOption(96, resultLimit)
+                +pageSizeOption(100, resultLimit)
         each game in games
             a.game-data-card(href=`gamePage/${game.game_id}`)
                 section.result
@@ -17,4 +30,4 @@ block contents
                             p.result-release-date=new Date(game.release_date).toLocaleDateString('pt-BR')
         div.pages-container
             for pageNum in resultPages
-                a.resultPageLink(href=`${searchURL.replaceAll(/&page=\d+/g, `&page=${pageNum}`)}`)=pageNum 
+                a.result-page-link(href=`${searchURL.replaceAll(/&page=\d*/g, `&page=${pageNum}`).replaceAll(/&limit=\d*/g, `&limit=${resultLimit}`)}`)=pageNum 

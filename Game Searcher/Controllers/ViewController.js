@@ -26,8 +26,13 @@ const getResults=catchAsyncWrapper(async (req, res, next) =>{
         searchURL += '&page=1';
     }
 
+    if(!searchURL.includes('&limit=')){
+        searchURL += `&limit=${req.query.limit}`;
+    }
 
-    res.status(200).render('searchResults', {games, user, resultPages, searchURL});
+    let resultLimit = req.query.limit;
+
+    res.status(200).render('searchResults', {games, user, resultPages, searchURL, resultLimit});
 })
 
 const getGamePage = catchAsyncWrapper(async (req, res, next) =>{

@@ -178,3 +178,16 @@ if(gameDeleteButton){
         DeleteGame(gameID, gameName);
     })
 }
+
+const pagesNumSelectbox = document.getElementById("result-num-selectbox");
+
+if(pagesNumSelectbox){
+    console.log("Has limit select box");
+    pagesNumSelectbox.addEventListener('change', (changeEvent) =>{
+        let pagesNum = changeEvent.target.value;
+    
+        for (let link of document.getElementsByClassName("result-page-link")){
+            link.href = link.href.replaceAll(/&limit=\d*/g, `&limit=${pagesNum}`);
+        }
+    });
+}

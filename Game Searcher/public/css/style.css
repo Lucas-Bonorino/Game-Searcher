@@ -551,6 +551,15 @@ img.edit-game-screenshot{
     object-fit: fill;
 }
 
-a.resultPageLink{
+a.result-page-link{
     margin-right: 10px;
+}
+
+div.view-configs{
+    display: flex;
+    flex-direction: row;
+    width:90%;
+    height: fit-content;
+    justify-content: flex-end;
+    margin-bottom: 10px;
 }
