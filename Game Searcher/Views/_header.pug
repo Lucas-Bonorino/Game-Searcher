@@ -5,8 +5,8 @@ header.page_header
     div.banner
         nav.tab-row
             if user
-                +navItem('Add Game', 'addGame')
+                +navItem('Add Game', '/addGame')
                 +navItem('User Page', '#')
             else 
-                +navItem('Login', 'login')
-                +navItem('Signup', 'signup')
+                +navItem('Login', '/login')
+                +navItem('Signup', '/signup')

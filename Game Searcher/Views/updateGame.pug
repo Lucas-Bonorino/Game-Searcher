@@ -2,7 +2,7 @@ extends base
 
 block contents
     main.game-page-body(id="page-background" style= `background-image: ${gameData.game_page_background ? `url('https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${gameData.game_page_background}.jpeg')` : 'none' }` alt=`${gameData.game_name} background`)
-        section.game-page
+        section.game-page.edit-game-page
             h2.game-page-name=gameData.game_name
             div.game-page
                 div.game-images
@@ -13,19 +13,27 @@ block contents
                                 div.screenshot-container
                                     img.edit-game-screenshot(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
                                     button.delete-game-screenshot
-                    input.file-picker(type="file", id="edit-game-page-screenshot-picker", accept="image/png, image/jpeg, image.jpg", data-exclude-list="", multiple)
                 div.game-cover-and-description
                     div.game-page-cover
                         img.game-page-cover(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover` id='edit-page-game-cover') 
-                    input.file-picker(type="file", id="edit-game-page-cover-picker", accept="image/png, image/jpeg, image.jpg")
+                    div.file-picker-label-container
+                        label.file-picker-label(for="edit-game-page-cover-picker") Game Cover: 
+                        input.file-picker(type="file", name="edit-game-page-cover-picker", id="edit-game-page-cover-picker", accept="image/png, image/jpeg, image.jpg")
                     textarea.game-page-description(id="edit-game-page-description", row=6)=gameData.description
-                    input(input="text", id="edit-tags-field", data-tags-include-list="")
+                    h3.form-title-field Tags
+                    input(input="text", id="edit-tags-field", data-tags-include-list="", placeholder="Write a tag and press enter to add it")
                     div.result-tags(id="update-tags" data-tags-exclude-list="")
                         each tag in gameData.tags 
                             div.game-tag=tag
                                 button.delete-tag-button(id=`${tag}-exclude-button`)
-            input.file-picker(type="file", id="edit-game-background-picker", accept="image/png, image/jpeg, image.jpg")
-            button.edit-game-submission(id="submit-game-update", data-game-id=gameData.game_id) Submit update
-
-            if(user && (user.role === "ADMIN"))
-                button.delete-game-button(id="delete-game-button", data-game-id=gameData.game_id, data-game-name=gameData.game_name) Delete Game
+            div.files-section
+                div.file-picker-label-container
+                    label.file-picker-label(for="edit-game-background-picker") Game screenshots: 
+                    input.file-picker(type="file", name="edit-game-page-screenshot-picker", id="edit-game-page-screenshot-picker", accept="image/png, image/jpeg, image.jpg", data-exclude-list="", multiple)
+                div.file-picker-label-container
+                    label.file-picker-label(for="edit-game-page-screenshot-picker") Game page background image: 
+                    input.file-picker(type="file", name="edit-game-background-picker", id="edit-game-background-picker", accept="image/png, image/jpeg, image.jpg")
+                div.edit-buttons
+                    button.edit-game-submission(id="submit-game-update", data-game-id=gameData.game_id) Submit update
+                    if(user && (user.role === "ADMIN"))
+                        button.delete-game-button(id="delete-game-button", data-game-id=gameData.game_id, data-game-name=gameData.game_name) Delete Game

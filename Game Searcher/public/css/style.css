@@ -23,6 +23,10 @@ footer {
     font-size: 1rem;
 }
 
+button{
+    cursor:pointer;
+}
+
 /*Tab row on the header of the page*/
 .page_header {
     width: 100%;
@@ -126,6 +130,9 @@ input.search-field {
     font-family: Arial, sans-serif;
 }
 
+input[type="file"].file-picker::file-selector-button,
+button.delete-game-button,
+button.edit-game-submission, 
 input.search-button {
     border-radius: 2em;
     width: auto;
@@ -139,11 +146,17 @@ input.search-button {
     font-weight: bold;
 }
 
+input[type="file"].file-picker::file-selector-button:hover,
+button.delete-game-button:hover,
+button.edit-game-submission:hover,
 input.search-button:hover {
     background-color: #1a7475;
     cursor: pointer;
 }
 
+input[type="file"].file-picker::file-selector-button:active,
+button.delete-game-button:active,
+button.edit-game-submission:active,
 input.search-button:active{
     scale: 0.98;
     border-style: inset;
@@ -204,6 +217,7 @@ div.result-data{
 }
 
 .game-tag {
+    position: relative;
     margin-left: 10px;
     margin-top: 0%;
     border-radius: 10px;
@@ -264,8 +278,10 @@ div.result-data{
     padding: 1%;
 }
 
-.form-title-field{
+h3.form-title-field{
     display: inline-block;
+    margin-block-start: .5em;
+    margin-block-end: .5em;
 }
 
 .add-game-body {
@@ -387,9 +403,10 @@ div.screenshot-list{
     display: flex;
     flex-direction: row;
     overflow-x: auto;
-    margin-top: 10px;
+    overflow-y: hidden;
+    padding-top: 10px;
     height: 15%;
-    align-items: left;
+    align-items:flex-start;
 }
 
 @supports selector(::-webkit-scrollbar) {
@@ -455,7 +472,7 @@ p.game-page-description{
 }
 
 img.game-screenshot{
-    margin-left: 15px;
+    margin-right: 15px;
     width: 100px;
     height: 100%;
     object-fit: fill;
@@ -494,10 +511,10 @@ img.game-screenshot{
 section.game-page{
     display: flex;
     flex-direction: column;
-    justify-content: top;
+    justify-content:flex-start;
     width: 80%;
     background-color: #F5F5F5;
-    height: 70%;
+    height: 80%;
     border-radius: 20px;
     margin-top: 1%;
     opacity: 100%;
@@ -519,38 +536,51 @@ a.game-edit-page-link{
     width: 10%;
 }
 
-input.file-picker{
-    margin-top: 4%;
-    margin-bottom: 4%;
-}
-
-button.edit-game-submission{
+input[type="file"].file-picker::file-selector-button{
+    /* margin-bottom: 20px; */
     border-radius: 10px;
-    height: 10%;
+    border-color: #229799;
+}
+
+button.delete-game-button,
+button.edit-game-submission{
     width: 10%;
-    margin-left: 20px;
+    margin-right: 20px;
 }
 
-button.delete-game-screenshot{
-    position: relative;
-    top: 10px;
-    right: 10px;
-}
-
+button.delete-game-screenshot,
 button.delete-tag-button{
-    position: relative;
-    top: 10px;
-    right: 10px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    height: 26px;
+    width: 26px;
+    background-image: url("../img/CancelIcon.png");
+    background-size: cover;
+    background-color: rgba(0, 0, 0, 0);
+    background-blend-mode: color;
+    border: none;
+}
+
+button.delete-game-screenshot:hover,
+button.delete-tag-button:hover{
+    cursor: pointer;
+    background-image: url("../img/CancelIconHover.png");
+}
+
+button.delete-game-screenshot:active,
+button.delete-tag-button:active{
+    scale: 0.95;
 }
 
 div.screenshot-container{
-    margin-left: 15px;
+    position:relative;
+    margin-right: 15px;
     width: 100px;
     height: 100%;
 }
 
 img.edit-game-screenshot{
-    margin-left: 15px;
     width: 100px;
     height: 100%;
     object-fit: fill;
@@ -560,6 +590,11 @@ a.result-page-link{
     margin-right: 10px;
 }
 
+div.edit-buttons{
+    display: flex;
+    flex-direction: row;
+}
+
 div.view-configs{
     display: flex;
     flex-direction: row;
@@ -567,4 +602,37 @@ div.view-configs{
     height: fit-content;
     justify-content: flex-end;
     margin-bottom: 10px;
+}
+
+.edit-game-page{
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+div.files-section{
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+}
+
+div.file-picker-label-container{
+    display: flex;
+    flex-direction: row;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+label.file-picker-label{
+    margin-right: 10px;
+    align-self: center;
+    justify-self: center;
+}
+
+input[type="file"].file-picker::file-selector-button{
+    height: 20px;
+    font-size: 10px;
+}
+
+input#edit-tags-field:hover{
+    content: "Hover example";
 }
