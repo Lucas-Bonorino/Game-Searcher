@@ -8,7 +8,7 @@ Router.route('/results').get(Controller.isLogged, GameController.GetNumPages, Co
 Router.route('/addGame').get(Controller.isLogged, Controller.getAddGamePage);
 Router.route('/advancedSearch').get(Controller.isLogged, Controller.getAdvancedSearchPage);
 Router.route('/gamePage/:game').get(Controller.isLogged, GameController.GetGame, Controller.getGamePage);
-Router.route('/updateGame/:game').get(Controller.isLogged, Controller.getUpdateGamePage);
+Router.route('/updateGame/:game').get(Controller.isLogged, GameController.GetGame, Controller.getUpdateGamePage);
 
 Router.route('/login').get(Controller.getLoginPage);
 Router.route('/signup').get(Controller.getSignupPage);

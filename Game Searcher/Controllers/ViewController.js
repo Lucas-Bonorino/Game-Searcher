@@ -62,7 +62,7 @@ const getAddGamePage=(req, res, next)=>{
 
 const getUpdateGamePage= catchAsyncWrapper(async(req, res, next)=>{
     const user = res.locals.user;
-    const gameData = await gameController.GetGame(req, res, next);
+    const gameData = req.ResAnswerData[0];
 
     res.status(200).render('updateGame', {gameData, user});
 })
