@@ -1,6 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Revalia&display=swap');
 
-/*footer element */
+/* Applies to all pages */
+* {
+    box-sizing: border-box;
+}
+
+input[type="button"],
+input[type="file"]::file-selector-button,
+button{
+    cursor:pointer;
+    border-radius: 2em;
+    width: auto;
+    height: 3em;
+    margin: 2px;
+    background-color: #229799;
+    color:#424242;
+    border-style: none;
+    font-family: Revalia, sans-serif;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+input[type="button"]:hover,
+input[type="file"]::file-selector-button:hover,
+button:hover {
+    background-color: #1a7475;
+}
+
+input[type="button"]:active,
+input[type="file"]::file-selector-button:active,
+button:active{
+    scale: 0.98;
+    border-style: inset;
+}
+
+/*Page footer*/
 footer {
     position: fixed; 
     bottom: 0%;
@@ -23,11 +57,7 @@ footer {
     font-size: 1rem;
 }
 
-button{
-    cursor:pointer;
-}
-
-/*Tab row on the header of the page*/
+/*Page Header*/
 .page_header {
     width: 100%;
     height: 10%;
@@ -55,7 +85,7 @@ button{
     opacity: 0.9;
     text-decoration: none;
     color: #424242;
-    margin-right: 0%;
+    margin-right: 3px;
     height:50%;
     width: 5%; 
     background-image: url("../img/tabImage.png");
@@ -78,7 +108,7 @@ button{
 }
 
 
-/* Page */
+/* Page Body */
 html {
     width: 100%;
     height: 100%;
@@ -91,7 +121,6 @@ html {
     padding: 0;
     width: 100%;
     height: 100%;
-    overflow-y: hidden;
     overflow: hidden;
 }
 
@@ -130,37 +159,6 @@ input.search-field {
     font-family: Arial, sans-serif;
 }
 
-input[type="file"].file-picker::file-selector-button,
-button.delete-game-button,
-button.edit-game-submission, 
-input.search-button {
-    border-radius: 2em;
-    width: auto;
-    height: 3em;
-    margin: 2px;
-    background-color: #229799;
-    color:#424242;
-    border-style: none;
-    font-family: Revalia, sans-serif;
-    font-size: 1em;
-    font-weight: bold;
-}
-
-input[type="file"].file-picker::file-selector-button:hover,
-button.delete-game-button:hover,
-button.edit-game-submission:hover,
-input.search-button:hover {
-    background-color: #1a7475;
-    cursor: pointer;
-}
-
-input[type="file"].file-picker::file-selector-button:active,
-button.delete-game-button:active,
-button.edit-game-submission:active,
-input.search-button:active{
-    scale: 0.98;
-    border-style: inset;
-}
 
 /* Result page */
 .result-main-body {
@@ -269,7 +267,7 @@ div.result-data{
     background-color: #C5C5C5;
     width: 15%;
     height: 50%;
-    margin-top: 10%;
+    margin-top: 1em;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -299,13 +297,12 @@ h3.form-title-field{
 .add-game-form{
     background-color: #C5C5C5;
     width: 65%;
-    height: 50%;
+    height: 75%;
     overflow-y: scroll;
-    margin-top:  10%;
-    margin-bottom: 10%;
+    margin-top:  1em;
+    margin-bottom: 1em;
     display: grid;
-    justify-content: top;
-    align-items: left;
+    align-items: flex-start;
     padding: 1%;
 }
 
@@ -391,6 +388,7 @@ div.game-images{
     margin-left: 20px;
     display: flex;
     flex-direction: column; 
+    justify-content: center;
 }
 
 canvas.game-display{
@@ -526,20 +524,13 @@ h2.game-page-name{
 
 button.edit-game{
     border-radius: 10px;
-    height: 100%;
-    width: 100%;
-    margin-left: 1%;
+    margin-left: 20px;
+    font-size: 12px;
 }
 
 a.game-edit-page-link{
     height: 10%;
     width: 10%;
-}
-
-input[type="file"].file-picker::file-selector-button{
-    /* margin-bottom: 20px; */
-    border-radius: 10px;
-    border-color: #229799;
 }
 
 button.delete-game-button,
@@ -631,8 +622,4 @@ label.file-picker-label{
 input[type="file"].file-picker::file-selector-button{
     height: 20px;
     font-size: 10px;
-}
-
-input#edit-tags-field:hover{
-    content: "Hover example";
 }
