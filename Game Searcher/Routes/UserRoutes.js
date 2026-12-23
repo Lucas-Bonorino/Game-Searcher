@@ -15,6 +15,7 @@ const Router=express.Router();
 Router.post("/signup", Controller.checkSignupBody, AuthController.validateEmail, AuthController.confirmPassword, AuthController.hashPassword, Controller.restrictSignupBody,Controller.restrictReturns, AuthController.signup);
 Router.post("/login", Controller.checkLoginBody, Controller.addEmailQueryFromBody,Controller.restrictLoginQuery, AuthController.login);
 Router.get("/logout", AuthController.logout);
+Router.get("/webLogout", AuthController.webLogout);
 
 Router.post("/forgotPassword", Controller.checkResetPasswordBody, AuthController.validateEmail, AuthController.forgotPassword);
 Router.patch("/resetPassword/:token",Controller.checkPasswordChangeBody, AuthController.confirmPassword, AuthController.hashPassword, AuthController.resetPassword);

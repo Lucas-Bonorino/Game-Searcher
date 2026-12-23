@@ -64,10 +64,17 @@ const login = catchAsyncWrapper(async (req, res, next) =>{
     createSendToken(loggedUser.email, res, 201, loggedUser, date);
 })
 
-const logout = catchAsyncWrapper(async(rec, res, next) =>{
+const logout = catchAsyncWrapper(async(req, res, next) =>{
     const date=new Date(Date.now()+1*1000);
 
     createSendToken('expiration token', res, 200, undefined, date);
+})
+
+const webLogout = catchAsyncWrapper(async(req, res, next)=>{
+    res.clearCookie('jwt');
+
+    const answerObject={status:"sucess", data:{ undefined } };
+    factory.sendJSONResponse(res, 200, answerObject);
 })
 
 //Function meant to protect some routes based on token validation
@@ -225,6 +232,7 @@ module.exports={
     signup,
     login, 
     logout,
+    webLogout,
     protect,
     restrictTo,
     forgotPassword,

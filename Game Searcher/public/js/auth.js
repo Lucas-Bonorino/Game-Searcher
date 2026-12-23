@@ -1,5 +1,5 @@
 export const login=(email, password)=>{
-    fetch('api/v1/users/login', {
+    fetch('/api/v1/users/login', {
         method: "POST",
         headers: {"Content-Type": "application/json"}, 
         body: JSON.stringify({email, password})})
@@ -14,13 +14,15 @@ export const login=(email, password)=>{
 }
 
 export const logout=()=>{
-    fetch('api/v1/users/logout', {
+    fetch('/api/v1/users/webLogout', {
         method: "GET"})
-        .then(response=>{ location.reload()});
+        .then(response=>{
+            location.reload("/");
+        });
 }
 
 export const signup=(email, name, password, passwordConfirmation)=>{
-    fetch('api/v1/users/signup', {
+    fetch('/api/v1/users/signup', {
         method: "POST",
         headers: {"Content-Type": "application/json"}, 
         body: JSON.stringify({email, name, password, passwordConfirmation})})

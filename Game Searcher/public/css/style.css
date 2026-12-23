@@ -138,6 +138,7 @@ footer {
     background-size: 100% 100%;
     place-content: center;
     text-align: center;
+    cursor: pointer;
 }
 
 
