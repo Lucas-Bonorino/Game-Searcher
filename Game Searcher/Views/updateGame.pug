@@ -11,7 +11,7 @@ block contents
                         if(gameData.game_images)
                             each screenshot in gameData.game_images
                                 div.screenshot-container
-                                    img.edit-game-screenshot(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
+                                    img.game-screenshot(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
                                     button.delete-game-screenshot
                 div.game-cover-and-description
                     div.game-page-cover
@@ -22,7 +22,7 @@ block contents
                     textarea.game-page-description(id="edit-game-page-description", row=6)=gameData.description
                     h3.form-title-field Tags
                     input(input="text", id="edit-tags-field", data-tags-include-list="", placeholder="Write a tag and press enter to add it")
-                    div.result-tags(id="update-tags" data-tags-exclude-list="")
+                    div.result-tags.game-page-tags(id="update-tags" data-tags-exclude-list="")
                         each tag in gameData.tags 
                             div.game-tag=tag
                                 button.delete-tag-button(id=`${tag}-exclude-button`)

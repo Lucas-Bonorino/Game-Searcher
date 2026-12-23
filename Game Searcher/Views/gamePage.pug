@@ -10,12 +10,13 @@ block contents
                     div.screenshot-list(id='game-screenshots')
                         if(gameData.game_images)
                             each screenshot in gameData.game_images
-                                img.game-screenshot(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
+                                div.screenshot-container
+                                    img.game-screenshot(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${screenshot}.jpeg`, alt="" id=`${screenshot}`)
                 div.game-cover-and-description
                     div.game-page-cover
                         img.game-page-cover(src=`https://ik.imagekit.io/RagingPandaStudios/GameSearcher/games/${gameData.game_id}/${gameData.game_cover}.jpeg` alt=`${gameData.game_name} cover`) 
                     p.game-page-description=gameData.description
-                    div.result-tags
+                    div.result-tags.game-page-tags
                         each tag in gameData.tags 
                             div.game-tag=tag
             a.game-edit-page-link(href=`/updateGame/${gameData.game_id}`)
