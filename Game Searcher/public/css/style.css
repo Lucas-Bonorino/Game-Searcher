@@ -308,7 +308,7 @@ div.pages-container{
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    align-items: left;
+    align-items: flex-start;
     padding: 1%;
 }
 
@@ -421,7 +421,7 @@ main.game-page-body{
     background-size: 100% 100%;
     display: flex;
     justify-content: center;
-    align-items: top;
+    align-items: flex-start;
 }
 
 div.game-images{
@@ -521,7 +521,6 @@ section.game-page{
     height: 80%;
     border-radius: 20px;
     margin-top: 1%;
-    opacity: 100%;
 }
 
 h2.game-page-name{
