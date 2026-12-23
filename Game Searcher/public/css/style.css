@@ -243,7 +243,7 @@ div.result-data{
 }
 
 .result-name {
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 
@@ -269,7 +269,7 @@ div.result-data{
 }
 
 .cover {
-    border-radius: 10px 0px 0px 10px;
+    border-radius: 10px 0 0 10px;
     height: 100%;
 }
 
