@@ -39,6 +39,17 @@ input[type="file"].file-picker::file-selector-button{
     font-size: 10px;
 }
 
+input.text-input-field {
+    border-radius: .9em;
+    border-style: none;
+    width: 55em;
+    height: 2.2em;
+    margin-bottom: 1%;
+    margin-top: 0%;
+    background-color: #F5F5F5;
+    font-family: Arial, sans-serif;
+}
+
 div.file-picker-label-container{
     display: flex;
     flex-direction: row;
@@ -180,18 +191,9 @@ form.search {
     align-items: center;
 }
 
-
-input.search-field {
-    border-radius: .9em;
-    border-style: none;
-    width: 55em;
-    height: 2.2em;
-    margin-bottom: 1%;
-    margin-top: 0%;
-    background-color: #F5F5F5;
-    font-family: Arial, sans-serif;
+div.search-buttons{
+    display: flex;
 }
-
 
 /* Results page */
 .result-main-body {
@@ -310,6 +312,15 @@ div.pages-container{
     padding: 1%;
 }
 
+div.view-configs{
+    display: flex;
+    flex-direction: row;
+    width:90%;
+    height: fit-content;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
 /* Add game page */
 h3.form-title-field{
     display: inline-block;
@@ -339,10 +350,6 @@ h3.form-title-field{
     display: grid;
     align-items: flex-start;
     padding: 1%;
-}
-
-div.search-buttons{
-    display: flex;
 }
 
 main.advanced-search-body{
@@ -577,15 +584,6 @@ button.delete-tag-button:active{
 div.edit-buttons{
     display: flex;
     flex-direction: row;
-}
-
-div.view-configs{
-    display: flex;
-    flex-direction: row;
-    width:90%;
-    height: fit-content;
-    justify-content: flex-end;
-    margin-bottom: 10px;
 }
 
 .edit-game-page{
