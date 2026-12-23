@@ -2,9 +2,10 @@ export const gamePageMediaCanvasSetup = (gamePageMediaCanvas, GameScreenshots) =
     const CanvasContext = gamePageMediaCanvas.getContext("2d");
 
     if(GameScreenshots){
-        CanvasContext.drawImage(GameScreenshots.firstChild, 0, 0, gamePageMediaCanvas.width, gamePageMediaCanvas.height);
+        CanvasContext.drawImage(GameScreenshots.firstChild.firstChild, 0, 0, gamePageMediaCanvas.width, gamePageMediaCanvas.height);
 
-        for(const GameScreenshot of GameScreenshots.children){
+        for(const GameScreenshotDiv of GameScreenshots.children){
+            const GameScreenshot = GameScreenshotDiv.firstChild;
             GameScreenshot.addEventListener('click', () =>{
                 CanvasContext.reset();
                 CanvasContext.drawImage(GameScreenshot, 0, 0, gamePageMediaCanvas.width, gamePageMediaCanvas.height);
