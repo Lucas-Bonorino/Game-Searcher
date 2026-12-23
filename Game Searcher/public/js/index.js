@@ -1,5 +1,5 @@
 import { Consult, AddGame, UpdateGame, AdvancedGameSearch, DeleteGame } from "./game";
-import { login, signup} from "./auth";
+import { login, signup, logout} from "./auth";
 import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup, clampFileList} from "./elementManagement"
 
 const searchButton = document.getElementById('search-button');
@@ -188,4 +188,12 @@ if(pagesNumSelectbox){
 
         location.assign(currentURL.replaceAll(/&limit=\d*/g, `&limit=${pagesNum}`));
     });
+}
+
+const logoutTab = document.getElementById('Logout-tab');
+
+if(logoutTab){
+    logoutTab.addEventListener('click', ()=>{
+        logout();
+    })
 }

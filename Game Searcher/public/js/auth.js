@@ -13,6 +13,12 @@ export const login=(email, password)=>{
             }});
 }
 
+export const logout=()=>{
+    fetch('api/v1/users/logout', {
+        method: "GET"})
+        .then(response=>{ location.reload()});
+}
+
 export const signup=(email, name, password, passwordConfirmation)=>{
     fetch('api/v1/users/signup', {
         method: "POST",
