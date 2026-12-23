@@ -34,6 +34,39 @@ button:active{
     border-style: inset;
 }
 
+input[type="file"].file-picker::file-selector-button{
+    height: 20px;
+    font-size: 10px;
+}
+
+div.file-picker-label-container{
+    display: flex;
+    flex-direction: row;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+label.file-picker-label{
+    align-self: center;
+    justify-self: center;
+}
+
+.game-tag {
+    position: relative;
+    border-radius: 10px;
+    color: #424242;
+    padding: 0.4em;
+    background-color:#229799 ;
+}
+
+.result-tags{
+    display: flex;
+    margin-bottom: 1em;
+    margin-top: 1em;
+    gap: 10px;
+}
+
 /*Page footer*/
 footer {
     position: fixed; 
@@ -160,7 +193,7 @@ input.search-field {
 }
 
 
-/* Result page */
+/* Results page */
 .result-main-body {
     margin-top: 1%;
     display: flex;
@@ -169,10 +202,10 @@ input.search-field {
     height: 79%;
     width: 100%;  
     overflow-y: scroll;
+    gap: 20px;
 }
 
 section.result {
-    margin-bottom:1%;
     background-color: #F5F5F5;
     width: 90%;
     height: 50%;
@@ -192,37 +225,25 @@ div.result-data{
 .result-description {
     text-align: justify;
     width: 92%;
-    padding: .6em;
+    padding: .3em;
     border-radius: 10px;
     border-style: inset;
     margin-bottom: 0%;
+    line-height: 1.5em;
+    font-size: 1em;
+    min-height: calc(1.5em * 2);
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
+
 }
 
 .result-name {
     margin-bottom: 0px;
 }
 
-.result-tags{
-    display: flex;
-    flex-direction: row;
-    margin-bottom: 1em;
-    margin-top: 1em;
-}
-
-.game-tag {
-    position: relative;
-    margin-left: 10px;
-    margin-top: 0%;
-    border-radius: 10px;
-    color: #424242;
-    padding: 0.6em;
-    background-color:#229799 ;
-}
 
 @supports selector(::-webkit-scrollbar) {
     .result-main-body::-webkit-scrollbar {
@@ -248,6 +269,19 @@ div.result-data{
 .cover {
     border-radius: 10px 0px 0px 10px;
     height: 100%;
+}
+
+.game-data-card{
+    display: contents;
+}
+
+.game-data-card:link, .game-data-card:visited, .game-data-card:active{
+    color: #424242;
+}
+
+div.pages-container{
+    display: flex;
+    gap: 10px;
 }
 
 /* Login page */
@@ -276,6 +310,7 @@ div.result-data{
     padding: 1%;
 }
 
+/* Add game page */
 h3.form-title-field{
     display: inline-block;
     margin-block-start: .5em;
@@ -304,14 +339,6 @@ h3.form-title-field{
     display: grid;
     align-items: flex-start;
     padding: 1%;
-}
-
-.game-data-card{
-    display: contents;
-}
-
-.game-data-card:link, .game-data-card:visited, .game-data-card:active{
-    color: #424242;
 }
 
 div.search-buttons{
@@ -358,16 +385,23 @@ p.result-release-date{
     color: #424242;
 }
 
+/* Game pages common (add and update) */
+div.game-page-tags{
+    flex-wrap: wrap;
+    scrollbar-width: none;
+    justify-content: center;
+}
+
 div.game-page{
     display: flex;
     flex-direction: row;
     width: 95%;
+    margin-bottom: 15px;
 }
 
 div.game-cover-and-description{
     display:flex;
     flex-direction: column;
-    height: 90%;
     width: 30%;
     margin-left: 20px;
 }
@@ -383,16 +417,15 @@ main.game-page-body{
 }
 
 div.game-images{
-    height: 500px;
     width: 70%;
     margin-left: 20px;
     display: flex;
     flex-direction: column; 
-    justify-content: center;
+    justify-content: space-between;
 }
 
 canvas.game-display{
-    height: 70%;
+    height: 80%;
     width: 90%;
     object-fit: fill; 
 }
@@ -403,7 +436,8 @@ div.screenshot-list{
     overflow-x: auto;
     overflow-y: hidden;
     padding-top: 10px;
-    height: 15%;
+    gap: 15px;
+    height: 18%;
     align-items:flex-start;
 }
 
@@ -438,11 +472,6 @@ img.game-page-cover{
     object-fit: fill;
 }
 
-textarea.game-page-description{
-    height: 200px;
-    resize: none;
-}
-
 p.game-page-description{
     height: 35%;
     overflow-y: auto;
@@ -470,40 +499,9 @@ p.game-page-description{
 }
 
 img.game-screenshot{
-    margin-right: 15px;
-    width: 100px;
+    width: 150px;
     height: 100%;
     object-fit: fill;
-}
-
-.game-page-tags{
-    display: flex;
-    flex-direction: row;
-    overflow-x: scroll;
-    margin-bottom: 1em;
-    margin-top: 1em;
-    height: 10%;
-}
-
-@supports selector(::-webkit-scrollbar) {
-    .game-page-tagst::-webkit-scrollbar {
-        width: 15px;
-    }
-
-    .game-page-tags::-webkit-scrollbar-track {
-        display: block;
-        background-color: #F5F5F5;
-        border-radius: 10px;
-    }
-
-    .game-page-tags::-webkit-scrollbar-thumb {
-        background-color: #424242;
-        border-radius: 10px;
-    }
-
-    .game-page-tags::-webkit-scrollbar-thumb:active{
-        background-color: #a8a8a8;
-    }
 }
 
 section.game-page{
@@ -520,6 +518,18 @@ section.game-page{
 
 h2.game-page-name{
     margin-left: 1%;
+}
+
+div.screenshot-container{
+    position:relative;
+    width: 150px;
+    height: 100%;
+}
+
+/* Game update page */
+textarea.game-page-description{
+    height: 200px;
+    resize: none;
 }
 
 button.edit-game{
@@ -564,23 +574,6 @@ button.delete-tag-button:active{
     scale: 0.95;
 }
 
-div.screenshot-container{
-    position:relative;
-    margin-right: 15px;
-    width: 100px;
-    height: 100%;
-}
-
-img.edit-game-screenshot{
-    width: 100px;
-    height: 100%;
-    object-fit: fill;
-}
-
-a.result-page-link{
-    margin-right: 10px;
-}
-
 div.edit-buttons{
     display: flex;
     flex-direction: row;
@@ -604,22 +597,4 @@ div.files-section{
     display: flex;
     flex-direction: column;
     margin-left: 20px;
-}
-
-div.file-picker-label-container{
-    display: flex;
-    flex-direction: row;
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-
-label.file-picker-label{
-    margin-right: 10px;
-    align-self: center;
-    justify-self: center;
-}
-
-input[type="file"].file-picker::file-selector-button{
-    height: 20px;
-    font-size: 10px;
 }
