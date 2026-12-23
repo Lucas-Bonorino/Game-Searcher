@@ -47,9 +47,16 @@ const UserRouter=require('./Routes/UserRoutes');
 //Tratamos ele como middleware que captura um prefixo de URL e direciona ao roteador
 //De um resource
 //Registramos ao roteador as URLs possíveis e adicionamos seus handlers(dentro dos arquivos com os routers)
-app.use('/', ViewRouter);
 app.use("/api/v1/games",  GameRouter);
 app.use("/api/v1/users",  UserRouter);
+
+//sets cache control to not store HTTP pages
+app.use((req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+});
+
+app.use('/', ViewRouter);
 
 //Tratamento de rotas inexistentes
 app.all("*", (req, res, next)=>{

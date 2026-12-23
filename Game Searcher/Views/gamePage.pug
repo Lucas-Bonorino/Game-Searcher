@@ -19,7 +19,8 @@ block contents
                     div.result-tags.game-page-tags
                         each tag in gameData.tags 
                             div.game-tag=tag
-            a.game-edit-page-link(href=`/updateGame/${gameData.game_id}`)
-                button.edit-game Edit data
+            if(user)
+                a.game-edit-page-link(href=`/updateGame/${gameData.game_id}`)
+                    button.edit-game Edit data
 
 

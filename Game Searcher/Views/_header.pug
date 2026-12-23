@@ -1,6 +1,9 @@
 mixin navItem(TabName, link) 
-    a.tab(id=`${TabName}-tab` href=link)= TabName     
-
+    if(link !== '')
+        a.tab(id=`${TabName}-tab` href=link)= TabName     
+    else 
+        div.tab(id=`${TabName}-tab`)= TabName 
+        
 header.page_header
     div.banner
         nav.tab-row
