@@ -42,9 +42,8 @@ input[type="file"].file-picker::file-selector-button{
 input.text-input-field {
     border-radius: .9em;
     border-style: none;
-    width: 55em;
+    width: 100%;
     height: 2.2em;
-    margin-bottom: 1%;
     margin-top: 0%;
     background-color: #F5F5F5;
     font-family: Arial, sans-serif;
@@ -182,6 +181,7 @@ html {
     font-size: 5em;
     margin-bottom: 1%;
     color: #424242;
+    align-self: center;
 }
 
 form.search {
@@ -190,6 +190,15 @@ form.search {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 10px;
+}
+
+div.search-area{
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    width: 60%;
+    gap: 10px;
 }
 
 div.search-buttons{
@@ -287,8 +296,17 @@ div.pages-container{
     gap: 10px;
 }
 
-/* Login page */
-.login-main-body {
+div.view-configs{
+    display: flex;
+    flex-direction: row;
+    width:90%;
+    height: fit-content;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+/* Login and signup page */
+.auth-main-body {
     background-image: url("../img/standardBackground.jpg");
     width: 100%;
     height: 83%;
@@ -300,37 +318,28 @@ div.pages-container{
  
 }
 
-.login-form {
+.auth-form {
     background-color: #C5C5C5;
-    height: 50%;
+    height: 60%;
+    width: 40%;
     margin-top: 1em;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
+    gap: 5px;
     padding: 1%;
+  
 }
 
-div.view-configs{
-    display: flex;
-    flex-direction: row;
-    width:90%;
-    height: fit-content;
-    justify-content: flex-end;
-    margin-bottom: 10px;
-}
-
-.login-button{
-    width: auto;
-    height: auto;
+input[type="button"].auth-button{
+    align-self: center;
 }
 
 /* Add game page */
 h3.form-title-field{
     display: inline-block;
-    margin-block-start: .5em;
-    margin-block-end: .5em;
 }
 
 .add-game-body {
@@ -357,6 +366,7 @@ h3.form-title-field{
     padding: 1%;
 }
 
+/* Advanced search */
 main.advanced-search-body{
     background-image: url("../img/standardBackground.jpg");
     width: 100%;
@@ -372,6 +382,7 @@ main.advanced-search-body{
 .advanced-search-form{
     background-color: #C5C5C5;
     height: 60%;
+    width: 50%;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
