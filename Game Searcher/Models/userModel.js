@@ -32,26 +32,26 @@ function generateUpdates(req)
 
     if(req.body.password){
         const date=new Date();
-        const passwordUpdate={column:"password", value: body.password};
+        const passwordUpdate={column:"password", value: req.body.password};
         const passwordChangedUpdate={column: "password_changed_at", value:date  };
 
         updates.push(passwordUpdate, passwordChangedUpdate);
     }
 
     if(req.body.email){
-        const emailUpdate={column:"email", value:body.email};
+        const emailUpdate={column:"email", value:req.body.email};
 
         updates.push(emailUpdate);
     }
 
     if(req.body.name){
-        const nameUpdate={column:"name", value:body.name};
+        const nameUpdate={column:"name", value:req.body.name};
 
         updates.push(nameUpdate);
     }
 
     if(req.body.role){
-        const roleUpdate={column:"role", value:body.role};
+        const roleUpdate={column:"role", value:req.body.role};
 
         updates.push(roleUpdate);
     }
