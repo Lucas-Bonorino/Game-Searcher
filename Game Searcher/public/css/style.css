@@ -3,6 +3,8 @@
 /* Applies to all pages */
 * {
     box-sizing: border-box;
+    margin-block-start: 0;
+    margin-block-end: 0;
 }
 
 input[type="button"],
@@ -75,6 +77,10 @@ label.file-picker-label{
     margin-bottom: 1em;
     margin-top: 1em;
     gap: 10px;
+}
+
+.error-field{
+    color: #d40812;
 }
 
 /*Page footer*/
@@ -338,6 +344,7 @@ input[type="button"].auth-button{
 }
 
 /* Add game page */
+h3.title-field,
 h3.form-title-field{
     display: inline-block;
 }
@@ -611,4 +618,45 @@ div.files-section{
     display: flex;
     flex-direction: column;
     margin-left: 20px;
+}
+
+/* User page */
+main.user-page-body{
+    background-image: url("../img/standardBackground.jpg");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 83%;
+}
+
+div.user-page-body{
+    background-color: #C5C5C5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    border-radius: 20px;
+    width: 60%;
+    height: 90%;
+}
+
+div.user-data-card{
+    background-color: #b1b1b1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 10px;
+    border-style: inset;
+}
+
+h3.user-data{
+    color: #424242;
+}
+
+button.change-data-confirm{
+    width: fit-content;
 }
