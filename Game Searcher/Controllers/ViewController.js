@@ -73,6 +73,12 @@ const getAdvancedSearchPage=(req, res, next)=>{
     res.status(200).render('advancedSearch', {user});
 }
 
+const getUserPage = catchAsyncWrapper(async(req, res, next)=>{
+    const user = req.user;
+
+    res.status(200).render('userPage', {user});
+})
+
 const isLogged=catchAsyncWrapper(async(req, res, next)=>{
     if(req.cookies.jwt){
         const decoded=promisify(jwt.verify)(req.cookies.jwt, process.env.JWT_SECRET);
@@ -110,5 +116,6 @@ module.exports={
     getUpdateGamePage,
     isLogged,
     getLoginPage,
-    getSignupPage
+    getSignupPage,
+    getUserPage
 };

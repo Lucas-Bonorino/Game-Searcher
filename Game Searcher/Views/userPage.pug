@@ -1,0 +1,23 @@
+extends base
+
+block contents
+    main.user-page-body
+        div.user-page-body
+            h3 User page
+            div.user-data-card
+                h3.form-title-field New password
+                input.text-input-field(type="password", id="password-change-field", placeholder="•••••••••")
+                h3.form-title-field Confirm new password 
+                input.text-input-field(type="password",id="password-change-confirm-field", placeholder="•••••••••")
+                h6.error-field(id="password-change-error-field")
+                button.change-data-confirm(id="change-password-button") Change password
+            div.user-data-card
+                h3.form-title-field Username
+                input.text-input-field(type="text",id="name-change-field", placeholder="Lucas", value=user.name)
+                h3.form-title-field email
+                input.text-input-field(type="email",id="email-change-field", placeholder="lsbonorino@gmail.com", value=user.email)
+                h6.error-field(id="identification-change-error-field")
+                button.change-data-confirm(id="change-user-info-button") Change user info
+            h3.user-data=`Role: ${user.role}`
+
+        

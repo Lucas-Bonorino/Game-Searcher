@@ -1,5 +1,6 @@
 import { Consult, AddGame, UpdateGame, AdvancedGameSearch, DeleteGame } from "./game";
 import { login, signup, logout} from "./auth";
+import { changePassword, changeUserData } from "./user"
 import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup, clampFileList} from "./elementManagement"
 
 const searchButton = document.getElementById('search-button');
@@ -195,5 +196,31 @@ const logoutTab = document.getElementById('Logout-tab');
 if(logoutTab){
     logoutTab.addEventListener('click', ()=>{
         logout();
-    })
+    });
+}
+
+const changePasswordButton = document.getElementById('change-password-button');
+
+if(changePasswordButton){
+    changePasswordButton.addEventListener('click', () =>{
+        let password = document.getElementById("password-change-field").value;
+        let passwordConfirm = document.getElementById("password-change-confirm-field").value;
+
+        changePassword(password, passwordConfirm);
+    });
+}
+
+const changeUserInfoButton = document.getElementById('change-user-info-button');
+
+if(changeUserInfoButton){
+    const currentEmail = document.getElementById("email-change-field").value;
+    const currentName = document.getElementById("name-change-field").value;
+    changeUserInfoButton.addEventListener('click', () =>{
+        let newName = document.getElementById("name-change-field").value;
+        let newEmail = document.getElementById("email-change-field").value;
+        newName = (newName === currentName) ? undefined : newName;
+        newEmail = (newEmail === currentEmail) ? undefined : newEmail;
+
+        changeUserData(newEmail, newName);
+    });
 }
