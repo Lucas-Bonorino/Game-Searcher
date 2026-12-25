@@ -6,7 +6,7 @@ export const login=(email, password)=>{
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                console.log(response.message);
+                document.getElementById("login-error-field").textContent = response.message;
             }
             else {
                 location.assign("/");
@@ -29,7 +29,7 @@ export const signup=(email, name, password, passwordConfirmation)=>{
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                console.log(response.message);
+                document.getElementById("signup-error-field").textContent = response.message;
             }
             else {
                 location.assign("/");
