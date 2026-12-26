@@ -55,12 +55,7 @@ const deleteResource= Model=>catchAsyncWrapper(async (req, res, next)=>{
 
 const functionByMethod={get: getResource, post: createResource, patch: updateResource, delete: deleteResource};
 const statusByMethod={get:200, post: 201, patch:201, delete:201 };
-const errorByMethod={
-    get: {msg: 'Could not get data or it doesn\'t exist',code: 400},
-    post: {msg:`Resource already in database`, code: 409},
-    patch: {msg:`No resource with especified identifiers found`, code: 422},
-    delete: {msg: `No resource with especified identifiers found`, code: 422}
-}
+const errorCodeByMethod={get: 400, post: 409, patch: 422, delete: 422}
 
 const sendResponse = catchAsyncWrapper(async (req,res, next)=>{
     const statusCode = req.ResStatus;
@@ -73,13 +68,16 @@ const queryAndStructureResponse=(Model) =>catchAsyncWrapper(async (req,res, next
     const queryFunction=functionByMethod[req.method.toLowerCase()](Model);
     const queryResponse=await queryFunction(req, res, next);
        
-    if(!queryResponse || !queryResponse.length){
-        const errorObj=errorByMethod[req.method.toLowerCase()];
-        return(next(new appError(errorObj.msg, errorObj.code, 'fail')));
+    if(!queryResponse.succeded){
+        const errorCode=errorCodeByMethod[req.method.toLowerCase()];
+        return(next(new appError(queryResponse.data, errorCode, 'fail')));
+    }
+    else if(!queryResponse.data.length){
+        return(next(new appError("Resource not found", 404, 'fail')));
     }
 
     req.ResStatus=statusByMethod[req.method.toLowerCase()];
-    req.ResAnswerData=queryResponse;
+    req.ResAnswerData=queryResponse.data;
 
     next();
 })
@@ -93,13 +91,16 @@ const executeStoredProcedure=(Model, storedProcedureName) =>catchAsyncWrapper(as
 
     const storedProcedureResponse = await queryOBJ.Query();
 
-    if(!storedProcedureResponse || !storedProcedureResponse.length){
-        const errorObj=errorByMethod[req.method.toLowerCase()];
-        return(next(new appError(errorObj.msg, errorObj.code, 'fail')));
+    if(!storedProcedureResponse.succeded){
+        const errorCode=errorCodeByMethod[req.method.toLowerCase()];
+        return(next(new appError(storedProcedureResponse.data, errorCode, 'fail')));
+    }
+    else if(!storedProcedureResponse.data.length){
+        return(next(new appError("Resource not found", 404, 'fail')));
     }
 
     req.ResStatus=statusByMethod[req.method.toLowerCase()];
-    req.ResAnswerData=storedProcedureResponse;
+    req.ResAnswerData=storedProcedureResponse.data;
 
     next();
 })

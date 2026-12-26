@@ -3,9 +3,6 @@ const factory= require('./handlerFactory');
 const middlewareFactory=require('./../utils/middlwareFactory');
 
 const GetUserWeb=factory.getResource(Model);
-const AddUserWeb=factory.createResource(Model);
-const UpdateUserWeb=factory.updateResource(Model);
-const DeleteUserWeb=factory.deleteResource(Model);
 
 const GetUser=factory.queryAndStructureResponse(Model);
 const AddUser=factory.queryAndStructureResponse(Model);
@@ -39,13 +36,10 @@ const addEmailQueryFromUser=middlewareFactory.transferDataBetweenPartFields('use
 
 module.exports ={
     AddUser,
-    AddUserWeb,
     GetUser,
     GetUserWeb,
     UpdateUser,
-    UpdateUserWeb,
     DeleteUser,
-    DeleteUserWeb,
     addEmailParam,
     addEmailQueryFromUser,
     addEmailQueryFromBody,

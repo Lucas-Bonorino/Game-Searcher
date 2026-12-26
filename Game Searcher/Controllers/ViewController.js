@@ -87,14 +87,16 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
         req.validCols=["name", "email", "role", "password_changed_at"];
         req.body.sendBack=true;
 
-        const loggedUser= (await userController.GetUserWeb(req, res, next))[0];
+        const loggedUserRes= (await userController.GetUserWeb(req, res, next));
 
         req.validCols=undefined;
         req.body.sendBack=undefined;
 
-        if(!loggedUser)
+        if(!loggedUserRes.succeded)
             return(next());
 
+        const loggedUser = loggedUserRes.data[0];
+        
         //verify if password was recently changed
         const passwordChanged=AuthModel.changedPassword(decoded.iat, loggedUser.password_changed_at);
 

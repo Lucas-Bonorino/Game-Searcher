@@ -313,14 +313,16 @@ class queryWrapper {
             this.logQuery();
 
         try{
-            answer= (await client.query(this.queryString, this.args)).rows;
+            answer= {data: (await client.query(this.queryString, this.args)).rows, succeded: true};
         }
         catch(err){
 
             if(process.env.NODE_ENV==='development')
                 console.log(err);
 
-            answer=undefined;
+            const errorMsg = err.detail.replace("Key ", "").replaceAll(/[()]/g, "").replace("=", " ");
+
+            answer={data: errorMsg , succeded: false};
         }
 
         client.release();

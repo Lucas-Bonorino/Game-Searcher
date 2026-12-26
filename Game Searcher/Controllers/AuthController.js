@@ -39,10 +39,11 @@ const createSendToken = async (id, res, statusCode, resourceData, date) =>{
 const signup=catchAsyncWrapper(async (req, res, next) =>{
     req.body.sendBack=true;
 
-    const loggedUser=await factory.createResource(UserModel)(req, res, next);
+    const loggedUserRes=await factory.createResource(UserModel)(req, res, next);
+    const loggedUser=loggedUserRes.data;
     const date=new Date(Date.now()+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000);
 
-    if(loggedUser)
+    if(loggedUserRes.succeded)
         createSendToken(req.body.email, res, 201, loggedUser, date);
     else
         return(next(new appError("Usuário já existente", 409, 'fail')));
@@ -51,9 +52,10 @@ const signup=catchAsyncWrapper(async (req, res, next) =>{
 const login = catchAsyncWrapper(async (req, res, next) =>{
     //Verify if email and password are correct
 
-    const loggedUser=(await factory.getResource(UserModel)(req, res, next))[0];
-    
-    if(!loggedUser || !(await BCrypt.compare(req.body.password, loggedUser.password)))
+    const loggedUserRes = (await factory.getResource(UserModel)(req, res, next))
+    const loggedUser=loggedUserRes.data[0];
+
+    if(!loggedUserRes.succeded || !(await BCrypt.compare(req.body.password, loggedUser.password)))
         return(next(new appError(`Invalid combination of email and password`, 401, 'fail')));
     
     loggedUser.password=undefined;
@@ -104,11 +106,12 @@ const protect = catchAsyncWrapper(async (req, res, next) => {
     req.validCols=["name", "email", "role", "password_changed_at"];
 
     //verify if user still exists
-    const loggedUser= (await factory.getResource(UserModel)(req, res, next))[0];
+    const loggedUserRes = (await factory.getResource(UserModel)(req, res, next))
 
-    if(!loggedUser)
+    if(!loggedUserRes.succeded)
         return(next(new appError('User does not exist', 401, 'fail')));
     
+    const loggedUser=loggedUserRes.data[0];
     //verify if password was recently changed
     const passwordChanged=Model.changedPassword(decoded.iat, loggedUser.password_changed_at);
 
@@ -127,15 +130,17 @@ const forgotPassword=catchAsyncWrapper(async (req, res, next) =>{
     //Verify if user exists
     req.query={email:req.body.email};
     
-    const user = (await factory.getResource(UserModel)(req, res, next))[0];
+    const userRes = (await factory.getResource(UserModel)(req, res, next));
  
-    if(!user)
+    if(!userRes.succeded)
         return(next(new appError('No user with specified email address found', 404, 'fail')));
+
+    const user = userRes.data[0];
 
     //Generate reset token
     req.body=Model.generateTokenData(req.body.email);
     
-    const answer=await AddToken(req, res, next);
+    await AddToken(req, res, next);
     const resetToken=req.body.resetToken;
 
     if(!resetToken)
@@ -173,23 +178,24 @@ const resetPassword=catchAsyncWrapper(async (req, res, next)=>{
     //If token has not expired, and there is user, set password
     req.query={token: hashedToken, cols: ["email"], option:"ALL"};
 
-    const user = (await GetToken(req, res, next))[0];
+    const tokenRes = (await GetToken(req, res, next));
+    const token = tokenRes.data[0];
 
-    if(!user) return(next(new appError('Token is invalid or has expired', 400, 'fail')));
+    if(!tokenRes.succeded) return(next(new appError('Token is invalid or has expired', 400, 'fail')));
 
     //Update user password
-    req.params.email=user.email;
+    req.params.email=token.email;
   
     const answer= (await factory.updateResource(UserModel)(req, res, next));
 
-    if(!answer) return(next(new appError('An error ocurred when trying to update password, please try again later', 500, 'fail')));
+    if(!answer.succeded) return(next(new appError('An error ocurred when trying to update password, please try again later', 500, 'fail')));
 
     //Removes any unusable reset token
-    const deleteAnswer=await DeleteToken(req, res, next);
+    await DeleteToken(req, res, next);
     
     const date=new Date(Date.now()-1+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000);
     //Log the user in 
-    createSendToken(user.email, res, 200, undefined, date);
+    createSendToken(token.email, res, 200, undefined, date);
 })
 
 const restrictTo= (...roles) =>{

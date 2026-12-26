@@ -5,9 +5,6 @@ const imageProcessing=require('./../utils/imageProcessing');
 const catchAsyncWrapper=require('./../utils/catchAsyncWrapper');
 
 const GetGamesWeb = factory.getResource(Model);
-const AddGameWeb = factory.createResource(Model);
-const UpdateGameWeb = factory.updateResource(Model);
-const DeleteGameWeb = factory.deleteResource(Model);
 
 const GetGames = factory.queryAndStructureResponse(Model);
 const AddGame = factory.queryAndStructureResponse(Model);  
@@ -47,16 +44,13 @@ module.exports={
     GetGames,
     GetGamesWeb,
     AddGame,
-    AddGameWeb,
     nameGameImages,
     nameGameUpdateImages,
     DeleteGame,
-    DeleteGameWeb,
     deleteOldImages,
     deleteGameScreenshots,
     deleteAllGameImages,
     UpdateGame,
-    UpdateGameWeb,
     checkUpdates,
     checkBody,
     uploadImages,
