@@ -3,25 +3,29 @@ const nodemailer=require('nodemailer');
 const sendEmail= async options =>{
     //Create transporter
     const transporter=nodemailer.createTransport({
-        host: process.env.EMAIL_HOST,
-        port: process.env.EMAIL_PORT,
+        host: "live.smtp.mailtrap.io",
+        port: 587,
         auth: {
-            user: process.env.EMAIL_USERNAME,
-            pass: process.env.EMAIL_PASSWORD
+            user: "api",
+            pass: process.env.MAILTRAP_TOKEN
         }
     });
 
+    const sender = {
+        address: "hello@demomailtrap.com",
+        name: "Game Searcher",
+    };
+
     //define email options
     const emailOptions={
-        from: "Lucas dos Santos Bonorino <lsbonorino@gmail.com>",
+        from: sender,
         to: options.email,
         subject: options.subject,
         text: options.message
     }
 
     //Send email
-
-    await transporter.sendMail(emailOptions);
+    await transporter.sendMail(emailOptions)
 }
 
 module.exports={
