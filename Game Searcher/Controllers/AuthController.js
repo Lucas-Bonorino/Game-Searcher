@@ -132,7 +132,7 @@ const forgotPassword=catchAsyncWrapper(async (req, res, next) =>{
     
     const userRes = (await factory.getResource(UserModel)(req, res, next));
  
-    if(!userRes.succeded)
+    if(!userRes.succeded || !userRes.data.length)
         return(next(new appError('No user with specified email address found', 404, 'fail')));
 
     const user = userRes.data[0];
@@ -147,7 +147,7 @@ const forgotPassword=catchAsyncWrapper(async (req, res, next) =>{
         return(next(new appError('Reset token generation failed, try again in some time', 500, 'error')));
 
     //Generate URL for token reset
-    const resetURL=`${req.protocol}://${req.get('host')}/api/v1/users/resetPassword/${resetToken}`;
+    const resetURL=`${req.protocol}://${req.get('host')}/resetPage/${resetToken}`;
 
     const message=`A password reset has been requested for this account, URL for password reset is: ${resetURL}.\nif you didn't ask for a password reset, please ignore this email`
 

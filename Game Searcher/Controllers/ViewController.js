@@ -79,6 +79,16 @@ const getUserPage = catchAsyncWrapper(async(req, res, next)=>{
     res.status(200).render('userPage', {user});
 })
 
+const getForgottenPasswordPage = (req, res, next) =>{
+    res.status(200).render('forgottenPassword')
+}
+
+const getResetPasswordPage = (req, res, next) =>{
+    const resetToken = req.params.token;
+
+    res.status(200).render('resetPassword', {resetToken});
+}
+
 const isLogged=catchAsyncWrapper(async(req, res, next)=>{
     if(req.cookies.jwt){
         const decoded=promisify(jwt.verify)(req.cookies.jwt, process.env.JWT_SECRET);
@@ -116,6 +126,8 @@ module.exports={
     getResults,
     getAddGamePage,
     getUpdateGamePage,
+    getForgottenPasswordPage,
+    getResetPasswordPage,
     isLogged,
     getLoginPage,
     getSignupPage,

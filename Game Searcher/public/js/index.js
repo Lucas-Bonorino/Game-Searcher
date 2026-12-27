@@ -1,6 +1,6 @@
 import { Consult, AddGame, UpdateGame, AdvancedGameSearch, DeleteGame } from "./game";
 import { login, signup, logout} from "./auth";
-import { changePassword, changeUserData } from "./user"
+import { changePassword, changeUserData, requirePasswordReset, resetPassword } from "./user"
 import {gamePageMediaCanvasSetup, editGamePageCoverSetup, editGameScreenshotCanvasSetup, clampFileList} from "./elementManagement"
 
 const searchButton = document.getElementById('search-button');
@@ -222,5 +222,26 @@ if(changeUserInfoButton){
         newEmail = (newEmail === currentEmail) ? undefined : newEmail;
 
         changeUserData(newEmail, newName);
+    });
+}
+
+const forgottenPasswordButton = document.getElementById("recover-email-button");
+
+if(forgottenPasswordButton){
+    forgottenPasswordButton.addEventListener('click', ()=>{
+        emailField = document.getElementById("recovery-email-field").value;
+        requirePasswordReset(emailField);
+    });
+}
+
+const resetPasswordButton = document.getElementById("reset-password-button");
+
+if(resetPasswordButton){
+    resetPasswordButton.addEventListener('click', ()=>{
+        let password = document.getElementById("password-reset-field").value;
+        let passwordConfirm = document.getElementById("password-reset-confirm-field").value;
+        let token = resetPasswordButton.dataset.token;
+
+        resetPassword(password, passwordConfirm, token);
     });
 }

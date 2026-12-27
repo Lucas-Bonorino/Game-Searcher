@@ -14,5 +14,7 @@ Router.route('/updateGame/:game').get(AuthController.protect, GameController.Get
 Router.route('/login').get(Controller.getLoginPage);
 Router.route('/signup').get(Controller.getSignupPage);
 Router.route('/userPage').get(AuthController.protect, Controller.getUserPage);
+Router.route('/forgottenPassword').get(Controller.getForgottenPasswordPage);
+Router.route('/resetPage/:token').get(Controller.getResetPasswordPage);
 
 module.exports=Router;

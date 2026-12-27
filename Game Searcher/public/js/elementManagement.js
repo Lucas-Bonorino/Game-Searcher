@@ -42,7 +42,7 @@ export const RemoveUploadedFile = (fileToRemove, FileList)=>{
     return(ClampedFileList.files);
 }
 
-function exisistingScreenshotsCanvasSetup(editGameScreenshotCanvas,editGameScreenshotFilePicker, screenshotListDiv, CanvasContext){
+const exisistingScreenshotsCanvasSetup = (editGameScreenshotCanvas,editGameScreenshotFilePicker, screenshotListDiv, CanvasContext) =>{
     // If there is at least one screenshot
     if(screenshotListDiv.firstChild){
         //Draw it
@@ -76,7 +76,7 @@ function exisistingScreenshotsCanvasSetup(editGameScreenshotCanvas,editGameScree
     }
 }
 
-function newScreenshotsCanvasSetup(editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv, CanvasContext){
+const newScreenshotsCanvasSetup = (editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv, CanvasContext) =>{
     //Whenenever a new screenshot file is uploaded
     editGameScreenshotFilePicker.addEventListener('change', ()=>{
         if(editGameScreenshotFilePicker.files){
@@ -131,4 +131,25 @@ export const editGameScreenshotCanvasSetup = (editGameScreenshotCanvas, editGame
     exisistingScreenshotsCanvasSetup(editGameScreenshotCanvas,editGameScreenshotFilePicker, screenshotListDiv, CanvasContext);
     
     newScreenshotsCanvasSetup(editGameScreenshotCanvas, editGameScreenshotFilePicker, screenshotListDiv, CanvasContext);
+}
+
+export const deleteAllChildren = (parentNode) => {
+    const childNodes=parentNode.childNodes;
+
+    //Iterate in reverse to avoid bugs(namely, some nodes are not removed if iteration is in )
+    for (let nodeIndex = (childNodes.length - 1) ; nodeIndex >= 0; nodeIndex--) {
+        let childNode = childNodes[nodeIndex];
+        childNode.remove();
+    }
+}
+
+export const insertChildNode = (parentNode, nodeType, nodeContent="", nodeClassName="", nodeID="") =>{
+    const childNode = document.createElement(nodeType);
+    childNode.className=nodeClassName;
+    childNode.id = nodeID;
+
+    const nodeContentElement = document.createTextNode(nodeContent);
+
+    childNode.appendChild(nodeContentElement);
+    parentNode.appendChild(childNode);
 }
