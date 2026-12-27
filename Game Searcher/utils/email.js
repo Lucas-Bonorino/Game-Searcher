@@ -3,11 +3,11 @@ const nodemailer=require('nodemailer');
 const sendEmail= async options =>{
     //Create transporter
     const transporter=nodemailer.createTransport({
-        host: "live.smtp.mailtrap.io",
-        port: 587,
+        host: process.env.EMAIL_HOST,
+        port: 2525,
         auth: {
-            user: "api",
-            pass: process.env.MAILTRAP_TOKEN
+            user: process.env.EMAIL_USERNAME,
+            pass: process.env.EMAIL_PASSWORD
         }
     });
 
