@@ -198,6 +198,41 @@ const resetPassword=catchAsyncWrapper(async (req, res, next)=>{
     createSendToken(token.email, res, 200, undefined, date);
 })
 
+// Updates JWT email when user changes it
+const updateJWTCookie = catchAsyncWrapper(async (req, res, next)=>{
+    let token;
+    if(req.headers.authorization)
+        token = req.headers.authorization.split(' ')[1];
+    else
+        token=req.cookies.jwt;
+
+    //validate token
+    let decoded;
+    
+    try{
+        decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);    
+    }
+    catch (err)
+    {
+        return(next(new appError('Token validation failed', 401, 'fail')));
+    }
+
+    //if email changed, create new token
+    if(req.ResAnswerData[0].email !== decoded.id){
+        const date=new Date(Date.now()+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000);
+
+        req.query.email=req.ResAnswerData[0].email;
+        req.validCols=["name", "email", "role", "password_changed_at"];
+
+        //verify if user exists
+        const loggedUser = (await factory.getResource(UserModel)(req, res, next)).data[0];
+        createSendToken(req.ResAnswerData[0].email, res, 200, loggedUser, date);
+    }
+    else{
+        next();
+    }
+})
+
 const restrictTo= (...roles) =>{
     return (req, res, next) =>{
         
@@ -246,4 +281,5 @@ module.exports={
     validateEmail,
     confirmPassword,
     hashPassword,
+    updateJWTCookie
 }
