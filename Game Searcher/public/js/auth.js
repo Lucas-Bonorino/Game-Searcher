@@ -17,7 +17,7 @@ export const logout=()=>{
     fetch('/api/v1/users/webLogout', {
         method: "GET"})
         .then(response=>{
-            location.reload("/");
+            location.assign("/");
         });
 }
 
