@@ -16,9 +16,7 @@ export const login=(email, password)=>{
 export const logout=()=>{
     fetch('/api/v1/users/webLogout', {
         method: "GET"})
-        .then(response=>{
-            location.assign("/");
-        });
+        .then(response=>location.assign("/"));
 }
 
 export const signup=(email, name, password, passwordConfirmation)=>{
