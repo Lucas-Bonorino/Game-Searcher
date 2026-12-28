@@ -259,6 +259,34 @@ const updateJWTCookie = catchAsyncWrapper(async (req, res, next)=>{
     next();
 })
 
+//Resets jwt cookie after updating password
+const resetJWTCookie = catchAsyncWrapper(async (req, res, next)=>{
+    //gets token to get the email
+    let token;
+    if(req.headers.authorization)
+        token = req.headers.authorization.split(' ')[1];
+    else
+        token=req.cookies.jwt;
+
+    //validate token
+    let decoded;
+    
+    try{
+        decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);    
+    }
+    catch (err)
+    {
+        return(next(new appError('Token validation failed', 401, 'fail')));
+    }
+
+    //create new token
+    const date=new Date(Date.now()+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000); 
+    req.ResToken = await createTokenAndSetCookie(req.ResAnswerData[0].email, res, date);  
+    
+    next();
+})
+
+
 const restrictTo= (...roles) =>{
     return (req, res, next) =>{
         
@@ -307,5 +335,6 @@ module.exports={
     validateEmail,
     confirmPassword,
     hashPassword,
-    updateJWTCookie
+    updateJWTCookie,
+    resetJWTCookie
 }

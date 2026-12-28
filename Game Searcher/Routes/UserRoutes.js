@@ -25,7 +25,7 @@ Router.use(AuthController.protect);
 Router.get("/me", Controller.GetLoggedUser);
 Router.patch("/updateMe", Controller.checkUpdate,Controller.restrictUpdateBody, Controller.addEmailParam,Controller.restrictReturns, Controller.UpdateUser, AuthController.updateJWTCookie,Factory.sendResponse);
 Router.delete("/deleteMe", Controller.addEmailParam,Controller.restrictReturns, Controller.DeleteUser, Factory.sendResponse);
-Router.patch("/updatePassword", Controller.checkPasswordChangeBody,Controller.restrictPasswordUpdateBody,Controller.restrictReturns, AuthController.confirmPassword, AuthController.hashPassword, Controller.addEmailParam, Controller.UpdateUser, AuthController.webLogout, Factory.sendResponse);
+Router.patch("/updatePassword", Controller.checkPasswordChangeBody,Controller.restrictPasswordUpdateBody,Controller.restrictReturns, AuthController.confirmPassword, AuthController.hashPassword, Controller.addEmailParam, Controller.UpdateUser, AuthController.resetJWTCookie , Factory.sendResponse);
 
 Router.use(AuthController.restrictTo('ADMIN'));
 

@@ -8,10 +8,10 @@ const sendJSONResponse=(res, statusCode, answerObject)=>{
 
 const generatAnswerObj=(resourceData, token)=>{
     if(token){
-        return({status:"sucess", token, data: {resource: resourceData}});
+        return({status:"success", token, data: {resource: resourceData}});
     }
 
-    return({status:"sucess",data: {resource: resourceData}});
+    return({status:"success",data: {resource: resourceData}});
 }
 
 const getResource = Model => catchAsyncWrapper(async (req, res, next)=>{
