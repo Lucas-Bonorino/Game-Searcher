@@ -6,7 +6,7 @@ const {promisify} = require('util');
 const jwt = require('jsonwebtoken');
 
 const getResults=catchAsyncWrapper(async (req, res, next) =>{
-    const games = await gameController.GetGamesWeb(req, res, next);
+    const games = (await gameController.GetGamesWeb(req, res, next)).data;
     const user = res.locals.user;
 
     const CurrentPage = req.query.page;
