@@ -39,7 +39,7 @@ export const AddGame=(name, description, tags, release, gameCover, pageBackgroun
                 console.log(response.message);
             }
             else {
-                location.assign("/");
+                location.assign(`/gamePage/${response.data.resource[0].game_id}`);
             }});
 } 
 
