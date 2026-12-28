@@ -6,7 +6,11 @@ const sendJSONResponse=(res, statusCode, answerObject)=>{
     res.status(statusCode).json(answerObject);
 }
 
-const generatAnswerObj=(resourceData)=>{
+const generatAnswerObj=(resourceData, token)=>{
+    if(token){
+        return({status:"sucess", token, data: {resource: resourceData}});
+    }
+
     return({status:"sucess",data: {resource: resourceData}});
 }
 
@@ -59,7 +63,7 @@ const errorCodeByMethod={get: 400, post: 409, patch: 422, delete: 422}
 
 const sendResponse = catchAsyncWrapper(async (req,res, next)=>{
     const statusCode = req.ResStatus;
-    const answerObject = generatAnswerObj(req.ResAnswerData);
+    const answerObject = generatAnswerObj(req.ResAnswerData, req.ResToken);
     
     sendJSONResponse(res, statusCode, answerObject);
 })

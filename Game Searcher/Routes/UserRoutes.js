@@ -12,20 +12,20 @@ const Router=express.Router();
 //patch(update com apenas novos dados sendo recebidos), delete) 
 
 //Registramos ao roteador as URLs possíveis e adicionamos seus handlers
-Router.post("/signup", Controller.checkSignupBody, AuthController.validateEmail, AuthController.confirmPassword, AuthController.hashPassword, Controller.restrictSignupBody,Controller.restrictReturns, AuthController.signup);
-Router.post("/login", Controller.checkLoginBody, Controller.addEmailQueryFromBody,Controller.restrictLoginQuery, AuthController.login);
-Router.get("/logout", AuthController.logout);
-Router.get("/webLogout", AuthController.webLogout);
+Router.post("/signup", Controller.checkSignupBody, AuthController.validateEmail, AuthController.confirmPassword, AuthController.hashPassword, Controller.restrictSignupBody,Controller.restrictReturns, AuthController.signup, Factory.sendResponse);
+Router.post("/login", Controller.checkLoginBody, Controller.addEmailQueryFromBody,Controller.restrictLoginQuery, AuthController.login, Factory.sendResponse);
+Router.get("/logout", AuthController.logout, Factory.sendResponse);
+Router.get("/webLogout", AuthController.webLogout, Factory.sendResponse);
 
 Router.post("/forgotPassword", Controller.checkResetPasswordBody, AuthController.validateEmail, AuthController.forgotPassword);
-Router.patch("/resetPassword/:token",Controller.checkPasswordChangeBody, AuthController.confirmPassword, AuthController.hashPassword, AuthController.resetPassword);
+Router.patch("/resetPassword/:token",Controller.checkPasswordChangeBody, AuthController.confirmPassword, AuthController.hashPassword, AuthController.resetPassword, Factory.sendResponse);
 
 Router.use(AuthController.protect);
 
 Router.get("/me", Controller.GetLoggedUser);
 Router.patch("/updateMe", Controller.checkUpdate,Controller.restrictUpdateBody, Controller.addEmailParam,Controller.restrictReturns, Controller.UpdateUser, AuthController.updateJWTCookie,Factory.sendResponse);
 Router.delete("/deleteMe", Controller.addEmailParam,Controller.restrictReturns, Controller.DeleteUser, Factory.sendResponse);
-Router.patch("/updatePassword", Controller.checkPasswordChangeBody,Controller.restrictPasswordUpdateBody,Controller.restrictReturns, AuthController.confirmPassword, AuthController.hashPassword, Controller.addEmailParam, Controller.UpdateUser, Factory.sendResponse);
+Router.patch("/updatePassword", Controller.checkPasswordChangeBody,Controller.restrictPasswordUpdateBody,Controller.restrictReturns, AuthController.confirmPassword, AuthController.hashPassword, Controller.addEmailParam, Controller.UpdateUser, AuthController.webLogout, Factory.sendResponse);
 
 Router.use(AuthController.restrictTo('ADMIN'));
 

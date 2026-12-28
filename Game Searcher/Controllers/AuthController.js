@@ -20,7 +20,7 @@ const signToken = async (id) => {
     return jwt.sign({id}, process.env.JWT_SECRET, {expiresIn: process.env.JWT_EXPIRES_IN});
 }
 
-const createSendToken = async (id, res, statusCode, resourceData, date) =>{
+const createTokenAndSetCookie = async (id, res, date) =>{
     const token=await signToken(id);
  
     const cookieOptions={
@@ -31,9 +31,7 @@ const createSendToken = async (id, res, statusCode, resourceData, date) =>{
 
     res.cookie('jwt', token, cookieOptions);
 
-    const answerObject={status:"sucess", token, data:{ resourceData } };
-
-    factory.sendJSONResponse(res, statusCode, answerObject);
+    return(token);
 }
 
 const signup=catchAsyncWrapper(async (req, res, next) =>{
@@ -43,40 +41,63 @@ const signup=catchAsyncWrapper(async (req, res, next) =>{
     const loggedUser=loggedUserRes.data;
     const date=new Date(Date.now()+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000);
 
-    if(loggedUserRes.succeded)
-        createSendToken(req.body.email, res, 201, loggedUser, date);
-    else
+    if(loggedUserRes.succeded){
+        req.ResToken = await createTokenAndSetCookie(req.body.email, res, date);
+        req.ResAnswerData = loggedUser;
+        req.ResStatus = 201;
+    }
+    else{
         return(next(new appError("Usuário já existente", 409, 'fail')));
+    }
+
+    next();
 })
 
 const login = catchAsyncWrapper(async (req, res, next) =>{
     //Verify if email and password are correct
-
     const loggedUserRes = (await factory.getResource(UserModel)(req, res, next))
     const loggedUser=loggedUserRes.data[0];
 
-    if(!loggedUserRes.succeded || !(await BCrypt.compare(req.body.password, loggedUser.password)))
-        return(next(new appError(`Invalid combination of email and password`, 401, 'fail')));
+    if(!loggedUserRes.succeded)
+        return(next(new appError('User search failed', 500, 'fail')));
     
+    if(!loggedUser){
+        return(next(new appError('User not found', 400, 'fail')));
+    }
+
+    if(!(await BCrypt.compare(req.body.password, loggedUser.password))){
+        return(next(new appError(`Invalid combination of email and password`, 401, 'fail')));
+    }
+
     loggedUser.password=undefined;
     loggedUser.password_changed_at=undefined;
 
     const date=new Date(Date.now()+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000);
 
-    createSendToken(loggedUser.email, res, 201, loggedUser, date);
+    req.ResToken = await createTokenAndSetCookie(loggedUser.email, res, date);
+    req.ResAnswerData = loggedUser;
+    req.ResStatus = 201;
+
+    next();
 })
 
 const logout = catchAsyncWrapper(async(req, res, next) =>{
     const date=new Date(Date.now()+1*1000);
 
-    createSendToken('expiration token', res, 200, undefined, date);
+    req.ResToken = await createTokenAndSetCookie('expiration token', res, date);
+    req.ResAnswerData = undefined;
+    req.ResStatus = 200;
+
+    next();
 })
 
 const webLogout = catchAsyncWrapper(async(req, res, next)=>{
     res.clearCookie('jwt');
 
-    const answerObject={status:"sucess", data:{ undefined } };
-    factory.sendJSONResponse(res, 200, answerObject);
+    req.ResAnswerData = undefined;
+    req.ResStatus = 200;
+
+    next();
 })
 
 //Function meant to protect some routes based on token validation
@@ -161,7 +182,7 @@ const forgotPassword=catchAsyncWrapper(async (req, res, next) =>{
 
         res.status(200).json({
             status: "sucess",
-            message : "Password reset token to email"
+            message : "Password reset token sent to email"
         })
     }
     catch (err)
@@ -195,7 +216,11 @@ const resetPassword=catchAsyncWrapper(async (req, res, next)=>{
     
     const date=new Date(Date.now()-1+process.env.JWT_COOKIE_EXPIRES_IN*24*60*60*1000);
     //Log the user in 
-    createSendToken(token.email, res, 200, undefined, date);
+    req.ResToken = await createTokenAndSetCookie(token.email, res, date);
+    req.ResAnswerData = undefined;
+    req.ResStatus = 200;
+
+    next();
 })
 
 // Updates JWT email when user changes it
@@ -226,11 +251,12 @@ const updateJWTCookie = catchAsyncWrapper(async (req, res, next)=>{
 
         //verify if user exists
         const loggedUser = (await factory.getResource(UserModel)(req, res, next)).data[0];
-        createSendToken(req.ResAnswerData[0].email, res, 200, loggedUser, date);
+        req.ResToken = await createTokenAndSetCookie(req.ResAnswerData[0].email, res, date);
+        req.ResAnswerData = loggedUser;
+        req.ResStatus = 200;
     }
-    else{
-        next();
-    }
+    
+    next();
 })
 
 const restrictTo= (...roles) =>{

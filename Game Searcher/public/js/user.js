@@ -13,7 +13,7 @@ export const changePassword = (password, passwordConfirmation) =>{
                 document.getElementById("password-change-error-field").textContent = response.message;
             }
             else {
-                location.reload();
+                location.assign("/");
             }});
 }
 
