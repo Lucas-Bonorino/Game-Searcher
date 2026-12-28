@@ -80,7 +80,17 @@ label.file-picker-label{
 }
 
 .error-field{
+    display: inline-block;
     color: #d40812;
+}
+
+.success-field{
+    display: inline-block;
+    color: #08ca22;
+}
+
+.result-message-field{
+    display: none;
 }
 
 /*Page footer*/

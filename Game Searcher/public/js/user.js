@@ -3,23 +3,29 @@ import {deleteAllChildren, insertChildNode} from './elementManagement'
 export const changePassword = (password, passwordConfirmation) =>{
     const passwordChangeInfo = {password,  passwordConfirmation};
 
+    document.getElementById("password-change-result-message-field").className = "result-message-field";
+
     fetch('/api/v1/users/updatePassword', {
         method: "PATCH",
         headers: {"Content-Type": "application/json"}, 
         body: JSON.stringify(passwordChangeInfo)})
         .then(response=>response.json())
         .then(response=>{
+            const resultMessageField = document.getElementById("password-change-result-message-field");
             if(response.status==="fail"){
-                document.getElementById("password-change-error-field").textContent = response.message;
+                resultMessageField.textContent = response.message;
+                resultMessageField.className= "error-field";
             }
             else {
-                location.assign("/");
+                resultMessageField.textContent = "Password successfully changed"
+                resultMessageField.className= "success-field";
             }});
 }
 
 export const changeUserData = (email, name) =>{
     const userInfo = {email,  name};
-    console.log(userInfo);
+
+    document.getElementById("identification-change-result-message-field").className = "result-message-field";
 
     fetch('/api/v1/users/updateMe', {
         method: "PATCH",
@@ -27,11 +33,22 @@ export const changeUserData = (email, name) =>{
         body: JSON.stringify(userInfo)})
         .then(response=>response.json())
         .then(response=>{
+            const resultMessageField = document.getElementById("identification-change-result-message-field");
             if(response.status==="fail"){
-                document.getElementById("identification-change-error-field").textContent = response.message;
+                resultMessageField.textContent = response.message;
+                resultMessageField.className= "error-field";
             }
             else {
-                location.reload();
+                resultMessageField.textContent = "Data successfully changed"
+                resultMessageField.className = "success-field";
+
+                if(name){
+                    document.getElementById("name-change-field").dataset.currentValue = name;
+                }
+
+                if(email){
+                    document.getElementById("email-change-field").dataset.currentValue = email;
+                }
             }});
 }
 
@@ -43,7 +60,9 @@ export const requirePasswordReset = (email) => {
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                document.getElementById("recovery-email-error-field").textContent = response.message;
+                const resultMessageField = document.getElementById("recovery-email-result-message-field");
+                resultMessageField.textContent = response.message
+                resultMessageField.className = "error-field";
             }
             else {
                 const forgottenPasswordSection = document.getElementById("forgotten-password-body-section");
@@ -68,7 +87,9 @@ export const resetPassword = (password, passwordConfirmation, resetToken) => {
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                document.getElementById("password-reset-error-field").textContent = response.message;
+                const resultMessageField = document.getElementById("password-reset-result-message-field");
+                resultMessageField.textContent = response.message;
+                resultMessageField.className = "error-field";
             }
             else{
                 location.assign("/");

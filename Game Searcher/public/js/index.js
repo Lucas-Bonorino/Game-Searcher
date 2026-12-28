@@ -213,9 +213,9 @@ if(changePasswordButton){
 const changeUserInfoButton = document.getElementById('change-user-info-button');
 
 if(changeUserInfoButton){
-    const currentEmail = document.getElementById("email-change-field").value;
-    const currentName = document.getElementById("name-change-field").value;
     changeUserInfoButton.addEventListener('click', () =>{
+        let currentEmail = document.getElementById("email-change-field").dataset.currentValue;
+        let currentName = document.getElementById("name-change-field").dataset.currentValue;
         let newName = document.getElementById("name-change-field").value;
         let newEmail = document.getElementById("email-change-field").value;
         newName = (newName === currentName) ? undefined : newName;

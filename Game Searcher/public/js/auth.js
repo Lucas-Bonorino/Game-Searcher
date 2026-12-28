@@ -6,7 +6,9 @@ export const login=(email, password)=>{
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                document.getElementById("login-error-field").textContent = response.message;
+                const resultMessageField = document.getElementById("login-result-message-field");
+                resultMessageField.className= "error-field";
+                resultMessageField.textContent = response.message;
             }
             else {
                 location.assign("/");
@@ -27,7 +29,9 @@ export const signup=(email, name, password, passwordConfirmation)=>{
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                document.getElementById("signup-error-field").textContent = response.message;
+                const resultMessageField = document.getElementById("signup-result-message-field");
+                resultMessageField.className= "error-field";
+                resultMessageField.textContent = response.message;
             }
             else {
                 location.assign("/");
