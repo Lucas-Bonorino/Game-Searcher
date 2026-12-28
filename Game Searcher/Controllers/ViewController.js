@@ -7,7 +7,7 @@ const jwt = require('jsonwebtoken');
 
 const getResults=catchAsyncWrapper(async (req, res, next) =>{
     const games = (await gameController.GetGamesWeb(req, res, next)).data;
-    const user = res.locals.user;
+    const user = req.user;
 
     const CurrentPage = req.query.page;
     const minPage = Math.max(CurrentPage - 5, 1);
@@ -37,13 +37,13 @@ const getResults=catchAsyncWrapper(async (req, res, next) =>{
 
 const getGamePage = catchAsyncWrapper(async (req, res, next) =>{
     const gameData = req.ResAnswerData[0];
-    const user = res.locals.user;
+    const user = req.user;
 
     res.status(200).render('gamePage', {gameData, user});
 })
 
 const getMainPage=(req, res, next)=>{
-    const user = res.locals.user;
+    const user = req.user;
     res.status(200).render('search', {user});
 }
 
@@ -56,19 +56,19 @@ const getSignupPage=(req, res, next)=>{
 }
 
 const getAddGamePage=(req, res, next)=>{
-    const user = res.locals.user;
+    const user = req.user;
     res.status(200).render('addGame', {user});
 }
 
 const getUpdateGamePage= catchAsyncWrapper(async(req, res, next)=>{
-    const user = res.locals.user;
+    const user = req.user;
     const gameData = req.ResAnswerData[0];
 
     res.status(200).render('updateGame', {gameData, user});
 })
 
 const getAdvancedSearchPage=(req, res, next)=>{
-    const user = res.locals.user;
+    const user = req.user;
 
     res.status(200).render('advancedSearch', {user});
 }
@@ -113,7 +113,7 @@ const isLogged=catchAsyncWrapper(async(req, res, next)=>{
         if(passwordChanged)
             return(next());
 
-        res.locals.user=loggedUser;
+        req.user=loggedUser;
     }
 
     next();
