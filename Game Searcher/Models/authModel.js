@@ -70,7 +70,7 @@ function changedPassword(token_stamp, password_stamp)
 {
     if(password_stamp)
     {
-        const timestamp=parseInt(password_stamp.getTime(), 10)/1000;
+        const timestamp=parseInt(password_stamp.getTime()/1000, 10);
 
         if(process.env.NODE_ENV==='development'){
             console.log("authModel::changedPassword passwordChangeTime=", (new Date(timestamp*1000)).toUTCString(), "tokenCreationTime=", (new Date(token_stamp*1000)).toUTCString());
