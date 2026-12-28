@@ -320,7 +320,7 @@ class queryWrapper {
             if(process.env.NODE_ENV==='development')
                 console.log(err);
 
-            const errorMsg = err.detail.replace("Key ", "").replaceAll(/[()]/g, "").replace("=", " ");
+            const errorMsg = err.detail.replace("Key ", "").replaceAll(/[()]/g, "").replace(/[_=]/g, " ");
 
             answer={data: errorMsg , succeded: false};
         }

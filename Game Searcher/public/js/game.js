@@ -36,7 +36,9 @@ export const AddGame=(name, description, tags, release, gameCover, pageBackgroun
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                console.log(response.message);
+                const resultMessageField = document.getElementById("game-add-message-field");
+                resultMessageField.textContent = response.message;
+                resultMessageField.className = "error-field";
             }
             else {
                 location.assign(`/gamePage/${response.data.resource[0].game_id}`);
@@ -82,7 +84,9 @@ export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screen
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                console.log(response.message);
+                const resultMessageField = document.getElementById("game-edit-message-field");
+                resultMessageField.textContent = response.message;
+                resultMessageField.className = "error-field";
             }
             else {
                 location.assign(`/gamePage/${id}`);
@@ -141,7 +145,9 @@ export const DeleteGame=(id, gameName) =>{
         .then(response=>response.json())
         .then(response=>{
             if(response.status==="fail"){
-                console.log(response.message);
+                const resultMessageField = document.getElementById("game-edit-message-field");
+                resultMessageField.textContent = response.message;
+                resultMessageField.className = "error-field";
             }
             else {
                 location.assign("/");

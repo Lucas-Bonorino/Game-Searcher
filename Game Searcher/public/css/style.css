@@ -367,20 +367,21 @@ h3.form-title-field{
     background-size: 100% 100%;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
  
 }
 
 .add-game-form{
     background-color: #C5C5C5;
     width: 65%;
-    height: 75%;
+    height: 90%;
     overflow-y: scroll;
     margin-top:  1em;
     margin-bottom: 1em;
     display: grid;
-    align-items: flex-start;
+    align-items: center;
     padding: 1%;
+    gap: 20px;
 }
 
 /* Advanced search */

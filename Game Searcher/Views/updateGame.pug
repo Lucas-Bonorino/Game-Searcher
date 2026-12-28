@@ -37,3 +37,4 @@ block contents
                     button.edit-game-submission(id="submit-game-update", data-game-id=gameData.game_id) Submit update
                     if(user && (user.role === "ADMIN"))
                         button.delete-game-button(id="delete-game-button", data-game-id=gameData.game_id, data-game-name=gameData.game_name) Delete Game
+                    h4.result-message-field(id="game-edit-message-field")
