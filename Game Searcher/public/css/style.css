@@ -165,14 +165,11 @@ footer {
     height: 100%;
     background-image: url("../img/games.jpg");
     background-color: rgba(197, 197, 197, 0.7);
-    mix-blend-mode: overlay;
+    background-blend-mode: overlay;
 }
 
 
 .tab-row{
-    position: absolute;
-    left:0%;
-    bottom: 0%;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -213,12 +210,12 @@ footer {
 a.home-link{
     position: absolute; 
     left: 42%;
-    bottom: 5%;
+    bottom: 35%;
     text-decoration: none;
     color: #424242;
 }
 
-h2.home-header{
+h1.home-header{
     font-family: Revalia, sans-serif;
 }
 
@@ -485,8 +482,10 @@ div.game-cover-and-description{
 main.game-page-body{
     width: 100%;
     height: 83%;
+    background-color: #C5C5C5;
     background-repeat: no-repeat;
     background-size: 100% 100%;
+    background-blend-mode: overlay;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -618,6 +617,7 @@ div.edit-buttons{
     display: flex;
     flex-direction: row;
     align-items: center;
+    margin-bottom: 20px;
 }
 
 .edit-game-page{

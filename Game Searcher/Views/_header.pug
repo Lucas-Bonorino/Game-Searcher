@@ -6,14 +6,14 @@ mixin navItem(TabName, link)
         
 header.page_header
     div.banner
-    nav.tab-row
-        if user
-            +navItem('Add Game', '/addGame')
-            +navItem('User Page', '/userPage')
-            +navItem('Logout', '')
-        else 
-            +navItem('Login', '/login')
-            +navItem('Signup', '/signup')
-        a.home-link(href="/")
-            h2.home-header Game Searcher
+        nav.tab-row
+            if user
+                +navItem('Add Game', '/addGame')
+                +navItem('User Page', '/userPage')
+                +navItem('Logout', '')
+            else 
+                +navItem('Login', '/login')
+                +navItem('Signup', '/signup')
+            a.home-link(href="/")
+                h1.home-header Game Searcher
             
