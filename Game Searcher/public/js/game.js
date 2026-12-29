@@ -19,12 +19,29 @@ export const Consult=(search_field)=>{
 export const AddGame=(name, description, tags, release, gameCover, pageBackgroundField, screenshotsField) =>{  
     let gameData = new FormData();
     
-    gameData.append("gameName", name);
-    gameData.append("tags", tags.replaceAll(/[^a-zA-Z0-9\s,&-]/g, ""));
+    document.getElementById("game-add-message-field").className = "result-message-field";
+
+    if(name.length > 0){
+        gameData.append("gameName", name);
+    }
+    
+    if(tags.length > 0){
+        gameData.append("tags", tags.replaceAll(/[^a-zA-Z0-9\s,&-]/g, ""));
+    }
+
     gameData.append("release", release);
-    gameData.append("description", description);
-    gameData.append("gameCover", gameCover);
-    gameData.append("gamePageBackground", pageBackgroundField);
+
+    if(description.length > 0){
+        gameData.append("description", description);
+    }
+
+    if(gameCover){
+        gameData.append("gameCover", gameCover);
+    }
+
+    if(pageBackgroundField){
+        gameData.append("gamePageBackground", pageBackgroundField);
+    }
 
     for(gameScreenshot of screenshotsField){
         gameData.append("gameImages", gameScreenshot);
@@ -48,6 +65,8 @@ export const AddGame=(name, description, tags, release, gameCover, pageBackgroun
 export const UpdateGame=(id, gameCover, gameDescription, gameScreenshots, screenshotsToExclude, tagsToAdd, tagsToRemove, backgroundFileField)=>{
     let gameData = new FormData();
     
+    document.getElementById("game-edit-message-field").className = "result-message-field";
+
     if(gameCover){
         gameData.append("gameCover", gameCover);
     }
@@ -137,6 +156,8 @@ export const AdvancedGameSearch = (name, keywords, tags, exactReleaseDate, minim
 
 export const DeleteGame=(id, gameName) =>{
     let queryString=`${id}`;
+
+    document.getElementById("game-edit-message-field").className = "result-message-field";
 
     queryString+=`?gameName=${encodeURIComponent(gameName.trim().replaceAll(/[ \t\r\n\v\f]+/g, "-").toLowerCase())}`;
 
