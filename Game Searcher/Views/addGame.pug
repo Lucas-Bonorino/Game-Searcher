@@ -4,13 +4,13 @@ block contents
     main.add-game-body
         form.add-game-form
             h3.form-title-field Game Name
-            input(type="text", id="name-field", placeholder="Game name")
+            input.text-input-field(type="text", id="name-field", placeholder="Game name")
             h3.form-title-field Game Description 
             textarea.game-page-description(id="description-field", row=6)
             h3.form-title-field Release date 
             input(type="date", id="release-date-field")
             h3.form-title-field Tags
-            input(type="text", id="tags-field", placeholder="Tags, separated by commas")
+            input.text-input-field(type="text", id="tags-field", placeholder="Tags, separated by commas")
             h3.form-title-field Game Cover
             input.file-picker(type="file", id="game-cover-field", accept="image/*", placeholder="Game Cover")
             h3.form-title-field Game screenshots

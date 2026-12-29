@@ -41,7 +41,10 @@ input[type="file"].file-picker::file-selector-button{
     font-size: 10px;
 }
 
-input.text-input-field {
+input[type="date"],
+input[type="email"],
+input[type="password"],
+input[type="text"] {
     border-radius: .9em;
     border-style: none;
     width: 100%;
@@ -92,6 +95,40 @@ label.file-picker-label{
 .result-message-field{
     display: none;
 }
+
+@supports selector(::-webkit-scrollbar) {
+    .game-page-description::-webkit-scrollbar,
+    .screenshot-list::-webkit-scrollbar,
+    section.game-page::-webkit-scrollbar,
+    .result-main-body::-webkit-scrollbar {
+        width: 15px;
+    }
+
+    .screenshot-list::-webkit-scrollbar-track,
+    .game-page-description::-webkit-scrollbar-track,
+    section.game-page::-webkit-scrollbar-track,
+    .result-main-body::-webkit-scrollbar-track {
+        display: block;
+        background-color: #F5F5F5;
+        border-radius: 10px;
+    }
+
+    .screenshot-list::-webkit-scrollbar-thumb,
+    .game-page-description::-webkit-scrollbar-thumb,
+    section.game-page::-webkit-scrollbar-thumb,
+    .result-main-body::-webkit-scrollbar-thumb {
+        background-color: #424242;
+        border-radius: 10px;
+    }
+
+    .screenshot-list::-webkit-scrollbar-thumb:active,
+    .game-page-description::-webkit-scrollbar-thumb:active,
+    section.game-page::-webkit-scrollbar-thumb:active,
+    .result-main-body::-webkit-scrollbar-thumb:active{
+        background-color: #a8a8a8;
+    }
+}
+
 
 /*Page footer*/
 footer {
@@ -272,28 +309,6 @@ div.result-data{
     margin-bottom: 0;
 }
 
-
-@supports selector(::-webkit-scrollbar) {
-    .result-main-body::-webkit-scrollbar {
-        width: 15px;
-    }
-
-    .result-main-body::-webkit-scrollbar-track {
-        display: block;
-        background-color: #F5F5F5;
-        border-radius: 10px;
-    }
-
-    .result-main-body::-webkit-scrollbar-thumb {
-        background-color: #424242;
-        border-radius: 10px;
-    }
-
-    .result-main-body::-webkit-scrollbar-thumb:active{
-        background-color: #a8a8a8;
-    }
-}
-
 .cover {
     border-radius: 10px 0 0 10px;
     height: 100%;
@@ -446,6 +461,7 @@ div.game-cover-and-description{
     flex-direction: column;
     width: 30%;
     margin-left: 20px;
+    gap: 15px;
 }
 
 main.game-page-body{
@@ -483,27 +499,6 @@ div.screenshot-list{
     align-items:flex-start;
 }
 
-@supports selector(::-webkit-scrollbar) {
-    .screenshot-list::-webkit-scrollbar {
-        width: 15px;
-    }
-
-    .screenshot-list::-webkit-scrollbar-track {
-        display: block;
-        background-color: #F5F5F5;
-        border-radius: 10px;
-    }
-
-    .screenshot-list::-webkit-scrollbar-thumb {
-        background-color: #424242;
-        border-radius: 10px;
-    }
-
-    .screenshot-list::-webkit-scrollbar-thumb:active{
-        background-color: #a8a8a8;
-    }
-}
-
 div.game-page-cover{
     height: 150px;
 }
@@ -519,27 +514,6 @@ p.game-page-description{
     overflow-y: auto;
 }
 
-@supports selector(::-webkit-scrollbar) {
-    .game-page-description::-webkit-scrollbar {
-        width: 15px;
-    }
-
-    .game-page-description::-webkit-scrollbar-track {
-        display: block;
-        background-color: #F5F5F5;
-        border-radius: 10px;
-    }
-
-    .game-page-description::-webkit-scrollbar-thumb {
-        background-color: #424242;
-        border-radius: 10px;
-    }
-
-    .game-page-description::-webkit-scrollbar-thumb:active{
-        background-color: #a8a8a8;
-    }
-}
-
 img.game-screenshot{
     width: 150px;
     height: 100%;
@@ -551,10 +525,12 @@ section.game-page{
     flex-direction: column;
     justify-content:flex-start;
     width: 80%;
-    background-color: #F5F5F5;
+    background-color: #C5C5C5;
+    gap: 15px;
     height: 80%;
     border-radius: 20px;
     margin-top: 1%;
+    padding-top: 1%;
 }
 
 h2.game-page-name{
@@ -571,6 +547,11 @@ div.screenshot-container{
 textarea.game-page-description{
     height: 200px;
     resize: none;
+    border-radius: .9em;
+    border-style: none;
+    background-color: #F5F5F5;
+    font-family: Arial, sans-serif;
+    margin-top: 0%;
 }
 
 button.edit-game{
@@ -618,6 +599,7 @@ button.delete-tag-button:active{
 div.edit-buttons{
     display: flex;
     flex-direction: row;
+    align-items: center;
 }
 
 .edit-game-page{

@@ -21,7 +21,7 @@ block contents
                         input.file-picker(type="file", name="edit-game-page-cover-picker", id="edit-game-page-cover-picker", accept="image/png, image/jpeg, image.jpg")
                     textarea.game-page-description(id="edit-game-page-description", row=6)=gameData.description
                     h3.form-title-field Tags
-                    input(input="text", id="edit-tags-field", data-tags-include-list="", placeholder="Write a tag and press enter to add it")
+                    input.text-input-field(type="text", id="edit-tags-field", data-tags-include-list="", placeholder="Write a tag and press enter to add it")
                     div.result-tags.game-page-tags(id="update-tags" data-tags-exclude-list="")
                         each tag in gameData.tags 
                             div.game-tag=tag
